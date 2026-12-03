@@ -25,7 +25,7 @@ Customer support is the **experimental workload**: it is representative of a pro
 
 | Step | Question | Status |
 |---|---|---|
-| [Baseline A](experiments/inference-baseline/baseline-a/) | Single-request latency stability | ✅ Done |
+| [Baseline A](experiments/inference-baseline/baseline-a/) | Single-request latency stability |  Done |
 | [Baseline A′](experiments/inference-baseline/baseline-a-prime/) | True decode cost (TPOT / ITL) | Planned |
 | [Baseline B](experiments/inference-baseline/baseline-b/) | Latency and throughput under concurrency | Planned |
 
