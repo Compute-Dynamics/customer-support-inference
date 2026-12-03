@@ -67,7 +67,7 @@ def _(RUNS_DIR, json, pd):
     def flag_outliers(s: pd.Series, k: float = 3.0) -> pd.Series:
         med = s.median()
         mad = (s - med).abs().median()
-        return (s - med).abs() > k * 1.4826 * mad if mad > 0 else s * False
+        return (s - med).abs() > k * 1.4826 * mad if mad > 0 else pd.Series(False, index=s.index)
 
     def stats(s: pd.Series) -> dict:
         return {

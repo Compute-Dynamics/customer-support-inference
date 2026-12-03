@@ -36,7 +36,7 @@ def save(fig, name: str) -> None:
 def mad_outliers(s: pd.Series, k: float = 3.0) -> pd.Series:
     med = s.median()
     mad = (s - med).abs().median()
-    return (s - med).abs() > k * 1.4826 * mad if mad > 0 else s * False
+    return (s - med).abs() > k * 1.4826 * mad if mad > 0 else pd.Series(False, index=s.index)
 
 
 def load_runs() -> tuple[pd.DataFrame, pd.DataFrame]:

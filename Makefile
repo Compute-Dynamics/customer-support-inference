@@ -10,3 +10,6 @@ figures:
 
 bench-length:
 	uv run python -m customer_support_inference.benchmarks.output_length_scaling
+
+test:
+	uv run pytest -q
