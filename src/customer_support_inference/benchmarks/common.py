@@ -8,7 +8,7 @@ import sys
 from importlib.metadata import version
 from pathlib import Path
 
-from customer_support_inference.backends.mlx_backend import MLXBackend
+from customer_support_inference.backends.base import Backend
 
 
 def _sh(cmd: list[str]) -> str | None:
@@ -41,7 +41,7 @@ def git_state(root: Path) -> tuple[str | None, bool | None]:
     return commit, bool(status)
 
 
-def capture_env(backend: MLXBackend) -> dict:
+def capture_env(backend: Backend) -> dict:
     root = Path(__file__).resolve().parents[3]
     git_commit, git_dirty = git_state(root)
     return {

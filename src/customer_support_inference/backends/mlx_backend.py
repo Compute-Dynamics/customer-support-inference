@@ -15,33 +15,26 @@ Timing definitions (all wall-clock, `time.perf_counter_ns`, host side):
 from __future__ import annotations
 
 import time
-from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import mlx.core as mx
 import numpy as np
 from mlx_lm import load, stream_generate
 
+from customer_support_inference.core.records import RequestResult
 
-@dataclass
-class RequestResult:
-    text: str
-    finish_reason: str | None
-    prompt_tokens: int
-    generation_tokens: int
-    ttft_ms: float
-    e2e_ms: float
-    prefill_ms: float
-    decode_ms: float  # e2e - ttft
-    tail_ms: float  # e2e - last yielded response
-    prompt_tps: float
-    generation_tps: float  # as reported by mlx-lm (noisy for very short outputs)
-    peak_memory_gb: float
-    token_times_ms: list[float] = field(default_factory=list)  # relative to start
-    wall_start_unix: float = 0.0
+__all__ = ["MLXBackend", "RequestResult", "ban_tokens"]
 
-    def to_dict(self) -> dict:
-        return asdict(self)
+
+def ban_tokens(token_ids: list[int]):
+    """Logits processor that makes the given tokens impossible to sample."""
+    ids = mx.array(sorted(token_ids))
+
+    def processor(tokens: mx.array, logits: mx.array) -> mx.array:
+        logits[:, ids] = -float("inf")
+        return logits
+
+    return processor
 
 
 class MLXBackend:
@@ -79,9 +72,14 @@ class MLXBackend:
             enable_thinking=enable_thinking,
         )
 
-    def generate_sync(
-        self, prompt: str, max_tokens: int, logits_processors: list | None = None
-    ) -> RequestResult:
+    @property
+    def eos_token_ids(self) -> list[int]:
+        return sorted(self.tokenizer.eos_token_ids) if self.tokenizer is not None else []
+
+    def _eos_processors(self, ignore_eos: bool) -> list:
+        return [ban_tokens(self.eos_token_ids)] if ignore_eos else []
+
+    def generate_sync(self, prompt: str, max_tokens: int, ignore_eos: bool = False) -> RequestResult:
         """Reference greedy loop WITHOUT mlx-lm's one-step-ahead pipelining.
 
         Each decode step is evaluated before the next one is built, so no
@@ -99,7 +97,7 @@ class MLXBackend:
         wall_start = time.time()
         start = time.perf_counter_ns()
         token_times_ms: list[float] = []
-        processors = logits_processors or []
+        processors = self._eos_processors(ignore_eos)
 
         with wired_limit(self.model, [mx.default_stream(mx.default_device())]):
             ids = mx.array(self.tokenizer.encode(prompt, add_special_tokens=False))
@@ -143,10 +141,13 @@ class MLXBackend:
             wall_start_unix=wall_start,
         )
 
-    def generate(self, prompt: str, max_tokens: int, **gen_kwargs) -> RequestResult:
-        """Run one request. `gen_kwargs` go to `stream_generate` (e.g. logits_processors)."""
+    def generate(self, prompt: str, max_tokens: int, ignore_eos: bool = False) -> RequestResult:
+        """Run one request through mlx-lm `stream_generate` (one-step-ahead pipelined)."""
         if self.model is None:
             raise RuntimeError("Call load() before generate().")
+        gen_kwargs = {}
+        if ignore_eos:
+            gen_kwargs["logits_processors"] = self._eos_processors(True)
 
         mx.reset_peak_memory()
         wall_start = time.time()

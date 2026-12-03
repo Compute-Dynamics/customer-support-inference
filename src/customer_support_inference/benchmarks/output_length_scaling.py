@@ -1,7 +1,7 @@
 """Output Length Scaling — decode cost as a function of generated tokens.
 
-Same prompt, concurrency 1, model loaded once. The end-of-sequence tokens are
-masked so every request generates exactly N tokens (finish_reason="length").
+Same prompt, concurrency 1, model loaded once. End-of-sequence is ignored so
+every request generates exactly N tokens (finish_reason="length").
 
 Two engines are compared at every N:
 - pipelined: mlx-lm `stream_generate` (builds step n+1 before returning token n)
@@ -19,16 +19,18 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import json
-import random
-from datetime import datetime
 from pathlib import Path
 
-import mlx.core as mx
 import numpy as np
 
-from customer_support_inference.backends.mlx_backend import MLXBackend
-from customer_support_inference.benchmarks.common import capture_env
+from customer_support_inference.backends.base import Backend
+from customer_support_inference.benchmarks.runner import (
+    PlannedRequest,
+    interleaved_cells,
+    measured,
+    run_experiment,
+    write_json,
+)
 from customer_support_inference.core.stats import describe, linear_fit
 
 MODEL_ID = "mlx-community/Qwen3-4B-4bit"
@@ -44,21 +46,12 @@ MESSAGES = [
         ),
     }
 ]
+DEFAULT_OUT = Path("experiments/level-1-characterization/output-length-scaling/runs")
 
 
-def ban_tokens(token_ids: list[int]):
-    """Logits processor that makes the given tokens impossible to sample."""
-    ids = mx.array(sorted(token_ids))
-
-    def processor(tokens: mx.array, logits: mx.array) -> mx.array:
-        logits[:, ids] = -float("inf")
-        return logits
-
-    return processor
-
-
-def row(phase: str, rep: int, engine: str, n_target: int, r) -> dict:
-    d = r.to_dict()
+def record(result, n_target: int) -> dict:
+    """Fields of one requests.jsonl line, derived from a backend result."""
+    d = result.to_dict()
     itl = np.diff(d["token_times_ms"]).tolist()  # inter-token latencies
     d.update(
         n_target=n_target,
@@ -69,7 +62,7 @@ def row(phase: str, rep: int, engine: str, n_target: int, r) -> dict:
         last_itl_ms=itl[-1] if itl else None,
     )
     d.pop("text")
-    return {"phase": phase, "rep": rep, "engine": engine, **d}
+    return d
 
 
 def fit(rows: list[dict]) -> dict:
@@ -93,77 +86,23 @@ def fit(rows: list[dict]) -> dict:
     }
 
 
-def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--warmup", type=int, default=3)
-    p.add_argument("--reps", type=int, default=15)
-    p.add_argument("--seed", type=int, default=0)
-    p.add_argument(
-        "--out", type=Path, default=Path("experiments/level-1-characterization/output-length-scaling/runs")
-    )
-    args = p.parse_args()
+def plan(warmup: int, reps: int, seed: int, levels=LEVELS, engines=ENGINES) -> list[PlannedRequest]:
+    warm = [
+        PlannedRequest("warmup", {"rep": -1, "engine": e, "n_target": 16})
+        for _ in range(warmup)
+        for e in engines
+    ]
+    cells = [{"engine": e, "n_target": n} for e in engines for n in levels]
+    return warm + [PlannedRequest("measured", c) for c in interleaved_cells(cells, reps, seed)]
 
-    backend = MLXBackend(MODEL_ID)
-    print(f"Loading {MODEL_ID} ...")
-    backend.load()
-    prompt = backend.build_prompt(MESSAGES, enable_thinking=False)
-    eos_ids = sorted(backend.tokenizer.eos_token_ids)
-    processors = [ban_tokens(eos_ids)]
 
-    def run(engine: str, n: int):
-        if engine == "sync":
-            return backend.generate_sync(prompt, n, processors)
-        return backend.generate(prompt, n, logits_processors=processors)
-
-    run_dir = args.out / datetime.now().strftime("%Y%m%d-%H%M%S")
-    run_dir.mkdir(parents=True, exist_ok=True)
-
-    rng = random.Random(args.seed)
-    schedule = []
-    for rep in range(args.reps):
-        cells = [(e, n) for e in ENGINES for n in LEVELS]
-        rng.shuffle(cells)
-        schedule += [(rep, e, n) for e, n in cells]
-
-    config = {
-        "benchmark": "output_length_scaling",
-        "backend": backend.name,
-        "model_id": MODEL_ID,
-        "enable_thinking": False,
-        "levels": LEVELS,
-        "engines": ENGINES,
-        "reps": args.reps,
-        "warmup": args.warmup,
-        "seed": args.seed,
-        "concurrency": 1,
-        "eos_masked": eos_ids,
-        "sampling": "mlx-lm default (greedy, temp=0)",
-        "messages": MESSAGES,
-        "prompt": prompt,
-    }
-    (run_dir / "config.json").write_text(json.dumps(config, indent=2))
-    (run_dir / "env.json").write_text(json.dumps(capture_env(backend), indent=2))
-
-    rows: list[dict] = []
-    with (run_dir / "requests.jsonl").open("w") as f:
-        warm = [("warmup", -1, e, 16) for _ in range(args.warmup) for e in ENGINES]
-        plan = warm + [("measured", rep, e, n) for rep, e, n in schedule]
-        for i, (phase, rep, engine, n) in enumerate(plan):
-            r = row(phase, rep, engine, n, run(engine, n))
-            rows.append(r)
-            f.write(json.dumps(r) + "\n")
-            f.flush()
-            print(
-                f"[{i + 1:3d}/{len(plan)}] {phase:8s} {engine:9s} N={n:4d} got={r['generation_tokens']:4d} "
-                f"ttft={r['ttft_ms']:6.1f} decode={r['decode_ms']:8.1f} tail={r['tail_ms']:5.1f} ms"
-            )
-
-    measured = [r for r in rows if r["phase"] == "measured"]
-    summary = {"all_exact_length": all(r["exact_length"] for r in measured), "engines": {}}
-    for engine in ENGINES:
-        er = [r for r in measured if r["engine"] == engine]
+def summarize(rows: list[dict], levels=LEVELS, engines=ENGINES) -> dict:
+    meas = measured(rows)
+    summary = {"all_exact_length": all(r["exact_length"] for r in meas), "engines": {}}
+    for engine in engines:
+        er = [r for r in meas if r["engine"] == engine]
         per_level = {}
-        for n in LEVELS:
+        for n in levels:
             rs = [r for r in er if r["n_target"] == n]
             per_level[n] = {
                 "decode_ms": describe([r["decode_ms"] for r in rs]),
@@ -173,7 +112,75 @@ def main() -> None:
                 "tpot_ms": describe([r["tpot_ms"] for r in rs]) if n >= 3 else None,
             }
         summary["engines"][engine] = {"fit": fit(er), "per_level": per_level}
-    (run_dir / "summary.json").write_text(json.dumps(summary, indent=2))
+    return summary
+
+
+def run(
+    backend: Backend,
+    warmup: int = 3,
+    reps: int = 15,
+    seed: int = 0,
+    out: Path = DEFAULT_OUT,
+    levels=LEVELS,
+    verbose: bool = True,
+) -> tuple[Path, list[dict], dict]:
+    """Run the experiment on a loaded backend; returns (run_dir, rows, summary).
+
+    The backend must also provide `generate_sync` (the non-pipelined control).
+    """
+    prompt = backend.build_prompt(MESSAGES, enable_thinking=False)
+    engines = {"pipelined": backend.generate, "sync": backend.generate_sync}
+    config = {
+        "benchmark": "output_length_scaling",
+        "backend": backend.name,
+        "model_id": backend.model_id,
+        "enable_thinking": False,
+        "levels": list(levels),
+        "engines": ENGINES,
+        "reps": reps,
+        "warmup": warmup,
+        "seed": seed,
+        "concurrency": 1,
+        "eos_masked": sorted(getattr(backend, "eos_token_ids", []) or []),
+        "sampling": "mlx-lm default (greedy, temp=0)",
+        "messages": MESSAGES,
+        "prompt": prompt,
+    }
+
+    def execute(req):
+        n = req.params["n_target"]
+        return record(engines[req.params["engine"]](prompt, n, ignore_eos=True), n)
+
+    def progress(i, total, r):
+        if verbose:
+            print(
+                f"[{i + 1:3d}/{total}] {r['phase']:8s} {r['engine']:9s} N={r['n_target']:4d} "
+                f"got={r['generation_tokens']:4d} ttft={r['ttft_ms']:6.1f} "
+                f"decode={r['decode_ms']:8.1f} tail={r['tail_ms']:5.1f} ms"
+            )
+
+    run_dir, rows = run_experiment(
+        backend, config, plan(warmup, reps, seed, levels), execute, out, progress
+    )
+    summary = summarize(rows, levels)
+    write_json(run_dir / "summary.json", summary)
+    return run_dir, rows, summary
+
+
+def main() -> None:
+    from customer_support_inference.backends.mlx_backend import MLXBackend
+
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--warmup", type=int, default=3)
+    p.add_argument("--reps", type=int, default=15)
+    p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    args = p.parse_args()
+
+    backend = MLXBackend(MODEL_ID)
+    print(f"Loading {MODEL_ID} ...")
+    backend.load()
+    run_dir, _, summary = run(backend, args.warmup, args.reps, args.seed, args.out)
 
     print(f"\nResults: {run_dir}")
     for engine, es in summary["engines"].items():
