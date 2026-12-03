@@ -1,6 +1,7 @@
 """Generate figures and result tables for Output Length Scaling.
 
-Uses the most recent run that was recorded from a clean, committed tree.
+Figures use the primary run (PRIMARY_RUN). Every other reference run (clean,
+committed tree) is reported as a replication in results.md.
 
 Usage:
     uv run python analysis/figures_output_length_scaling.py
@@ -27,6 +28,7 @@ RUNS = EXP / "runs"
 OUT = EXP / "figures"
 ENGINE_COLOR = {"pipelined": BLUE, "sync": ORANGE}
 ENGINE_LABEL = {"pipelined": "mlx-lm (pipelined)", "sync": "Sync control (no pipelining)"}
+PRIMARY_RUN = "20261203-161420"  # lowest variance; see report "Replication"
 BASELINE_A_DECODE_MS = 33.4  # median decode of the Runtime Stability reference runs
 
 
@@ -34,14 +36,35 @@ def save(fig, name: str) -> None:
     _save(fig, OUT, name)
 
 
-def latest_reference_run() -> Path:
-    runs = [
+def reference_runs() -> list[Path]:
+    return [
         d for d in sorted(RUNS.iterdir())
         if (d / "summary.json").exists() and json.loads((d / "env.json").read_text()).get("git_dirty") is False
     ]
-    if not runs:
-        raise SystemExit("No reference run (clean tree) found.")
-    return runs[-1]
+
+
+def replication_md(runs: list[Path]) -> str:
+    """Median per-N decode and TPOT for every reference run, side by side."""
+    frames = {}
+    for d in runs:
+        df = pd.read_json(d / "requests.jsonl", lines=True)
+        frames[d.name] = df[df["phase"] == "measured"]
+    env = {d.name: json.loads((d / "env.json").read_text()) for d in runs}
+    out = ["## Replication", "", "| Run | Power | Engine | Median TPOT | Tail | Decode CV at N = 512 | Fit TPOT | Fit fixed |",
+           "|---|---|---|---|---|---|---|---|"]
+    for name, df in frames.items():
+        summ = json.loads((RUNS / name / "summary.json").read_text())
+        power = "AC" if "AC" in env[name]["power_source"] else "battery"
+        for e in ENGINE_COLOR:
+            d = df[df["engine"] == e]
+            big = d[d["n_target"] == d["n_target"].max()]["decode_ms"]
+            f = summ["engines"][e]["fit"]
+            out.append(
+                f"| `{name}` | {power} | {ENGINE_LABEL[e]} | {d[d['n_target'] >= 4]['tpot_ms'].median():.2f} "
+                f"| {d['tail_ms'].median():.2f} | {100 * big.std() / big.mean():.1f} % "
+                f"| {f['tpot_ms']:.2f} | {f['fixed_ms']:.1f} |"
+            )
+    return "\n".join(out) + "\n"
 
 
 def fig_decode_vs_n(df: pd.DataFrame, summary: dict) -> None:
@@ -181,7 +204,8 @@ def results_md(df: pd.DataFrame, summary: dict, run: str) -> str:
 
 
 def main() -> None:
-    run = latest_reference_run()
+    runs = reference_runs()
+    run = RUNS / PRIMARY_RUN
     df = pd.read_json(run / "requests.jsonl", lines=True)
     df = df[df["phase"] == "measured"]
     summary = json.loads((run / "summary.json").read_text())
@@ -190,7 +214,7 @@ def main() -> None:
     fig_tpot_vs_n(df)
     fig_explain_33ms(df)
     fig_itl_trace(df)
-    (OUT / "results.md").write_text(results_md(df, summary, run.name))
+    (OUT / "results.md").write_text(results_md(df, summary, run.name) + "\n" + replication_md(runs))
     print(f"Wrote figures and results.md for run {run.name} to {OUT.relative_to(ROOT)}")
 
 
