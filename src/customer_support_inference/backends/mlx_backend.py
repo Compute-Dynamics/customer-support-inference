@@ -6,7 +6,10 @@ Timing definitions (all wall-clock, `time.perf_counter_ns`, host side):
            step and detokenization of that token).
 - prefill: prompt processing time as reported by mlx-lm
            (`prompt_tokens / prompt_tps`), measured inside `stream_generate`.
-- e2e:     from the call to `generate()` to the last response yielded.
+- e2e:     from the call to `generate()` until `stream_generate` returns. This
+           includes the stream synchronization done when mlx-lm leaves its
+           `wired_limit` context, after the last response is yielded.
+- tail:    e2e minus the time of the last yielded response.
 """
 
 from __future__ import annotations
@@ -16,6 +19,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import mlx.core as mx
+import numpy as np
 from mlx_lm import load, stream_generate
 
 
@@ -29,6 +33,7 @@ class RequestResult:
     e2e_ms: float
     prefill_ms: float
     decode_ms: float  # e2e - ttft
+    tail_ms: float  # e2e - last yielded response
     prompt_tps: float
     generation_tps: float  # as reported by mlx-lm (noisy for very short outputs)
     peak_memory_gb: float
@@ -74,7 +79,72 @@ class MLXBackend:
             enable_thinking=enable_thinking,
         )
 
-    def generate(self, prompt: str, max_tokens: int) -> RequestResult:
+    def generate_sync(
+        self, prompt: str, max_tokens: int, logits_processors: list | None = None
+    ) -> RequestResult:
+        """Reference greedy loop WITHOUT mlx-lm's one-step-ahead pipelining.
+
+        Each decode step is evaluated before the next one is built, so no
+        speculative step is left in flight when generation stops. Used as a
+        control to attribute the end-of-generation cost of `generate()`.
+        Same wired-limit context as `stream_generate`.
+        """
+        from mlx_lm.generate import wired_limit
+        from mlx_lm.models.cache import make_prompt_cache
+
+        if self.model is None:
+            raise RuntimeError("Call load() before generate_sync().")
+
+        mx.reset_peak_memory()
+        wall_start = time.time()
+        start = time.perf_counter_ns()
+        token_times_ms: list[float] = []
+        processors = logits_processors or []
+
+        with wired_limit(self.model, [mx.default_stream(mx.default_device())]):
+            ids = mx.array(self.tokenizer.encode(prompt, add_special_tokens=False))
+            detok = self.tokenizer.detokenizer
+            detok.reset()
+            cache = make_prompt_cache(self.model)
+            logits = self.model(ids[None], cache=cache)[:, -1, :]
+            mx.eval(logits)
+            prefill_ms = (time.perf_counter_ns() - start) / 1e6
+            history = ids
+            for i in range(max_tokens):
+                for proc in processors:
+                    logits = proc(history, logits)
+                tok = mx.argmax(logits, axis=-1)
+                mx.eval(tok)
+                detok.add_token(tok.item())
+                token_times_ms.append((time.perf_counter_ns() - start) / 1e6)
+                if i == max_tokens - 1:
+                    break
+                history = mx.concatenate([history, tok])
+                logits = self.model(tok[None], cache=cache)[:, -1, :]
+            detok.finalize()
+
+        e2e_ms = (time.perf_counter_ns() - start) / 1e6
+        ttft_ms = token_times_ms[0]
+        gaps = np.diff(token_times_ms)
+        return RequestResult(
+            text=detok.text.strip(),
+            finish_reason="length",
+            prompt_tokens=int(ids.size),
+            generation_tokens=len(token_times_ms),
+            ttft_ms=ttft_ms,
+            e2e_ms=e2e_ms,
+            prefill_ms=prefill_ms,
+            decode_ms=e2e_ms - ttft_ms,
+            tail_ms=e2e_ms - token_times_ms[-1],
+            prompt_tps=ids.size / prefill_ms * 1000,
+            generation_tps=(len(gaps) / gaps.sum() * 1000) if len(gaps) else 0.0,
+            peak_memory_gb=mx.get_peak_memory() / 1e9,
+            token_times_ms=token_times_ms,
+            wall_start_unix=wall_start,
+        )
+
+    def generate(self, prompt: str, max_tokens: int, **gen_kwargs) -> RequestResult:
+        """Run one request. `gen_kwargs` go to `stream_generate` (e.g. logits_processors)."""
         if self.model is None:
             raise RuntimeError("Call load() before generate().")
 
@@ -86,7 +156,7 @@ class MLXBackend:
         last = None
 
         for response in stream_generate(
-            self.model, self.tokenizer, prompt=prompt, max_tokens=max_tokens
+            self.model, self.tokenizer, prompt=prompt, max_tokens=max_tokens, **gen_kwargs
         ):
             token_times_ms.append((time.perf_counter_ns() - start) / 1e6)
             text += response.text
@@ -105,6 +175,7 @@ class MLXBackend:
             e2e_ms=e2e_ms,
             prefill_ms=last.prompt_tokens / last.prompt_tps * 1000,
             decode_ms=e2e_ms - ttft_ms,
+            tail_ms=e2e_ms - token_times_ms[-1],
             prompt_tps=last.prompt_tps,
             generation_tps=last.generation_tps,
             peak_memory_gb=mx.get_peak_memory() / 1e9,
