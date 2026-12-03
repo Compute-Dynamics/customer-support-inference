@@ -34,6 +34,7 @@ GRAY, TEXT, TEXT2, GRID = "#9c9c9c", "#191919", "#666666", "#e6e6e6"
 
 plt.rcParams.update(
     {
+        "svg.fonttype": "none",
         "figure.dpi": 150,
         "savefig.dpi": 200,
         "savefig.bbox": "tight",
@@ -55,6 +56,13 @@ plt.rcParams.update(
         "legend.frameon": False,
     }
 )
+
+
+def save(fig, name: str) -> None:
+    """Save as SVG (vector, used in the docs) and PNG (slides, previews)."""
+    fig.savefig(OUT / f"{name}.svg")
+    fig.savefig(OUT / f"{name}.png")
+    plt.close(fig)
 
 
 def mad_outliers(s: pd.Series, k: float = 3.0) -> pd.Series:
@@ -108,8 +116,7 @@ def fig_timeline(df: pd.DataFrame, refs: list[str]) -> None:
     axes[0].legend(loc="upper left", bbox_to_anchor=(0, 1.32), ncol=3, fontsize=8)
     fig.tight_layout()
     axes[-1].set_xlabel("Request # (3 warm-up + 100 measured)")
-    fig.savefig(OUT / "01_ttft_timeline.png")
-    plt.close(fig)
+    save(fig, "01_ttft_timeline")
 
 
 def fig_warmup(df: pd.DataFrame, refs: list[str]) -> None:
@@ -132,8 +139,7 @@ def fig_warmup(df: pd.DataFrame, refs: list[str]) -> None:
     ax.set_ylim(0, max(cold) * 1.3)
     ax.legend(loc="upper right", ncol=2, fontsize=8)
     ax.grid(axis="x", visible=False)
-    fig.savefig(OUT / "02_warmup_effect.png")
-    plt.close(fig)
+    save(fig, "02_warmup_effect")
 
 
 def fig_distribution(df: pd.DataFrame, refs: list[str]) -> None:
@@ -148,8 +154,7 @@ def fig_distribution(df: pd.DataFrame, refs: list[str]) -> None:
     ax.set_ylabel("Requests")
     ax.set_title(f"TTFT distribution, {len(refs)} reference runs pooled (n={len(m)})")
     ax.grid(axis="x", visible=False)
-    fig.savefig(OUT / "03_ttft_distribution.png")
-    plt.close(fig)
+    save(fig, "03_ttft_distribution")
 
 
 def fig_breakdown(df: pd.DataFrame, refs: list[str]) -> None:
@@ -176,8 +181,7 @@ def fig_breakdown(df: pd.DataFrame, refs: list[str]) -> None:
     ax.set_xlabel("Median latency (ms), 3 reference runs pooled")
     ax.set_title("Where the time goes: TTFT is almost entirely prefill")
     ax.grid(axis="y", visible=False)
-    fig.savefig(OUT / "04_latency_breakdown.png")
-    plt.close(fig)
+    save(fig, "04_latency_breakdown")
 
 
 def fig_runs(df: pd.DataFrame, meta: pd.DataFrame) -> None:
@@ -196,8 +200,7 @@ def fig_runs(df: pd.DataFrame, meta: pd.DataFrame) -> None:
     ax.set_ylabel("TTFT (ms)")
     ax.set_title("Run-to-run comparison (box = IQR, whiskers = min-max)")
     ax.grid(axis="x", visible=False)
-    fig.savefig(OUT / "05_run_comparison.png")
-    plt.close(fig)
+    save(fig, "05_run_comparison")
 
 
 def results_table(df: pd.DataFrame, meta: pd.DataFrame, refs: list[str]) -> str:
