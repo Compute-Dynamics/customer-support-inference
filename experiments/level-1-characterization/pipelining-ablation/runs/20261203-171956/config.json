@@ -1,0 +1,42 @@
+{
+  "benchmark": "pipelining_ablation",
+  "backend": "mlx",
+  "model_id": "mlx-community/Qwen3-4B-4bit",
+  "enable_thinking": false,
+  "engines": [
+    "original",
+    "patched",
+    "sync"
+  ],
+  "levels": [
+    1,
+    2,
+    8,
+    64
+  ],
+  "eos_max_tokens": 128,
+  "reps": 20,
+  "warmup": 2,
+  "seed": 0,
+  "concurrency": 1,
+  "sampling": "mlx-lm default (greedy, temp=0)",
+  "patch": "--- mlx_lm/generate.py (generate_step)\n+++ patched\n@@ -156,5 +156,5 @@\n         n = 0\n         while True:\n-            if n != max_tokens:\n+            if max_tokens < 0 or n + 1 < max_tokens:\n                 next_y, next_logprobs = _step(y)\n                 mx.async_eval(next_y, next_logprobs)\n",
+  "messages": {
+    "length": [
+      {
+        "role": "user",
+        "content": "You are a customer support agent. Write a detailed, polite reply to the following customer ticket, explaining the next steps.\n\nTicket: I was charged twice for my order."
+      }
+    ],
+    "eos": [
+      {
+        "role": "user",
+        "content": "Classify the following customer ticket.\nAvailable categories: billing, technical, refund, delivery, other.\nReturn only the category name.\n\nTicket: I was charged twice for my order."
+      }
+    ]
+  },
+  "prompts": {
+    "length": "<|im_start|>user\nYou are a customer support agent. Write a detailed, polite reply to the following customer ticket, explaining the next steps.\n\nTicket: I was charged twice for my order.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "eos": "<|im_start|>user\nClassify the following customer ticket.\nAvailable categories: billing, technical, refund, delivery, other.\nReturn only the category name.\n\nTicket: I was charged twice for my order.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+  }
+}
