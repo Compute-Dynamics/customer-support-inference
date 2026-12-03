@@ -108,7 +108,7 @@ def main() -> None:
     p.add_argument("--reps", type=int, default=15)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument(
-        "--out", type=Path, default=Path("experiments/inference-baseline/output-length-scaling/runs")
+        "--out", type=Path, default=Path("experiments/level-1-characterization/output-length-scaling/runs")
     )
     args = p.parse_args()
 

@@ -1,4 +1,6 @@
-# Baseline A — Single-request latency
+# Runtime Stability — Protocol
+
+> Level 1 · Characterization · formerly "Baseline A"
 
 ## Question
 

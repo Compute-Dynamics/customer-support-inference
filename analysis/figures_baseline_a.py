@@ -1,4 +1,4 @@
-"""Generate publication figures and result tables for Baseline A.
+"""Generate publication figures and result tables for Runtime Stability (formerly Baseline A).
 
 Reference runs = runs recorded from a clean, committed tree (env.git_dirty is
 False; None means unknown and is not a reference). Other runs are kept as
@@ -7,8 +7,8 @@ False; None means unknown and is not a reference). Other runs are kept as
 Usage:
     uv run python analysis/figures_baseline_a.py
 Outputs:
-    experiments/inference-baseline/baseline-a/figures/*.png
-    experiments/inference-baseline/baseline-a/figures/results.md
+    experiments/level-1-characterization/runtime-stability/figures/*.png
+    experiments/level-1-characterization/runtime-stability/figures/results.md
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-EXP = ROOT / "experiments" / "inference-baseline" / "baseline-a"
+EXP = ROOT / "experiments" / "level-1-characterization" / "runtime-stability"
 RUNS = EXP / "runs"
 OUT = EXP / "figures"
 

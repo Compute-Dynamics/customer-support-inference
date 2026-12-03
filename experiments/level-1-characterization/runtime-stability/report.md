@@ -1,9 +1,11 @@
-# Baseline A: Single-Request Latency Stability on Apple M3 Pro
+# Runtime Stability: Single-Request Latency on Apple M3 Pro
+
+Level 1 · Characterization · formerly "Baseline A"
 
 By the Compute Dynamics team · 2026-12-03 · commit `579111c`
 
 ## Table of Contents
-- [Baseline A: Single-Request Latency Stability on Apple M3 Pro](#baseline-a-single-request-latency-stability-on-apple-m3-pro)
+- [Runtime Stability: Single-Request Latency on Apple M3 Pro](#runtime-stability-single-request-latency-on-apple-m3-pro)
   - [Table of Contents](#table-of-contents)
   - [TL;DR](#tldr)
   - [Introduction](#introduction)
@@ -33,7 +35,7 @@ By the Compute Dynamics team · 2026-12-03 · commit `579111c`
 ## Introduction
 
 Before comparing backends, quantizations or concurrency levels, we need to know how much a single
-measurement can be trusted. Baseline A answers the simplest possible question: if the **exact same
+measurement can be trusted. This experiment answers the simplest possible question: if the **exact same
 request** is sent **one at a time** to a model that stays loaded, how much does latency vary, and why?
 
 The result is the reference every later experiment is compared against, and the noise floor below
@@ -171,6 +173,6 @@ from a committed tree count as reference runs.
 
 | Experiment | Question |
 |---|---|
-| Baseline A, extra runs | Variance across sessions (after reboot, applications closed) |
+| Runtime Stability, extra runs | Variance across sessions (after reboot, applications closed) |
 | [Output Length Scaling](../output-length-scaling/report.md) | True per-token decode cost (TPOT / ITL) with long outputs (published) |
-| [Baseline B](../baseline-b/README.md) | Latency and throughput under concurrency (`mlx_lm.server` + AIPerf) |
+| [Concurrency Scaling](../../level-2-real-world-workloads/concurrency-scaling/README.md) | Latency and throughput under concurrency (`mlx_lm.server` + AIPerf) |

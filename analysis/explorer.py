@@ -13,14 +13,24 @@ def _():
     import marimo as mo
     import pandas as pd
 
-    EXPERIMENTS_DIR = Path(__file__).resolve().parents[1] / "experiments" / "inference-baseline"
-    return EXPERIMENTS_DIR, alt, json, mo, pd
+    EXPERIMENTS_DIR = Path(__file__).resolve().parents[1] / "experiments"
+    # The views below expect the single-request schema written by the
+    # baseline_a runner (Runtime Stability); other experiments have their own figures.
+    SUPPORTED_BENCHMARKS = {"baseline_a"}
+    return EXPERIMENTS_DIR, SUPPORTED_BENCHMARKS, alt, json, mo, pd
 
 
 @app.cell
-def _(EXPERIMENTS_DIR, mo):
+def _(EXPERIMENTS_DIR, SUPPORTED_BENCHMARKS, json, mo):
+    def _benchmark(exp_dir):
+        configs = sorted(exp_dir.glob("runs/*/config.json"))
+        return json.loads(configs[-1].read_text()).get("benchmark") if configs else None
+
+    # experiments/<level>/<experiment>/runs/<timestamp>/
     experiments = sorted(
-        p.name for p in EXPERIMENTS_DIR.iterdir() if (p / "runs").is_dir() and any((p / "runs").iterdir())
+        str(p.relative_to(EXPERIMENTS_DIR))
+        for p in EXPERIMENTS_DIR.glob("*/*")
+        if _benchmark(p) in SUPPORTED_BENCHMARKS
     )
     experiment_picker = mo.ui.dropdown(
         options=experiments, value=experiments[0] if experiments else None, label="Experiment"
@@ -40,7 +50,7 @@ def _(mo):
     mo.md("""
     # Inference benchmark explorer
 
-    Interactive exploration of raw runs (`experiments/inference-baseline/<experiment>/runs/`).
+    Interactive exploration of raw runs (`experiments/<level>/<experiment>/runs/`).
     Warm-up requests are shown but excluded from the statistics.
     """)
 

@@ -5,8 +5,8 @@ Uses the most recent run that was recorded from a clean, committed tree.
 Usage:
     uv run python analysis/figures_output_length_scaling.py
 Outputs:
-    experiments/inference-baseline/output-length-scaling/figures/*.{svg,png}
-    experiments/inference-baseline/output-length-scaling/figures/results.md
+    experiments/level-1-characterization/output-length-scaling/figures/*.{svg,png}
+    experiments/level-1-characterization/output-length-scaling/figures/results.md
 """
 
 from __future__ import annotations
@@ -22,12 +22,12 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-EXP = ROOT / "experiments" / "inference-baseline" / "output-length-scaling"
+EXP = ROOT / "experiments" / "level-1-characterization" / "output-length-scaling"
 RUNS = EXP / "runs"
 OUT = EXP / "figures"
 ENGINE_COLOR = {"pipelined": BLUE, "sync": ORANGE}
 ENGINE_LABEL = {"pipelined": "mlx-lm (pipelined)", "sync": "Sync control (no pipelining)"}
-BASELINE_A_DECODE_MS = 33.4  # median decode of the Baseline A reference runs
+BASELINE_A_DECODE_MS = 33.4  # median decode of the Runtime Stability reference runs
 
 
 def save(fig, name: str) -> None:
@@ -112,7 +112,7 @@ def fig_explain_33ms(df: pd.DataFrame) -> None:
     tail = p["tail_ms"].median()
     n2 = p[p["n_target"] == 2]["decode_ms"].median()
     rows = [
-        ("Baseline A\n(measured)", [(BASELINE_A_DECODE_MS, GRAY, "")]),
+        ("Runtime Stability\n(measured)", [(BASELINE_A_DECODE_MS, GRAY, "")]),
         ("This experiment, N = 2\n(measured)", [(n2, GRAY, "")]),
         ("Model:\n1 decode step + tail", [(tpot, BLUE, "1 decode step"), (tail, ORANGE, "Tail (wasted step + sync)")]),
     ]
@@ -130,7 +130,7 @@ def fig_explain_33ms(df: pd.DataFrame) -> None:
     ax.invert_yaxis()
     ax.set_xlim(0, max(BASELINE_A_DECODE_MS, n2, tpot + tail) * 1.2)
     ax.set_xlabel("Time after the first token (ms)")
-    ax.set_title("Baseline A's 33 ms = one decode step + a fixed end-of-generation cost")
+    ax.set_title("Runtime Stability's 33 ms = one decode step + a fixed end-of-generation cost")
     ax.grid(axis="y", visible=False)
     save(fig, "04_explaining_33ms")
 

@@ -1,4 +1,4 @@
-"""Baseline A — single-request latency stability.
+"""Runtime Stability (formerly Baseline A) — single-request latency stability.
 
 Same prompt, concurrency 1, model loaded once. Warm-up requests are recorded
 (phase="warmup") but excluded from the summary statistics, so the warm-up
@@ -49,7 +49,7 @@ def main() -> None:
     p.add_argument("--warmup", type=int, default=3)
     p.add_argument("--iterations", type=int, default=100)
     p.add_argument("--max-tokens", type=int, default=128)
-    p.add_argument("--out", type=Path, default=Path("experiments/inference-baseline/baseline-a/runs"))
+    p.add_argument("--out", type=Path, default=Path("experiments/level-1-characterization/runtime-stability/runs"))
     args = p.parse_args()
 
     backend = MLXBackend(MODEL_ID)

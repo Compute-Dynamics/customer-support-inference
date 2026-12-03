@@ -13,7 +13,7 @@ By the Compute Dynamics team · 2026-12-03 · commit `8096684` · run `20261203-
     - [Hypotheses](#hypotheses)
     - [Decode Time Is Linear in N](#decode-time-is-linear-in-n)
     - [The Fixed Cost Is the Pipelined Step](#the-fixed-cost-is-the-pipelined-step)
-    - [Explaining Baseline A's 33 ms](#explaining-baseline-as-33-ms)
+    - [Explaining Runtime Stability's 33 ms](#explaining-runtime-stabilitys-33-ms)
     - [Per-Token Cost](#per-token-cost)
     - [KV Cache Growth](#kv-cache-growth)
     - [When Does Pipelining Pay Off?](#when-does-pipelining-pay-off)
@@ -24,7 +24,7 @@ By the Compute Dynamics team · 2026-12-03 · commit `8096684` · run `20261203-
 
 ## TL;DR
 
-- **Answer to the question**: Baseline A's ~33 ms after the first token is **one decode step (18.7 ms)
+- **Answer to the question**: Runtime Stability's ~33 ms after the first token is **one decode step (18.7 ms)
   plus a fixed end-of-generation cost (14.1 ms)**. Measured at N = 2: 32.6 ms.
 - **The fixed cost is caused by mlx-lm's pipelining.** The engine launches the next decode step before
   returning the current token; when generation stops, it still waits for that unused step. Removing
@@ -41,7 +41,7 @@ By the Compute Dynamics team · 2026-12-03 · commit `8096684` · run `20261203-
 
 ## Introduction
 
-[Baseline A](../baseline-a/report.md) found that a classification request spends ~33 ms after its first
+[Runtime Stability](../runtime-stability/report.md) found that a classification request spends ~33 ms after its first
 token, although it only generates one more token (end-of-sequence). With ~2.3 GB of weights and
 ~150 GB/s of memory bandwidth, one decode step should take ~15–20 ms. This experiment asks whether that
 time comes from **per-token computation** or from **fixed costs of the inference engine**, by varying the
@@ -71,7 +71,7 @@ absent from an engine that evaluates each step before building the next.
 |---|---|
 | Model | `mlx-community/Qwen3-4B-4bit` (INT4), revision `4dcb3d1` |
 | Hardware | Apple M3 Pro, 18 GB, macOS 26.3, **battery power** (see Limitations) |
-| Prompt | Draft a reply to Baseline A's customer ticket (46 prompt tokens), thinking disabled |
+| Prompt | Draft a reply to Runtime Stability's customer ticket (46 prompt tokens), thinking disabled |
 | Output length N | 1, 2, 4, 8, 16, 32, 64, 128, 256, 512 tokens, exact (end-of-sequence masked) |
 | Engines | `pipelined`: mlx-lm `stream_generate`. `sync`: reference greedy loop without pipelining, same `wired_limit` context, identical output text |
 | Design | 20 cells (engine × N), shuffled with a fixed seed in each of 15 repetitions: 300 measured requests |
@@ -89,7 +89,7 @@ The protocol and hypotheses were committed before the run: [README.md](README.md
 | H1 | Decode time is linear in N | R² = 0.99948 (pipelined), 0.99822 (sync) | **Supported** |
 | H2 | TPOT is close to the bandwidth floor (15–20 ms) | 18.88 ms [18.81, 18.96] | **Supported** |
 | H3 | The fixed cost is the wasted pipelined step | Tail 14.0 ms pipelined vs 0.3 ms sync, at every N | **Supported** |
-| H4 | Baseline A's 33 ms = 1 decode step + fixed cost | 18.7 + 14.1 = 32.7 ms; N = 2 measured 32.6 ms; Baseline A 33.4 ms | **Supported** |
+| H4 | Runtime Stability's 33 ms = 1 decode step + fixed cost | 18.7 + 14.1 = 32.7 ms; N = 2 measured 32.6 ms; Runtime Stability 33.4 ms | **Supported** |
 
 <p align="center"><sub><em>Table 1: Pre-registered hypotheses and outcomes.</em></sub></p>
 
@@ -123,12 +123,12 @@ change is removing the one-step-ahead pipeline, while the generated text is iden
 shorter than one full step (14.0 vs 18.9 ms) because the wasted step starts running before the last
 token is returned.
 
-### Explaining Baseline A's 33 ms
+### Explaining Runtime Stability's 33 ms
 
 <div align="center">
 <img src="figures/04_explaining_33ms.svg" width="850">
 </div>
-<p align="center"><sub><em>Figure 3: Time after the first token. Baseline A (natural end-of-sequence) and this experiment at N = 2 (forced length) match the model of one decode step plus the fixed tail within 1 ms.</em></sub></p>
+<p align="center"><sub><em>Figure 3: Time after the first token. Runtime Stability (natural end-of-sequence) and this experiment at N = 2 (forced length) match the model of one decode step plus the fixed tail within 1 ms.</em></sub></p>
 
 The answer to the experiment's question: **57 % of the 33 ms is computation (one decode step) and 43 % is
 a fixed engine cost** (the wasted pipelined step and its synchronization). The match also shows that
@@ -195,7 +195,7 @@ This matters more than the tail for short outputs and is the subject of the next
 ## Limitations
 
 1. **Battery power.** The run was recorded on battery, against the protocol's recommendation. TTFT and
-   decode values agree with Baseline A (on AC power) within 2 %, but absolute numbers should be
+   decode values agree with Runtime Stability (on AC power) within 2 %, but absolute numbers should be
    confirmed on AC power.
 2. **Single run, single session.** Fit confidence intervals are tight, but run-to-run variance is not
    measured here.
@@ -222,4 +222,4 @@ make figures        # regenerates figures/ (SVG + PNG) and figures/results.md
 | TTFT under pipelining | Is the 16 ms TTFT gap caused by the first token waiting for step 2, or by two-call prompt processing? |
 | Repeat on AC power | Confirm absolute numbers and run-to-run variance |
 | Long-context decode | How do TPOT and KV cache reallocation scale with context (2K–32K tokens)? |
-| [Baseline B](../baseline-b/README.md) | Latency and throughput under concurrency |
+| [Concurrency Scaling](../../level-2-real-world-workloads/concurrency-scaling/README.md) | Latency and throughput under concurrency |
