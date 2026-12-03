@@ -1,40 +1,74 @@
-# customer-support-inference
+<div align="center">
 
-A **benchmark harness** to measure, compare and understand the performance of LLM inference systems.
+Customer Support Inference
+===========================
+<h4>A benchmark harness to measure, compare and understand LLM inference systems, using customer support as a production-representative workload.</h4>
 
-Customer support is the **experimental workload**: it is representative of a production use case
-(short prompts, short to medium outputs, latency-sensitive). This repository does not build a chatbot.
+[![python](https://img.shields.io/badge/python-3.12-green)](https://www.python.org/downloads/release/python-3120/)
+[![mlx](https://img.shields.io/badge/mlx-0.32.5-green)](https://github.com/ml-explore/mlx)
+[![mlx-lm](https://img.shields.io/badge/mlx--lm-0.32.2-green)](https://github.com/ml-explore/mlx-lm)
+[![model](https://img.shields.io/badge/model-Qwen3--4B%20INT4-blue)](https://huggingface.co/mlx-community/Qwen3-4B-4bit)
+[![hardware](https://img.shields.io/badge/hardware-Apple%20M3%20Pro-lightgrey)](#)
 
-## Key results
+[Reports](#reports)&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;[Performance](#performance)&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;[Getting Started](#getting-started)&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;[Roadmap](#roadmap)
 
-**Baseline A** — Qwen3-4B INT4, MLX, Apple M3 Pro, one request at a time ([report](experiments/inference-baseline/baseline-a/report.md))
+---
+<div align="left">
+
+## Latest News
+
+* [12/03] **Baseline A: Single-Request Latency Stability on Apple M3 Pro** — TTFT of 128 ms with a CV of ~1 % under good conditions; cold start costs 3.7×.
+[Read the report](experiments/inference-baseline/baseline-a/report.md)
+
+## Overview
+
+This repository is **not** a chatbot. It is an experimental environment for inference performance:
+every experiment has a written protocol, raw per-request data, captured environment (hardware, OS,
+library versions, model revision, git commit) and a report with reproducible figures.
+
+Customer support is the workload because it is representative of production traffic: short prompts,
+short to medium outputs, and strict latency expectations.
+
+## Performance
+
+**Baseline A** — Qwen3-4B INT4 · MLX · Apple M3 Pro · concurrency 1 · 48-token prompt
 
 | Metric | Value |
 |---|---|
 | TTFT p50 | **128.0 ms ± 3.9 ms** (3 runs) |
 | TTFT p95 / p99 (300 requests) | 146.5 / 153.1 ms |
 | E2E p50 | ~160 ms |
-| Cold start | 429–497 ms (≈ 3.7×), gone from the 2nd request |
+| Cold start (1st request) | 429–497 ms (≈ 3.7×) |
 | Prefill share of TTFT | > 99 % |
-| Accuracy (classification) | 100 % |
+| Accuracy | 100 % |
 | Peak memory | 2.54 GB |
 
-![Breakdown](experiments/inference-baseline/baseline-a/figures/04_latency_breakdown.png)
+<div align="center">
+<img src="experiments/inference-baseline/baseline-a/figures/04_latency_breakdown.svg" width="900">
+</div>
+<p align="center"><sub><em>Figure 1: Median latency breakdown of a single classification request. TTFT is almost entirely prefill; one decode step plus end-of-sequence handling costs 33.8 ms.</em></sub></p>
 
-## Progress
+## Reports
 
-| Step | Question | Status |
+| Experiment | Question | Status |
 |---|---|---|
-| [Baseline A](experiments/inference-baseline/baseline-a/) | Single-request latency stability |  Done |
-| [Baseline A′](experiments/inference-baseline/baseline-a-prime/) | True decode cost (TPOT / ITL) | Planned |
-| [Baseline B](experiments/inference-baseline/baseline-b/) | Latency and throughput under concurrency | Planned |
+| [Baseline A](experiments/inference-baseline/baseline-a/report.md) | How stable is single-request latency? | Published |
+| [Baseline A′](experiments/inference-baseline/baseline-a-prime/README.md) | What is the true per-token decode cost? | Planned |
+| [Baseline B](experiments/inference-baseline/baseline-b/README.md) | How do latency and throughput scale with concurrency? | Planned |
 
-## Layout
+## Getting Started
+
+```bash
+uv sync          # install dependencies (Python 3.12)
+make bench       # run Baseline A once → experiments/inference-baseline/baseline-a/runs/<timestamp>/
+make figures     # regenerate figures (SVG + PNG) and the results table
+make viz         # interactive exploration with marimo (open in Safari or Chrome)
+```
+
+## Repository Layout
 
 ```
 customer-support-inference/
-├── README.md                       # Overview and key results
-├── Makefile                        # make bench / make figures / make viz
 ├── src/customer_support_inference/
 │   ├── backends/mlx_backend.py     # Instrumented MLX backend
 │   └── benchmarks/baseline_a.py    # Baseline A runner
@@ -42,20 +76,16 @@ customer-support-inference/
 │   ├── explorer.py                 # Interactive marimo notebook
 │   └── figures_baseline_a.py       # Figure and table generation
 └── experiments/inference-baseline/
-    ├── baseline-a/
-    │   ├── README.md               # Experimental protocol
-    │   ├── report.md               # Analysis
-    │   ├── figures/                # Publication figures (generated)
-    │   └── runs/                   # Raw data
+    ├── baseline-a/                 # README (protocol), report, figures/, runs/
     ├── baseline-a-prime/
     └── baseline-b/
 ```
 
-## Getting started
+## Roadmap
 
-```bash
-uv sync          # dependencies (Python 3.12)
-make bench       # run Baseline A once
-make figures     # regenerate figures and the results table
-make viz         # interactive exploration (marimo; open in Safari or Chrome)
-```
+- [x] Instrumented in-process MLX backend
+- [x] Baseline A: single-request latency stability
+- [ ] Baseline A′: decode cost with long outputs
+- [ ] Baseline B: concurrency sweep with `mlx_lm.server` + AIPerf
+- [ ] System telemetry (CPU/GPU load, frequency, temperature) in run metadata
+- [ ] Additional backends (llama.cpp, vLLM)
