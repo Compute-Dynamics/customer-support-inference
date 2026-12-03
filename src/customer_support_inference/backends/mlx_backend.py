@@ -85,7 +85,9 @@ class MLXBackend:
         Each decode step is evaluated before the next one is built, so no
         speculative step is left in flight when generation stops. Used as a
         control to attribute the end-of-generation cost of `generate()`.
-        Same wired-limit context as `stream_generate`.
+        Same wired-limit context as `stream_generate`. Like stream_generate, it
+        stops on end-of-sequence (unless ignore_eos), counts the EOS token in
+        generation_tokens and leaves it out of the text.
         """
         from mlx_lm.generate import wired_limit
         from mlx_lm.models.cache import make_prompt_cache
@@ -98,6 +100,8 @@ class MLXBackend:
         start = time.perf_counter_ns()
         token_times_ms: list[float] = []
         processors = self._eos_processors(ignore_eos)
+        eos = set(self.eos_token_ids)
+        finish_reason = "length"
 
         with wired_limit(self.model, [mx.default_stream(mx.default_device())]):
             ids = mx.array(self.tokenizer.encode(prompt, add_special_tokens=False))
@@ -113,8 +117,12 @@ class MLXBackend:
                     logits = proc(history, logits)
                 tok = mx.argmax(logits, axis=-1)
                 mx.eval(tok)
-                detok.add_token(tok.item())
+                token = tok.item()
                 token_times_ms.append((time.perf_counter_ns() - start) / 1e6)
+                if not ignore_eos and token in eos:
+                    finish_reason = "stop"
+                    break
+                detok.add_token(token)
                 if i == max_tokens - 1:
                     break
                 history = mx.concatenate([history, tok])
@@ -126,7 +134,7 @@ class MLXBackend:
         gaps = np.diff(token_times_ms)
         return RequestResult(
             text=detok.text.strip(),
-            finish_reason="length",
+            finish_reason=finish_reason,
             prompt_tokens=int(ids.size),
             generation_tokens=len(token_times_ms),
             ttft_ms=ttft_ms,
@@ -140,6 +148,16 @@ class MLXBackend:
             token_times_ms=token_times_ms,
             wall_start_unix=wall_start,
         )
+
+    def generate_patched(self, prompt: str, max_tokens: int, ignore_eos: bool = False) -> RequestResult:
+        """generate() with mlx-lm's generate_step patched to skip the last pipelined step.
+
+        See backends/mlx_patches.py; only one line of mlx-lm differs.
+        """
+        from customer_support_inference.backends.mlx_patches import skip_last_pipelined_step
+
+        with skip_last_pipelined_step():
+            return self.generate(prompt, max_tokens, ignore_eos)
 
     def generate(self, prompt: str, max_tokens: int, ignore_eos: bool = False) -> RequestResult:
         """Run one request through mlx-lm `stream_generate` (one-step-ahead pipelined)."""

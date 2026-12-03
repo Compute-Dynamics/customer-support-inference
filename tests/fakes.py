@@ -8,8 +8,9 @@ from customer_support_inference.core.records import RequestResult
 class FakeBackend:
     """Synthetic timings with known ground truth.
 
-    generate():      TTFT 100 ms, 20 ms per extra token, 14 ms tail (pipelined-like)
-    generate_sync(): TTFT 100 ms, 21 ms per extra token, no tail (control-like)
+    generate():         TTFT 100 ms, 20 ms per extra token, 14 ms tail (pipelined-like)
+    generate_patched(): like generate(), but no tail when stopping on max_tokens
+    generate_sync():    TTFT 100 ms, 21 ms per extra token, no tail (control-like)
     Without ignore_eos, generation stops after `natural_length` tokens.
     """
 
@@ -50,6 +51,10 @@ class FakeBackend:
     def generate(self, prompt: str, max_tokens: int, ignore_eos: bool = False) -> RequestResult:
         self.calls.append(("generate", max_tokens, ignore_eos))
         return self._result(max_tokens, ignore_eos, tpot=20.0, tail=14.0)
+
+    def generate_patched(self, prompt: str, max_tokens: int, ignore_eos: bool = False) -> RequestResult:
+        self.calls.append(("generate_patched", max_tokens, ignore_eos))
+        return self._result(max_tokens, ignore_eos, tpot=20.0, tail=0.0 if ignore_eos else 14.0)
 
     def generate_sync(self, prompt: str, max_tokens: int, ignore_eos: bool = False) -> RequestResult:
         self.calls.append(("generate_sync", max_tokens, ignore_eos))
