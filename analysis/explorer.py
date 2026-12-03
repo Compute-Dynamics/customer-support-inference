@@ -13,16 +13,34 @@ def _():
     import marimo as mo
     import pandas as pd
 
-    RUNS_DIR = Path(__file__).parent / "runs"
-    return RUNS_DIR, alt, json, mo, pd
+    EXPERIMENTS_DIR = Path(__file__).resolve().parents[1] / "experiments" / "inference-baseline"
+    return EXPERIMENTS_DIR, alt, json, mo, pd
+
+
+@app.cell
+def _(EXPERIMENTS_DIR, mo):
+    experiments = sorted(
+        p.name for p in EXPERIMENTS_DIR.iterdir() if (p / "runs").is_dir() and any((p / "runs").iterdir())
+    )
+    experiment_picker = mo.ui.dropdown(
+        options=experiments, value=experiments[0] if experiments else None, label="Experiment"
+    )
+    experiment_picker
+    return (experiment_picker,)
+
+
+@app.cell
+def _(EXPERIMENTS_DIR, experiment_picker):
+    RUNS_DIR = EXPERIMENTS_DIR / experiment_picker.value / "runs"
+    return (RUNS_DIR,)
 
 
 @app.cell
 def _(mo):
     mo.md("""
-    # Baseline A — Single-request latency stability
+    # Inference benchmark explorer
 
-    Qwen3-4B INT4 · MLX · concurrency 1 · same ticket repeated.
+    Interactive exploration of raw runs (`experiments/inference-baseline/<experiment>/runs/`).
     Warm-up requests are shown but excluded from the statistics.
     """)
 
@@ -283,17 +301,6 @@ def _(all_measured, alt):
         x=alt.X("run:N", title=None),
         y=alt.Y("ttft_ms:Q", title="TTFT (ms)", scale=alt.Scale(zero=False)),
     ).properties(width=750, height=260)
-
-
-@app.cell
-def _():
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    """)
 
 
 if __name__ == "__main__":
