@@ -6,6 +6,7 @@ bench:
 
 figures:
 	uv run python analysis/figures_baseline_a.py
+	uv run python analysis/figures_output_length_scaling.py
 
 bench-length:
 	uv run python -m customer_support_inference.benchmarks.output_length_scaling

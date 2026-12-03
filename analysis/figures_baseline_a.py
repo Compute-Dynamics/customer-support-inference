@@ -16,9 +16,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import matplotlib
+from plot_style import AQUA, BLUE, GRAY, ORANGE, TEXT, TEXT2  # sets the Agg backend first
+from plot_style import save as _save
 
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
@@ -28,41 +28,9 @@ EXP = ROOT / "experiments" / "inference-baseline" / "baseline-a"
 RUNS = EXP / "runs"
 OUT = EXP / "figures"
 
-# Reference palette (dataviz skill, light mode); slots 1-3 validate all-pairs.
-BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
-GRAY, TEXT, TEXT2, GRID = "#9c9c9c", "#191919", "#666666", "#e6e6e6"
-
-plt.rcParams.update(
-    {
-        "svg.fonttype": "none",
-        "figure.dpi": 150,
-        "savefig.dpi": 200,
-        "savefig.bbox": "tight",
-        "font.size": 10,
-        "axes.edgecolor": GRID,
-        "axes.labelcolor": TEXT2,
-        "axes.titlesize": 11,
-        "axes.titleweight": "bold",
-        "axes.titlelocation": "left",
-        "axes.titlecolor": TEXT,
-        "axes.spines.top": False,
-        "axes.spines.right": False,
-        "axes.grid": True,
-        "axes.axisbelow": True,
-        "grid.color": GRID,
-        "grid.linewidth": 0.8,
-        "xtick.color": TEXT2,
-        "ytick.color": TEXT2,
-        "legend.frameon": False,
-    }
-)
-
 
 def save(fig, name: str) -> None:
-    """Save as SVG (vector, used in the docs) and PNG (slides, previews)."""
-    fig.savefig(OUT / f"{name}.svg")
-    fig.savefig(OUT / f"{name}.png")
-    plt.close(fig)
+    _save(fig, OUT, name)
 
 
 def mad_outliers(s: pd.Series, k: float = 3.0) -> pd.Series:
