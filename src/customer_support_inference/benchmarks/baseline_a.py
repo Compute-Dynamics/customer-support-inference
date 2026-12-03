@@ -49,7 +49,7 @@ def _sh(cmd: list[str]) -> str | None:
 
 def capture_env(backend: MLXBackend) -> dict:
     root = Path(__file__).resolve().parents[3]
-    git_status = _sh(["git", "-C", str(root), "status", "--porcelain"])
+    git_status = _sh(["git", "-C", str(root), "status", "--porcelain", "--untracked-files=no"])
     return {
         "chip": _sh(["sysctl", "-n", "machdep.cpu.brand_string"]),
         "memory_gb": int(_sh(["sysctl", "-n", "hw.memsize"]) or 0) / 2**30,
