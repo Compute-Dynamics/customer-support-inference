@@ -1,6 +1,6 @@
 # Output Length Scaling — Protocol
 
-> Status: **in progress** · Protocol written before the reference run
+> Status: **published**, see [report.md](report.md) · Protocol written before the reference run
 
 ## Question
 

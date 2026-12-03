@@ -17,6 +17,9 @@ Customer Support Inference
 
 ## Latest News
 
+* [12/03] **Output Length Scaling: Where Decode Time Goes in mlx-lm** — Baseline A's 33 ms after the first token is one decode step (18.7 ms) plus a 14 ms fixed cost from mlx-lm's one-step-ahead pipelining; decode scales at 18.9 ms per token.
+[Read the report](experiments/inference-baseline/output-length-scaling/report.md)
+
 * [12/03] **Baseline A: Single-Request Latency Stability on Apple M3 Pro** — TTFT of 128 ms with a CV of ~1 % under good conditions; cold start costs 3.7×.
 [Read the report](experiments/inference-baseline/baseline-a/report.md)
 
@@ -58,7 +61,7 @@ to 125–139 ms for the next request.
 | Experiment | Question | Status |
 |---|---|---|
 | [Baseline A](experiments/inference-baseline/baseline-a/report.md) | How stable is single-request latency? | Published |
-| [Output Length Scaling](experiments/inference-baseline/output-length-scaling/README.md) | Does decode time come from per-token compute or fixed engine costs? | In progress |
+| [Output Length Scaling](experiments/inference-baseline/output-length-scaling/report.md) | Does decode time come from per-token compute or fixed engine costs? | Published |
 | [Baseline B](experiments/inference-baseline/baseline-b/README.md) | How do latency and throughput scale with concurrency? | Planned |
 
 ## Getting Started
@@ -90,7 +93,9 @@ customer-support-inference/
 
 - [x] Instrumented in-process MLX backend
 - [x] Baseline A: single-request latency stability
-- [ ] Output Length Scaling: per-token compute vs fixed engine costs
+- [x] Output Length Scaling: per-token compute vs fixed engine costs
+- [ ] TTFT under pipelining: explain the 16 ms TTFT gap
+- [ ] Long-context decode: TPOT and KV cache growth from 2K to 32K tokens
 - [ ] Baseline B: concurrency sweep with `mlx_lm.server` + AIPerf
 - [ ] System telemetry (CPU/GPU load, frequency, temperature) in run metadata
 - [ ] Additional backends (llama.cpp, vLLM)
