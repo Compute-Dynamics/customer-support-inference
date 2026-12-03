@@ -17,3 +17,12 @@ Run `20261203-161420`. Values in ms (medians over repetitions).
 | 128 | 2390.0 | 2511.1 | 14.2 | 0.4 | 18.67 | 19.73 |
 | 256 | 4796.7 | 5072.0 | 14.3 | 0.4 | 18.73 | 19.81 |
 | 512 | 9670.8 | 10222.9 | 14.7 | 0.4 | 18.87 | 19.98 |
+
+## Replication
+
+| Run | Power | Engine | Median TPOT | Tail | Decode CV at N = 512 | Fit TPOT | Fit fixed |
+|---|---|---|---|---|---|---|---|
+| `20261203-161420` | battery | mlx-lm (pipelined) | 18.67 | 14.07 | 1.6 % | 18.88 | 14.0 |
+| `20261203-161420` | battery | Sync control (no pipelining) | 19.75 | 0.35 | 3.7 % | 19.99 | 0.3 |
+| `20261203-172204` | AC | mlx-lm (pipelined) | 18.77 | 14.19 | 6.2 % | 19.34 | 14.7 |
+| `20261203-172204` | AC | Sync control (no pipelining) | 19.90 | 0.37 | 8.9 % | 20.69 | 0.4 |

@@ -1,6 +1,6 @@
 # Pipelining Ablation — Protocol
 
-> Level 1 · Characterization · Status: **planned** · Protocol written before the reference run
+> Level 1 · Characterization · Status: **done**, see [report.md](report.md) · Protocol written before the reference run
 
 ## Question
 

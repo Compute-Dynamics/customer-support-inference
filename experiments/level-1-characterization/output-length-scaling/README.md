@@ -1,6 +1,6 @@
 # Output Length Scaling — Protocol
 
-> Status: **in progress** · first report published in [report.md](report.md); AC-power rerun pending · Protocol written before the reference run
+> Status: **done**, see [report.md](report.md) (replicated on AC power) · Protocol written before the reference run
 
 ## Question
 

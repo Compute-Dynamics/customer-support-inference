@@ -7,8 +7,8 @@ respond.
 | Experiment | Scientific question | Status |
 |---|---|---|
 | [Runtime Stability](runtime-stability/report.md) | Is performance stable? | Done |
-| [Output Length Scaling](output-length-scaling/report.md) | What does decoding cost? | In progress |
-| [Pipelining Ablation](pipelining-ablation/README.md) | Does a one-line mlx-lm patch remove the 14 ms fixed cost? | Planned |
+| [Output Length Scaling](output-length-scaling/report.md) | What does decoding cost? | Done |
+| [Pipelining Ablation](pipelining-ablation/report.md) | Does a one-line mlx-lm patch remove the 14 ms fixed cost? | Done |
 | Input Length Scaling | What does prefill cost? | Upcoming |
 | Cold Start Profiling | Why is the first request slow? | Upcoming |
 | Memory Scaling | How does memory grow? | Upcoming |
@@ -18,8 +18,10 @@ respond.
 - Single-request TTFT is **128.0 ms ± 3.9 ms** with a CV of ~1 % under good conditions; variance comes
   from the environment, not the model.
 - The first request after loading is **3.7× slower**; one warm-up request removes the penalty.
-- Decode costs **18.9 ms per token** plus a **14 ms fixed cost** caused by mlx-lm's one-step-ahead
-  pipelining; for short outputs this fixed cost dominates.
+- Decode costs **18.9 ms per token** (memory-bandwidth bound, ~80 % of peak) plus a **14 ms fixed cost**
+  caused by mlx-lm's one-step-ahead pipelining; for short outputs this fixed cost dominates.
+- **One line of mlx-lm** causes that fixed cost on `max_tokens` stops: patching it removes the 14 ms with
+  identical outputs and no per-token cost. End-of-sequence stops keep it (inherent to pipelining).
 
 ## Shared setup
 
