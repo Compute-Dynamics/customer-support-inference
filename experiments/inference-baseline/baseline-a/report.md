@@ -21,14 +21,14 @@ By the Compute Dynamics team · 2026-12-03 · commit `579111c`
 
 ## TL;DR
 
-- A 48-token classification request on Qwen3-4B INT4 (MLX, M3 Pro) has a **TTFT of 128.0 ms ± 3.9 ms**
-  and an **E2E latency of ~160 ms**, with 100 % accuracy.
-- Under good conditions latency is **very stable: CV ≈ 1 %**.
-- **Cold start costs 3.7×** (429–497 ms) and disappears from the second request.
-- **TTFT is prefill**: 125.6 ms out of 126.3 ms.
-- **Variance comes from the system, not the model**: one run hit a ~7.5 s episode where prefill slowed
-  by 11 %.
-- **Open question**: one decode step costs ~33 ms, about 2× the memory-bandwidth floor.
+- **Warm-up.** After model load, the first request took 429–497 ms to produce the first token.
+  The second took 125–139 ms. Warm up the model before serving traffic. The cause of the extra time is unknown.
+- **Stability.** Time to first token (TTFT) varied little in two of three reference runs
+  (1.1–1.3% coefficient of variation). In the third, median TTFT rose from 127.8 to 144.7 ms
+  for about 7.5 seconds. The effect of other processes was not measured.
+- **Prefill.** In the exploratory run, median prefill was 124.8 ms, about 99.5% of median TTFT
+  and 79% of median end-to-end latency. The reference runs showed similar shares. The model
+  processes all 48 prompt tokens before emitting the one-token label `billing`.
 
 ## Introduction
 
@@ -78,8 +78,7 @@ wall-clock: **TTFT** ends at the first streamed token, **prefill** is reported b
 The first request after loading takes **429–497 ms**. The second is already at 125–139 ms, so **a
 single warm-up request is enough**; the protocol's three leave a margin. The likely cause, not
 verified, is Metal kernel compilation and buffer allocation on the first MLX call. In production, a
-freshly loaded model should be sent one warm-up request before real traffic, otherwise the first user
-pays ~350 ms extra.
+freshly loaded model should receive a warm-up request before serving this workload.
 
 ### Stability Over Time
 
@@ -94,10 +93,9 @@ single-request spikes. Run `154418` shows **a regime shift, not noise**: between
 **378 to 336 tok/s (−11 %)**, then both recover. No run drifts from start to end, so there is no sign of
 thermal throttling over ~16 s.
 
-We attribute the episode to system interference: it was the first run of the series, launched right
-after a `git push`, with a browser and a marimo server open. GPU or memory contention, or a frequency
-change, would slow the compute-bound prefill. **This is a hypothesis**: the harness does not yet record
-system load or GPU frequency.
+GPU contention, memory contention, and frequency changes are possible causes. The benchmark
+did not record system load or GPU frequency, so the cause and the effect of other processes
+remain unknown.
 
 ### Latency Distribution
 
@@ -126,8 +124,9 @@ run**. With three runs, tail percentiles remain fragile.
 
 <p align="center"><sub><em>Table 2: Median latency components.</em></sub></p>
 
-**TTFT is entirely prefill**, so reducing it on this workload means acting on prefill: shorter prompts,
-or prefix caching for a shared system prompt.
+Prefill accounts for more than 99% of median TTFT and about 79% of median end-to-end latency.
+The model processes all 48 prompt tokens before emitting `billing`. Only the end-of-sequence
+token and generation finalization remain after the label.
 
 **Decode is suspiciously slow.** With ~2.3 GB of weights and ~150 GB/s of memory bandwidth, the floor is
 about **15 ms per token**, yet one step costs ~33 ms. The gap probably includes end-of-generation

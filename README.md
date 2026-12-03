@@ -40,8 +40,13 @@ short to medium outputs, and strict latency expectations.
 | E2E p50 | ~160 ms |
 | Cold start (1st request) | 429–497 ms (≈ 3.7×) |
 | Prefill share of TTFT | > 99 % |
+| Prefill share of end-to-end latency | ~79 % |
 | Accuracy | 100 % |
 | Peak memory | 2.54 GB |
+
+Two of three reference runs had a TTFT coefficient of variation of 1.1–1.3%. The third had a
+temporary slowdown of unknown cause. After model load, one warm-up request brought TTFT down
+to 125–139 ms for the next request.
 
 <div align="center">
 <img src="experiments/inference-baseline/baseline-a/figures/04_latency_breakdown.svg" width="900">
