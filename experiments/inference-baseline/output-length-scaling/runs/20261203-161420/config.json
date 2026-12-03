@@ -1,0 +1,37 @@
+{
+  "benchmark": "output_length_scaling",
+  "backend": "mlx",
+  "model_id": "mlx-community/Qwen3-4B-4bit",
+  "enable_thinking": false,
+  "levels": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "engines": [
+    "pipelined",
+    "sync"
+  ],
+  "reps": 15,
+  "warmup": 3,
+  "seed": 0,
+  "concurrency": 1,
+  "eos_masked": [
+    151645
+  ],
+  "sampling": "mlx-lm default (greedy, temp=0)",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are a customer support agent. Write a detailed, polite reply to the following customer ticket, explaining the next steps.\n\nTicket: I was charged twice for my order."
+    }
+  ],
+  "prompt": "<|im_start|>user\nYou are a customer support agent. Write a detailed, polite reply to the following customer ticket, explaining the next steps.\n\nTicket: I was charged twice for my order.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+}
