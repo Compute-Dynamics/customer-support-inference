@@ -1,0 +1,19 @@
+{
+  "benchmark": "baseline_a",
+  "backend": "mlx",
+  "model_id": "mlx-community/Qwen3-4B-4bit",
+  "enable_thinking": false,
+  "max_tokens": 128,
+  "concurrency": 1,
+  "warmup": 3,
+  "iterations": 100,
+  "expected_output": "billing",
+  "sampling": "mlx-lm default (greedy, temp=0)",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Classify the following customer ticket.\nAvailable categories: billing, technical, refund, delivery, other.\nReturn only the category name.\n\nTicket: I was charged twice for my order."
+    }
+  ],
+  "prompt": "<|im_start|>user\nClassify the following customer ticket.\nAvailable categories: billing, technical, refund, delivery, other.\nReturn only the category name.\n\nTicket: I was charged twice for my order.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+}
