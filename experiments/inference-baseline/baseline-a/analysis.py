@@ -25,7 +25,6 @@ def _(mo):
     Qwen3-4B INT4 · MLX · concurrency 1 · same ticket repeated.
     Warm-up requests are shown but excluded from the statistics.
     """)
-    return
 
 
 @app.cell
@@ -114,7 +113,6 @@ def _(config, env, measured, mo):
             ),
         ]
     )
-    return
 
 
 @app.cell
@@ -125,7 +123,6 @@ def _(mo):
     Log scale: the cold first request is ~4× slower than steady state.
     Red points are outliers (> 3 scaled MADs from the median of measured requests).
     """)
-    return
 
 
 @app.cell
@@ -159,7 +156,6 @@ def _(alt, df, measured):
         .encode(x="seq:Q", y="rolling:Q")
     )
     (_points + _median + _rolling).properties(width=750, height=320).interactive()
-    return
 
 
 @app.cell
@@ -167,7 +163,6 @@ def _(mo):
     mo.md("""
     ## 2. Distributions (measured only)
     """)
-    return
 
 
 @app.cell
@@ -199,7 +194,6 @@ def _(alt, measured, metric_picker):
         .encode(x="v:Q", tooltip=[alt.Tooltip("p:Q", title="quantile"), "v:Q"])
     )
     (_hist + _rules).properties(width=750, height=260)
-    return
 
 
 @app.cell
@@ -210,7 +204,6 @@ def _(mo):
     `prefill` (reported by mlx-lm) + `ttft_overhead` (tokenization, first sampling,
     detokenization) = TTFT; `decode` = E2E − TTFT.
     """)
-    return
 
 
 @app.cell
@@ -231,7 +224,6 @@ def _(alt, measured, pd):
         order=alt.Order("component:N"),
         tooltip=["component", alt.Tooltip("ms:Q", format=".2f")],
     ).properties(width=750, height=80)
-    return
 
 
 @app.cell
@@ -241,7 +233,6 @@ def _(measured, mo, pd, stats):
         pd.DataFrame({c: stats(measured[c]) for c in _cols}).T.round(2).reset_index(names="metric"),
         selection=None,
     )
-    return
 
 
 @app.cell
@@ -252,7 +243,6 @@ def _(mo):
     Within-run variance is not enough for a reference: compare several runs
     recorded in separate sessions.
     """)
-    return
 
 
 @app.cell
@@ -293,7 +283,17 @@ def _(all_measured, alt):
         x=alt.X("run:N", title=None),
         y=alt.Y("ttft_ms:Q", title="TTFT (ms)", scale=alt.Scale(zero=False)),
     ).properties(width=750, height=260)
+
+
+@app.cell
+def _():
     return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    """)
 
 
 if __name__ == "__main__":
