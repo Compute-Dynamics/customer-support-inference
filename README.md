@@ -58,7 +58,7 @@ to 125–139 ms for the next request.
 | Experiment | Question | Status |
 |---|---|---|
 | [Baseline A](experiments/inference-baseline/baseline-a/report.md) | How stable is single-request latency? | Published |
-| [Baseline A′](experiments/inference-baseline/baseline-a-prime/README.md) | What is the true per-token decode cost? | Planned |
+| [Output Length Scaling](experiments/inference-baseline/output-length-scaling/README.md) | Does decode time come from per-token compute or fixed engine costs? | In progress |
 | [Baseline B](experiments/inference-baseline/baseline-b/README.md) | How do latency and throughput scale with concurrency? | Planned |
 
 ## Getting Started
@@ -82,7 +82,7 @@ customer-support-inference/
 │   └── figures_baseline_a.py       # Figure and table generation
 └── experiments/inference-baseline/
     ├── baseline-a/                 # README (protocol), report, figures/, runs/
-    ├── baseline-a-prime/
+    ├── output-length-scaling/
     └── baseline-b/
 ```
 
@@ -90,7 +90,7 @@ customer-support-inference/
 
 - [x] Instrumented in-process MLX backend
 - [x] Baseline A: single-request latency stability
-- [ ] Baseline A′: decode cost with long outputs
+- [ ] Output Length Scaling: per-token compute vs fixed engine costs
 - [ ] Baseline B: concurrency sweep with `mlx_lm.server` + AIPerf
 - [ ] System telemetry (CPU/GPU load, frequency, temperature) in run metadata
 - [ ] Additional backends (llama.cpp, vLLM)

@@ -131,7 +131,7 @@ token and generation finalization remain after the label.
 **Decode is suspiciously slow.** With ~2.3 GB of weights and ~150 GB/s of memory bandwidth, the floor is
 about **15 ms per token**, yet one step costs ~33 ms. The gap probably includes end-of-generation
 handling in `mlx-lm` (synchronization, detokenizer finalization), but this task generates too few tokens
-to separate the two. This is the subject of [Baseline A′](../baseline-a-prime/README.md).
+to separate the two. This is the subject of [Output Length Scaling](../output-length-scaling/README.md).
 
 ### Run-to-Run Variance
 
@@ -171,5 +171,5 @@ from a committed tree count as reference runs.
 | Experiment | Question |
 |---|---|
 | Baseline A, extra runs | Variance across sessions (after reboot, applications closed) |
-| [Baseline A′](../baseline-a-prime/README.md) | True per-token decode cost (TPOT / ITL) with long outputs |
+| [Output Length Scaling](../output-length-scaling/README.md) | True per-token decode cost (TPOT / ITL) with long outputs |
 | [Baseline B](../baseline-b/README.md) | Latency and throughput under concurrency (`mlx_lm.server` + AIPerf) |
