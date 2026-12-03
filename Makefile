@@ -1,5 +1,8 @@
 viz:
-	uv run marimo edit experiments/inference-baseline/baseline-a/analysis.py
+	uv run marimo edit analysis/explorer.py
 
 bench:
 	uv run python -m customer_support_inference.benchmarks.baseline_a
+
+figures:
+	uv run python analysis/figures_baseline_a.py
