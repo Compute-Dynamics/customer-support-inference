@@ -13,3 +13,6 @@ bench-length:
 
 test:
 	uv run pytest -q
+
+bench-ablation:
+	uv run python -m customer_support_inference.benchmarks.pipelining_ablation

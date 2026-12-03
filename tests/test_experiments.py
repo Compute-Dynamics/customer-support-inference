@@ -91,3 +91,19 @@ def test_plan_reproduces_the_published_run_schedule():
     assert [(p.phase, p.params["rep"], p.params["engine"], p.params["n_target"]) for p in planned] == [
         (r["phase"], r["rep"], r["engine"], r["n_target"]) for r in published
     ]
+
+
+def test_pipelining_ablation_end_to_end(tmp_path):
+    from customer_support_inference.benchmarks import pipelining_ablation as pa
+
+    backend = FakeBackend()
+    run_dir, rows, summary = pa.run(backend, warmup=1, reps=2, levels=[1, 8], out=tmp_path, verbose=False)
+    n_cells = 3 * 2 + 3  # (2 lengths + eos) x 3 engines
+    assert len(rows) == 1 * 2 * 3 + 2 * n_cells
+    assert summary["identical_text_across_engines"] is True
+    by = {(c["stop"], c["n_target"]): c["engines"] for c in summary["cells"]}
+    assert by[("length", 8)]["original"]["tail_ms"]["p50"] == 14.0
+    assert by[("length", 8)]["patched"]["tail_ms"]["p50"] == 0.0
+    assert by[("eos", None)]["patched"]["tail_ms"]["p50"] == 14.0
+    config = json.loads((run_dir / "config.json").read_text())
+    assert "+            if max_tokens < 0 or n + 1 < max_tokens:" in config["patch"]
