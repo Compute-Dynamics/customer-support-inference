@@ -108,3 +108,14 @@ def test_linear_fit_reproduces_output_length_scaling_fits():
         assert f["intercept"] == expected["fixed_ms"]
         assert f["intercept_ci95"] == expected["fixed_ci95"]
         assert f["r2"] == expected["r2"]
+
+
+def test_linear_fit_survives_degenerate_bootstrap_resamples():
+    # With few points, some resamples contain a single distinct x and cannot be
+    # fitted; an all-zero x (N = 1 in Output Length Scaling) makes polyfit raise.
+    # Here ~32 % of resamples are all x = 0.
+    x = [0.0, 0.0, 0.0, 7.0]
+    y = [14.0, 14.5, 13.9, 147.0]
+    f = linear_fit(x, y, n_boot=200)
+    assert all(np.isfinite(f["slope_ci95"])) and all(np.isfinite(f["intercept_ci95"]))
+    assert f["slope_ci95"][0] <= f["slope"] <= f["slope_ci95"][1]

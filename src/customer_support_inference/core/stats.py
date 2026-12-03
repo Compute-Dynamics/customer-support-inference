@@ -54,7 +54,8 @@ def linear_fit(x, y, weights=None, n_boot: int = 2000, seed: int = 0) -> dict:
 
     `weights` multiply the residuals (numpy.polyfit convention, i.e. 1/sigma).
     Bootstrap resamples (x, y, w) triples with replacement using a seeded RNG,
-    so results are reproducible.
+    so results are reproducible. `n_boot_used` reports how many resamples were
+    fittable.
     """
     x = np.asarray(x, dtype=float)
     y = np.asarray(y, dtype=float)
@@ -68,7 +69,11 @@ def linear_fit(x, y, weights=None, n_boot: int = 2000, seed: int = 0) -> dict:
     resid = y - (intercept + slope * x)
     r2 = 1 - resid.var() / y.var()
     rng = np.random.default_rng(seed)
-    boot = [ols(rng.integers(0, len(x), len(x))) for _ in range(n_boot)]
+    # A resample with a single distinct x cannot determine a line (and an all-zero
+    # x makes polyfit raise): skip it. The RNG sequence is unchanged, so fits with
+    # no degenerate resample give exactly the same CIs as before.
+    resamples = (rng.integers(0, len(x), len(x)) for _ in range(n_boot))
+    boot = [ols(idx) for idx in resamples if np.unique(x[idx]).size >= 2]
     s_lo, s_hi = np.percentile([b[0] for b in boot], [2.5, 97.5])
     i_lo, i_hi = np.percentile([b[1] for b in boot], [2.5, 97.5])
     return {
@@ -78,4 +83,5 @@ def linear_fit(x, y, weights=None, n_boot: int = 2000, seed: int = 0) -> dict:
         "intercept_ci95": [float(i_lo), float(i_hi)],
         "r2": float(r2),
         "n": len(x),
+        "n_boot_used": len(boot),
     }
