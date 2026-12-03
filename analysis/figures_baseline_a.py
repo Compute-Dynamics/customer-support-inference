@@ -1,8 +1,8 @@
 """Generate publication figures and result tables for Baseline A.
 
 Reference runs = runs recorded from a clean, committed tree (env.git_dirty is
-False). Other runs are kept as "exploratory" and shown only in the run-to-run
-comparison.
+False; None means unknown and is not a reference). Other runs are kept as
+"exploratory" and shown only in the run-to-run comparison.
 
 Usage:
     uv run python analysis/figures_baseline_a.py
@@ -46,12 +46,13 @@ def load_runs() -> tuple[pd.DataFrame, pd.DataFrame]:
         env = json.loads((d / "env.json").read_text())
         df["run"] = d.name
         df["seq"] = range(len(df))
-        df["reference"] = not env["git_dirty"]
+        reference = env.get("git_dirty") is False  # unknown (None) is not a reference
+        df["reference"] = reference
         m = df["phase"] == "measured"
         df["outlier"] = False
         df.loc[m, "outlier"] = mad_outliers(df.loc[m, "ttft_ms"])
         frames.append(df)
-        meta.append({"run": d.name, "reference": not env["git_dirty"], **env})
+        meta.append({"run": d.name, "reference": reference, **env})
     return pd.concat(frames, ignore_index=True), pd.DataFrame(meta)
 
 

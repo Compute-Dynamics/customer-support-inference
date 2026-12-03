@@ -285,7 +285,7 @@ def _(load_run, pd, runs, stats):
                 "ttft_cv_%": _s["cv_%"],
                 "e2e_p50": _m["e2e_ms"].median(),
                 "accuracy": _m["correct"].mean(),
-                "git": f"{_env.get('git_commit')}{'*' if _env.get('git_dirty') else ''}",
+                "git": f"{_env.get('git_commit')}{ {True: '*', False: '', None: '?'}[_env.get('git_dirty')] }",
                 "power": _env.get("power_source"),
             }
         )

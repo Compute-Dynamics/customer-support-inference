@@ -37,7 +37,7 @@ def save(fig, name: str) -> None:
 def latest_reference_run() -> Path:
     runs = [
         d for d in sorted(RUNS.iterdir())
-        if (d / "summary.json").exists() and not json.loads((d / "env.json").read_text())["git_dirty"]
+        if (d / "summary.json").exists() and json.loads((d / "env.json").read_text()).get("git_dirty") is False
     ]
     if not runs:
         raise SystemExit("No reference run (clean tree) found.")
