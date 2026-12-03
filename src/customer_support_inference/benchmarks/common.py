@@ -1,4 +1,4 @@
-"""Shared helpers for benchmark runners: environment capture and statistics."""
+"""Shared helpers for benchmark runners: environment and git capture."""
 
 from __future__ import annotations
 
@@ -7,8 +7,6 @@ import subprocess
 import sys
 from importlib.metadata import version
 from pathlib import Path
-
-import numpy as np
 
 from customer_support_inference.backends.mlx_backend import MLXBackend
 
@@ -62,29 +60,4 @@ def capture_env(backend: MLXBackend) -> dict:
         "low_power_mode": _sh(["sh", "-c", "pmset -g | grep -i lowpowermode"]),
         "git_commit": git_commit,
         "git_dirty": git_dirty,
-    }
-
-
-def describe(values: list[float]) -> dict:
-    a = np.asarray(values, dtype=float)
-    mean = float(a.mean())
-    std = float(a.std(ddof=1)) if len(a) > 1 else 0.0
-    median = float(np.median(a))
-    mad = float(np.median(np.abs(a - median)))
-    # Robust outliers: > 3 scaled MADs from the median.
-    threshold = 3 * 1.4826 * mad
-    outliers = int(np.sum(np.abs(a - median) > threshold)) if mad > 0 else 0
-    return {
-        "n": len(a),
-        "mean": mean,
-        "std": std,
-        "cv_pct": 100 * std / mean if mean else None,
-        "min": float(a.min()),
-        "p50": median,
-        "p90": float(np.percentile(a, 90)),
-        "p95": float(np.percentile(a, 95)),
-        "p99": float(np.percentile(a, 99)),
-        "max": float(a.max()),
-        "mad": mad,
-        "outliers_3mad": outliers,
     }

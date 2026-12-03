@@ -23,6 +23,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
+from customer_support_inference.core import stats  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 EXP = ROOT / "experiments" / "level-1-characterization" / "runtime-stability"
 RUNS = EXP / "runs"
@@ -34,9 +36,8 @@ def save(fig, name: str) -> None:
 
 
 def mad_outliers(s: pd.Series, k: float = 3.0) -> pd.Series:
-    med = s.median()
-    mad = (s - med).abs().median()
-    return (s - med).abs() > k * 1.4826 * mad if mad > 0 else pd.Series(False, index=s.index)
+    """Boolean Series wrapper around core.stats.mad_outliers."""
+    return pd.Series(stats.mad_outliers(s.to_numpy(), k), index=s.index)
 
 
 def load_runs() -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -180,13 +181,13 @@ def results_table(df: pd.DataFrame, meta: pd.DataFrame, refs: list[str]) -> str:
     for _, row in meta.iterrows():
         r = df[df["run"] == row["run"]]
         m = r[r["phase"] == "measured"]
-        t = m["ttft_ms"]
+        t = stats.describe(m["ttft_ms"].to_numpy())
         lines.append(
             f"| `{row['run']}` | {'reference' if row['reference'] else 'exploratory'} "
-            f"| {r[r['phase'] == 'warmup']['ttft_ms'].iloc[0]:.0f} | {t.median():.1f} "
-            f"| {t.quantile(.95):.1f} | {t.quantile(.99):.1f} | {t.max():.1f} "
-            f"| {100 * t.std() / t.mean():.1f} % | {m['e2e_ms'].median():.1f} "
-            f"| {m['decode_ms'].median():.1f} | {int(m['outlier'].sum())} | {100 * m['correct'].mean():.0f} % |"
+            f"| {r[r['phase'] == 'warmup']['ttft_ms'].iloc[0]:.0f} | {t['p50']:.1f} "
+            f"| {t['p95']:.1f} | {t['p99']:.1f} | {t['max']:.1f} "
+            f"| {t['cv_pct']:.1f} % | {m['e2e_ms'].median():.1f} "
+            f"| {m['decode_ms'].median():.1f} | {t['outliers_3mad']} | {100 * m['correct'].mean():.0f} % |"
         )
     p50s = np.array([df[(df["run"] == r) & (df["phase"] == "measured")]["ttft_ms"].median() for r in refs])
     lines += [

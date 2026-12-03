@@ -65,6 +65,8 @@ def _(RUNS_DIR, mo):
 
 @app.cell
 def _(RUNS_DIR, json, pd):
+    from customer_support_inference.core import stats as core_stats
+
     def load_run(name: str):
         d = RUNS_DIR / name
         df = pd.read_json(d / "requests.jsonl", lines=True)
@@ -75,21 +77,11 @@ def _(RUNS_DIR, json, pd):
         return df, env, config
 
     def flag_outliers(s: pd.Series, k: float = 3.0) -> pd.Series:
-        med = s.median()
-        mad = (s - med).abs().median()
-        return (s - med).abs() > k * 1.4826 * mad if mad > 0 else pd.Series(False, index=s.index)
+        return pd.Series(core_stats.mad_outliers(s.to_numpy(), k), index=s.index)
 
     def stats(s: pd.Series) -> dict:
-        return {
-            "mean": s.mean(),
-            "std": s.std(),
-            "cv_%": 100 * s.std() / s.mean(),
-            "p50": s.quantile(0.50),
-            "p90": s.quantile(0.90),
-            "p95": s.quantile(0.95),
-            "p99": s.quantile(0.99),
-            "max": s.max(),
-        }
+        d = core_stats.describe(s.to_numpy())
+        return {k: d[k] for k in ("mean", "std", "cv_pct", "p50", "p90", "p95", "p99", "max")}
 
     return flag_outliers, load_run, stats
 
@@ -292,7 +284,7 @@ def _(load_run, pd, runs, stats):
                 "ttft_p50": _s["p50"],
                 "ttft_p95": _s["p95"],
                 "ttft_p99": _s["p99"],
-                "ttft_cv_%": _s["cv_%"],
+                "ttft_cv_%": _s["cv_pct"],
                 "e2e_p50": _m["e2e_ms"].median(),
                 "accuracy": _m["correct"].mean(),
                 "git": f"{_env.get('git_commit')}{ {True: '*', False: '', None: '?'}[_env.get('git_dirty')] }",

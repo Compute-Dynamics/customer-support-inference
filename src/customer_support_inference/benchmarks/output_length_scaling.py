@@ -28,7 +28,8 @@ import mlx.core as mx
 import numpy as np
 
 from customer_support_inference.backends.mlx_backend import MLXBackend
-from customer_support_inference.benchmarks.common import capture_env, describe
+from customer_support_inference.benchmarks.common import capture_env
+from customer_support_inference.core.stats import describe, linear_fit
 
 MODEL_ID = "mlx-community/Qwen3-4B-4bit"
 LEVELS = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512]
@@ -77,28 +78,18 @@ def fit(rows: list[dict]) -> dict:
     Noise grows with N, so residuals are weighted by 1/N; otherwise the largest
     N dominate and the intercept (the fixed cost) is poorly determined.
     """
-    x = np.array([r["n_target"] - 1 for r in rows], dtype=float)
-    y = np.array([r["decode_ms"] for r in rows], dtype=float)
-    w = 1.0 / np.array([r["n_target"] for r in rows], dtype=float)
-
-    def ols(idx):
-        slope, intercept = np.polyfit(x[idx], y[idx], 1, w=w[idx])
-        return float(slope), float(intercept)
-
-    slope, intercept = ols(np.arange(len(x)))
-    resid = y - (intercept + slope * x)
-    r2 = 1 - resid.var() / y.var()
-    rng = np.random.default_rng(0)
-    boot = [ols(rng.integers(0, len(x), len(x))) for _ in range(2000)]
-    s_lo, s_hi = np.percentile([b[0] for b in boot], [2.5, 97.5])
-    i_lo, i_hi = np.percentile([b[1] for b in boot], [2.5, 97.5])
+    f = linear_fit(
+        [r["n_target"] - 1 for r in rows],
+        [r["decode_ms"] for r in rows],
+        weights=[1.0 / r["n_target"] for r in rows],
+    )
     return {
-        "tpot_ms": slope,
-        "tpot_ci95": [float(s_lo), float(s_hi)],
-        "fixed_ms": intercept,
-        "fixed_ci95": [float(i_lo), float(i_hi)],
-        "r2": float(r2),
-        "n": len(x),
+        "tpot_ms": f["slope"],
+        "tpot_ci95": f["slope_ci95"],
+        "fixed_ms": f["intercept"],
+        "fixed_ci95": f["intercept_ci95"],
+        "r2": f["r2"],
+        "n": f["n"],
     }
 
 

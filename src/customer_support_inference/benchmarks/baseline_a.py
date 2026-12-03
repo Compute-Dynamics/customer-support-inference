@@ -18,7 +18,8 @@ from pathlib import Path
 import numpy as np
 
 from customer_support_inference.backends.mlx_backend import MLXBackend
-from customer_support_inference.benchmarks.common import capture_env, describe
+from customer_support_inference.benchmarks.common import capture_env
+from customer_support_inference.core.stats import describe
 
 MODEL_ID = "mlx-community/Qwen3-4B-4bit"
 EXPECTED = "billing"
