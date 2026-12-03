@@ -88,6 +88,7 @@ runs on a single Apple Silicon machine; serving infrastructure is out of scope.
 |---|---|---|
 | [Runtime Stability](experiments/level-1-characterization/runtime-stability/report.md) | Is performance stable? | Done |
 | [Output Length Scaling](experiments/level-1-characterization/output-length-scaling/report.md) | What does decoding cost? | In progress |
+| [Pipelining Ablation](experiments/level-1-characterization/pipelining-ablation/README.md) | Does a one-line mlx-lm patch remove the 14 ms fixed cost? | Planned |
 | Input Length Scaling | What does prefill cost? | Upcoming |
 | Cold Start Profiling | Why is the first request slow? | Upcoming |
 | Memory Scaling | How does memory grow? | Upcoming |
@@ -104,6 +105,7 @@ runs on a single Apple Silicon machine; serving infrastructure is out of scope.
 uv sync           # install dependencies (Python 3.12)
 make bench        # run Runtime Stability once → experiments/level-1-characterization/runtime-stability/runs/<timestamp>/
 make bench-length # run Output Length Scaling (~12 min)
+make bench-ablation # run Pipelining Ablation (~3 min)
 make figures      # regenerate figures (SVG + PNG) and the results table
 make viz          # interactive exploration with marimo (open in Safari or Chrome)
 make test         # unit tests
