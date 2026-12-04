@@ -1,0 +1,32 @@
+[
+  {
+    "length": 512,
+    "mode": "callback",
+    "step_size": 2048,
+    "output_tokens": 32,
+    "ttft_ms": 785.519834,
+    "prefill_ms": 779.8215000075288,
+    "prefix_ms": 736.930917,
+    "isolated_prefill_ms": null,
+    "tokenize_ms": null,
+    "tpot_ms": 20.329957999999976,
+    "peak_memory_gb": 2.991932628,
+    "ok": 1,
+    "errors": 0
+  },
+  {
+    "length": 8192,
+    "mode": "callback",
+    "step_size": 2048,
+    "output_tokens": 32,
+    "ttft_ms": 15125.747959,
+    "prefill_ms": 15113.778917002492,
+    "prefix_ms": 15030.038416,
+    "isolated_prefill_ms": null,
+    "tokenize_ms": null,
+    "tpot_ms": 29.228375000000597,
+    "peak_memory_gb": 4.118510648,
+    "ok": 1,
+    "errors": 0
+  }
+]
