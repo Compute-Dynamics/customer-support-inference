@@ -17,6 +17,9 @@ Customer Support Inference
 
 ## Latest News
 
+* [12/04] **Input Length Scaling.** Doubling a prompt from 4,096 to 8,192 tokens increased median time to first token by **2.28×** on M3 Pro. A separate ablation removed **11.01 ms** from the 46-token prompt by processing it in one model call.
+[Read the report](experiments/level-1-characterization/input-length-scaling/report.md)
+
 * [12/03] **Pipelining Ablation: One Line of mlx-lm Costs 14 ms per Request** — Changing one line of mlx-lm removes the 14 ms end-of-generation cost on max_tokens stops (tail 14.2 → 0.3 ms) with identical outputs and no per-token cost; end-of-sequence stops are unaffected.
 [Read the report](experiments/level-1-characterization/pipelining-ablation/report.md)
 
@@ -75,6 +78,13 @@ to 125–139 ms for the next request.
 </div>
 <p align="center"><sub><em>Figure 2: The 33 ms after the first token in Runtime Stability are one decode step (18.7 ms) plus a 14.1 ms fixed cost caused by mlx-lm's one-step-ahead pipelining, confirmed by a one-line patch (Pipelining Ablation).</em></sub></p>
 
+**Input Length Scaling** with 46 to 8,192 input tokens and 32 generated tokens per request. Prefill throughput reaches about 700 tokens/s at 256 to 1,024 input tokens and falls to 546 tokens/s at 8,192. The chart compares the primary run with the replication.
+
+<div align="center">
+<a href="experiments/level-1-characterization/input-length-scaling/report.md"><img src="experiments/level-1-characterization/input-length-scaling/figures/scaling.png" width="850" alt="Input length scaling results from the primary run and replication"></a>
+</div>
+<p align="center"><sub><em>Figure 3. Prompt length versus time to first token, prefill time and throughput, peak active MLX memory, and decode latency.</em></sub></p>
+
 ## Research Plan
 
 Experiments are organized in three levels, from understanding the engine to optimizing it. Everything
@@ -93,7 +103,7 @@ runs on a single Apple Silicon machine; serving infrastructure is out of scope.
 | [Runtime Stability](experiments/level-1-characterization/runtime-stability/report.md) | Is performance stable? | Done |
 | [Output Length Scaling](experiments/level-1-characterization/output-length-scaling/report.md) | What does decoding cost? | Done |
 | [Pipelining Ablation](experiments/level-1-characterization/pipelining-ablation/report.md) | Does a one-line mlx-lm patch remove the 14 ms fixed cost? | Done |
-| Input Length Scaling | What does prefill cost? | Upcoming |
+| [Input Length Scaling](experiments/level-1-characterization/input-length-scaling/report.md) | How does prefill cost grow with prompt length? | Done |
 | Cold Start Profiling | Why is the first request slow? | Upcoming |
 | Memory Scaling | How does memory grow? | Upcoming |
 
@@ -143,7 +153,7 @@ customer-support-inference/
 - [x] Output Length Scaling: per-token compute vs fixed engine costs (replicated on AC power)
 - [x] Pipelining Ablation: one-line mlx-lm patch removes the 14 ms fixed cost on max_tokens stops
 - [ ] Report the pipelining finding upstream to ml-explore/mlx-lm
-- [ ] Input Length Scaling: prefill cost, and the remaining ~11 ms of the TTFT gap
+- [x] Input Length Scaling: prefill cost and the remaining ~11 ms of the TTFT gap
 - [ ] Long-context decode: TPOT and KV cache growth from 2K to 32K tokens
 - [ ] Concurrency Scaling: concurrency sweep with `mlx_lm.server` + AIPerf
 - [ ] System telemetry (CPU/GPU load, frequency, temperature) in run metadata
