@@ -1,0 +1,18 @@
+[
+  {
+    "length": 512,
+    "ttft_ms": 785.519834,
+    "prefill_window_ms": 736.930917,
+    "gpu_compute_active_ms": 729.935329,
+    "gpu_compute_active_fraction": 0.990507131891713,
+    "intersecting_gpu_intervals": 37
+  },
+  {
+    "length": 8192,
+    "ttft_ms": 15125.747959,
+    "prefill_window_ms": 15030.038416,
+    "gpu_compute_active_ms": 14984.608403,
+    "gpu_compute_active_fraction": 0.9969773854369103,
+    "intersecting_gpu_intervals": 615
+  }
+]
