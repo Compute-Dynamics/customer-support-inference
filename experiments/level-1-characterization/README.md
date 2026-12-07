@@ -10,7 +10,7 @@ respond.
 | [Output Length Scaling](output-length-scaling/report.md) | What does decoding cost? | Done |
 | [Pipelining Ablation](pipelining-ablation/report.md) | Does a one-line mlx-lm patch remove the 14 ms fixed cost? | Done |
 | [Input Length Scaling](input-length-scaling/report.md) | How does prefill cost grow with prompt length? | Done |
-| Cold Start Profiling | Why is the first request slow? | Upcoming |
+| [Cold Start Profiling](cold-start-profiling/report.md) | Why is the first request slow? | Complete |
 | Memory Scaling | How does memory grow? | Upcoming |
 
 ## Key findings so far
