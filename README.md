@@ -111,6 +111,7 @@ runs on a single Apple Silicon machine; serving infrastructure is out of scope.
 
 | Experiment | Scientific question | Status |
 |---|---|---|
+| [Customer Support Ticket Routing](experiments/level-2-real-world-workloads/ticket-classification/report.md) | How quickly and accurately can the model route varied support tickets? | Complete |
 | [Concurrency Scaling](experiments/level-2-real-world-workloads/concurrency-scaling/README.md) | How do latency and throughput change when several requests arrive at the same time? | Planned |
 
 ## Getting Started
