@@ -1,0 +1,350 @@
+{
+  "sessions": [
+    "20261207-202923",
+    "20261207-203426",
+    "20261207-203932"
+  ],
+  "measured_requests": 150,
+  "pairs_with_prefill_peak": 75,
+  "pairs_with_matching_peaks": 75,
+  "diagnostic_peak_minus_whole_range_mib": [
+    0.0,
+    0.0
+  ],
+  "active_after_minus_loaded_range_mib": [
+    0.0,
+    0.0
+  ],
+  "loaded_mib": [
+    {
+      "active_bytes": 2159.7802810668945,
+      "allocator_cache_bytes": 0.004444122314453125
+    },
+    {
+      "active_bytes": 2159.7802810668945,
+      "allocator_cache_bytes": 0.004444122314453125
+    },
+    {
+      "active_bytes": 2159.7802810668945,
+      "allocator_cache_bytes": 0.004444122314453125
+    }
+  ],
+  "cells": [
+    {
+      "input": 46,
+      "output": 1,
+      "pairs": 5,
+      "whole_peak_mib": 2413.905731201172,
+      "prefill_peak_mib": 2413.905731201172,
+      "decode_peak_mib": 2199.2963066101074,
+      "prefill_kv_mib": 36.0,
+      "final_kv_mib": 36.0,
+      "active_after_mib": 2159.7802810668945,
+      "reusable_after_mib": 53.02548599243164,
+      "whole_peak_range_mib": [
+        2413.905731201172,
+        2413.905731201172
+      ],
+      "diagnostic_peak_minus_whole_range_mib": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "input": 46,
+      "output": 32,
+      "pairs": 5,
+      "whole_peak_mib": 2413.905731201172,
+      "prefill_peak_mib": 2413.905731201172,
+      "decode_peak_mib": 2199.5874404907227,
+      "prefill_kv_mib": 36.0,
+      "final_kv_mib": 36.0,
+      "active_after_mib": 2159.7802810668945,
+      "reusable_after_mib": 40.25607109069824,
+      "whole_peak_range_mib": [
+        2413.905731201172,
+        2413.905731201172
+      ],
+      "diagnostic_peak_minus_whole_range_mib": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "input": 46,
+      "output": 209,
+      "pairs": 5,
+      "whole_peak_mib": 2413.905731201172,
+      "prefill_peak_mib": 2413.905731201172,
+      "decode_peak_mib": 2199.5881156921387,
+      "prefill_kv_mib": 36.0,
+      "final_kv_mib": 36.0,
+      "active_after_mib": 2159.7802810668945,
+      "reusable_after_mib": 40.25674629211426,
+      "whole_peak_range_mib": [
+        2413.905731201172,
+        2413.905731201172
+      ],
+      "diagnostic_peak_minus_whole_range_mib": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "input": 46,
+      "output": 210,
+      "pairs": 5,
+      "whole_peak_mib": 2413.905731201172,
+      "prefill_peak_mib": 2413.905731201172,
+      "decode_peak_mib": 2199.588119506836,
+      "prefill_kv_mib": 36.0,
+      "final_kv_mib": 36.0,
+      "active_after_mib": 2159.7802810668945,
+      "reusable_after_mib": 40.25967979431152,
+      "whole_peak_range_mib": [
+        2413.905731201172,
+        2413.905731201172
+      ],
+      "diagnostic_peak_minus_whole_range_mib": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "input": 46,
+      "output": 211,
+      "pairs": 5,
+      "whole_peak_mib": 2413.905731201172,
+      "prefill_peak_mib": 2413.905731201172,
+      "decode_peak_mib": 2279.638963699341,
+      "prefill_kv_mib": 36.0,
+      "final_kv_mib": 72.0,
+      "active_after_mib": 2159.7802810668945,
+      "reusable_after_mib": 135.25689125061035,
+      "whole_peak_range_mib": [
+        2413.905731201172,
+        2413.905731201172
+      ],
+      "diagnostic_peak_minus_whole_range_mib": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "input": 46,
+      "output": 465,
+      "pairs": 5,
+      "whole_peak_mib": 2413.905731201172,
+      "prefill_peak_mib": 2413.905731201172,
+      "decode_peak_mib": 2279.638963699341,
+      "prefill_kv_mib": 36.0,
+      "final_kv_mib": 72.0,
+      "active_after_mib": 2159.7802810668945,
+      "reusable_after_mib": 76.26429557800293,
+      "whole_peak_range_mib": [
+        2413.905731201172,
+        2413.905731201172
+      ],
+      "diagnostic_peak_minus_whole_range_mib": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "input": 46,
+      "output": 466,
+      "pairs": 5,
+      "whole_peak_mib": 2413.905731201172,
+      "prefill_peak_mib": 2413.905731201172,
+      "decode_peak_mib": 2279.638963699341,
+      "prefill_kv_mib": 36.0,
+      "final_kv_mib": 72.0,
+      "active_after_mib": 2159.7802810668945,
+      "reusable_after_mib": 76.2642993927002,
+      "whole_peak_range_mib": [
+        2413.905731201172,
+        2413.905731201172
+      ],
+      "diagnostic_peak_minus_whole_range_mib": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "input": 46,
+      "output": 467,
+      "pairs": 5,
+      "whole_peak_mib": 2413.905731201172,
+      "prefill_peak_mib": 2413.905731201172,
+      "decode_peak_mib": 2338.639940261841,
+      "prefill_kv_mib": 36.0,
+      "final_kv_mib": 108.0,
+      "active_after_mib": 2159.7802810668945,
+      "reusable_after_mib": 207.26152992248535,
+      "whole_peak_range_mib": [
+        2413.905731201172,
+        2413.905731201172
+      ],
+      "diagnostic_peak_minus_whole_range_mib": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "input": 128,
+      "output": 32,
+      "pairs": 5,
+      "whole_peak_mib": 2558.9998054504395,
+      "prefill_peak_mib": 2558.9998054504395,
+      "decode_peak_mib": 2199.5877532958984,
+      "prefill_kv_mib": 36.0,
+      "final_kv_mib": 36.0,
+      "active_after_mib": 2159.7802810668945,
+      "reusable_after_mib": 40.25638389587402,
+      "whole_peak_range_mib": [
+        2558.9998054504395,
+        2558.9998054504395
+      ],
+      "diagnostic_peak_minus_whole_range_mib": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "input": 256,
+      "output": 32,
+      "pairs": 5,
+      "whole_peak_mib": 2716.1411628723145,
+      "prefill_peak_mib": 2716.1411628723145,
+      "decode_peak_mib": 2279.342332839966,
+      "prefill_kv_mib": 36.0,
+      "final_kv_mib": 72.0,
+      "active_after_mib": 2159.7802810668945,
+      "reusable_after_mib": 116.24913024902344,
+      "whole_peak_range_mib": [
+        2716.1409187316895,
+        2716.1411628723145
+      ],
+      "diagnostic_peak_minus_whole_range_mib": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "input": 512,
+      "output": 32,
+      "pairs": 5,
+      "whole_peak_mib": 2853.329303741455,
+      "prefill_peak_mib": 2853.329303741455,
+      "decode_peak_mib": 2338.343065261841,
+      "prefill_kv_mib": 72.0,
+      "final_kv_mib": 108.0,
+      "active_after_mib": 2159.7802810668945,
+      "reusable_after_mib": 172.24986267089844,
+      "whole_peak_range_mib": [
+        2853.329303741455,
+        2853.329303741455
+      ],
+      "diagnostic_peak_minus_whole_range_mib": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "input": 1024,
+      "output": 32,
+      "pairs": 5,
+      "whole_peak_mib": 2978.5352668762207,
+      "prefill_peak_mib": 2978.5352668762207,
+      "decode_peak_mib": 2463.673120498657,
+      "prefill_kv_mib": 144.0,
+      "final_kv_mib": 180.0,
+      "active_after_mib": 2159.7802810668945,
+      "reusable_after_mib": 283.4764060974121,
+      "whole_peak_range_mib": [
+        2978.5352668762207,
+        2978.5352668762207
+      ],
+      "diagnostic_peak_minus_whole_range_mib": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "input": 2048,
+      "output": 32,
+      "pairs": 5,
+      "whole_peak_mib": 3143.6631507873535,
+      "prefill_peak_mib": 3143.6631507873535,
+      "decode_peak_mib": 2695.676050186157,
+      "prefill_kv_mib": 288.0,
+      "final_kv_mib": 324.0,
+      "active_after_mib": 2159.7802810668945,
+      "reusable_after_mib": 499.4744567871094,
+      "whole_peak_range_mib": [
+        3143.6631507873535,
+        3143.6631507873535
+      ],
+      "diagnostic_peak_minus_whole_range_mib": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "input": 4096,
+      "output": 32,
+      "pairs": 5,
+      "whole_peak_mib": 3495.6709632873535,
+      "prefill_peak_mib": 3495.6709632873535,
+      "decode_peak_mib": 3069.99436378479,
+      "prefill_kv_mib": 576.0,
+      "final_kv_mib": 612.0,
+      "active_after_mib": 2159.7802810668945,
+      "reusable_after_mib": 843.8171806335449,
+      "whole_peak_range_mib": [
+        3495.6709632873535,
+        3495.6709632873535
+      ],
+      "diagnostic_peak_minus_whole_range_mib": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "input": 8192,
+      "output": 32,
+      "pairs": 5,
+      "whole_peak_mib": 3927.7178268432617,
+      "prefill_peak_mib": 3927.7178268432617,
+      "decode_peak_mib": 3717.914213180542,
+      "prefill_kv_mib": 1152.0,
+      "final_kv_mib": 1188.0,
+      "active_after_mib": 2159.7802810668945,
+      "reusable_after_mib": 1509.7214241027832,
+      "whole_peak_range_mib": [
+        3927.7178268432617,
+        3927.7178268432617
+      ],
+      "diagnostic_peak_minus_whole_range_mib": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "decode_growth": {
+    "257": {
+      "capacity_before": 256,
+      "capacity_after": 512,
+      "allocated_before_mib": 36.0,
+      "allocated_after_mib": 72.0,
+      "peak_above_endpoints_mib": 46.96706962585449
+    },
+    "513": {
+      "capacity_before": 512,
+      "capacity_after": 768,
+      "allocated_before_mib": 72.0,
+      "allocated_after_mib": 108.0,
+      "peak_above_endpoints_mib": 69.96706962585449
+    }
+  }
+}

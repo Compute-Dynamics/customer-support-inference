@@ -105,7 +105,7 @@ runs on a single Apple Silicon machine; serving infrastructure is out of scope.
 | [Pipelining Ablation](experiments/level-1-characterization/pipelining-ablation/report.md) | Does a one-line mlx-lm patch remove the 14 ms fixed cost? | Done |
 | [Input Length Scaling](experiments/level-1-characterization/input-length-scaling/report.md) | How does prefill cost grow with prompt length? | Done |
 | [Cold Start Profiling](experiments/level-1-characterization/cold-start-profiling/report.md) | Why is the first request slow? | Complete |
-| Memory Scaling | How does memory grow? | Upcoming |
+| [Memory Scaling](experiments/level-1-characterization/memory-scaling/report.md) | How does memory grow? | Complete |
 
 ### Level 2 — Real-World Workloads
 
