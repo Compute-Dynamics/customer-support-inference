@@ -15,6 +15,7 @@ Timing definitions (all wall-clock, `time.perf_counter_ns`, host side):
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 import mlx.core as mx
@@ -159,7 +160,14 @@ class MLXBackend:
         with skip_last_pipelined_step():
             return self.generate(prompt, max_tokens, ignore_eos)
 
-    def generate(self, prompt: str, max_tokens: int, ignore_eos: bool = False) -> RequestResult:
+    def generate(
+        self,
+        prompt: str,
+        max_tokens: int,
+        ignore_eos: bool = False,
+        *,
+        on_first_token: Callable[[int], None] | None = None,
+    ) -> RequestResult:
         """Run one request through mlx-lm `stream_generate` (one-step-ahead pipelined)."""
         if self.model is None:
             raise RuntimeError("Call load() before generate().")
@@ -177,7 +185,10 @@ class MLXBackend:
         for response in stream_generate(
             self.model, self.tokenizer, prompt=prompt, max_tokens=max_tokens, **gen_kwargs
         ):
-            token_times_ms.append((time.perf_counter_ns() - start) / 1e6)
+            now = time.perf_counter_ns()
+            if on_first_token is not None and not token_times_ms:
+                on_first_token(now)
+            token_times_ms.append((now - start) / 1e6)
             text += response.text
             last = response
 
