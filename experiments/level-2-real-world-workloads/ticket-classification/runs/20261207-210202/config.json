@@ -1,0 +1,38 @@
+{
+  "experiment": "ticket_classification",
+  "stage": "pilot",
+  "split": "dev",
+  "dataset": "bitext",
+  "snapshot": {
+    "repository": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "revision": "430d1a89bd93bd1fa23c16f29dd53e73f0087443",
+    "file": "Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv",
+    "split": "train",
+    "license": "CDLA-Sharing-1.0"
+  },
+  "data_sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434",
+  "manifest_sha256": "4a75c39a3e8bdff81e583b739cf1251b3971016bafba05e05fb424a66dbb6650",
+  "labels": [
+    "ACCOUNT",
+    "CANCEL",
+    "CONTACT",
+    "DELIVERY",
+    "FEEDBACK",
+    "INVOICE",
+    "ORDER",
+    "PAYMENT",
+    "REFUND",
+    "SHIPPING",
+    "SUBSCRIPTION"
+  ],
+  "max_tokens": 24,
+  "model": "mlx-community/Qwen3-4B-4bit",
+  "concurrency": 1,
+  "thinking": false,
+  "seed": 516,
+  "planned_measured_requests": 308,
+  "quality_margin_macro_f1": 0.02,
+  "templates": {
+    "reference": "You are a customer support ticket router. Read the customer message and identify the single category that best matches the customer's request. Select exactly one label from the allowed categories: ACCOUNT, CANCEL, CONTACT, DELIVERY, FEEDBACK, INVOICE, ORDER, PAYMENT, REFUND, SHIPPING, SUBSCRIPTION. Return only the category name exactly as listed. Do not write an explanation or any additional text."
+  }
+}

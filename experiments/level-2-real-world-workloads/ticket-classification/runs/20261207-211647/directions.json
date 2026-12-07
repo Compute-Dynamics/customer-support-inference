@@ -1,0 +1,62 @@
+{
+  "directions": {
+    "CANCEL": {
+      "confused_with": "FEEDBACK",
+      "reference": {
+        "n": 20,
+        "recall": 0.1,
+        "confused": 10
+      },
+      "boundary": {
+        "n": 20,
+        "recall": 0.9,
+        "confused": 1
+      }
+    },
+    "FEEDBACK": {
+      "confused_with": "CANCEL",
+      "reference": {
+        "n": 20,
+        "recall": 0.8,
+        "confused": 0
+      },
+      "boundary": {
+        "n": 20,
+        "recall": 0.9,
+        "confused": 0
+      }
+    },
+    "DELIVERY": {
+      "confused_with": "SHIPPING",
+      "reference": {
+        "n": 20,
+        "recall": 0.25,
+        "confused": 14
+      },
+      "boundary": {
+        "n": 20,
+        "recall": 0.8,
+        "confused": 4
+      }
+    },
+    "SHIPPING": {
+      "confused_with": "DELIVERY",
+      "reference": {
+        "n": 20,
+        "recall": 0.85,
+        "confused": 3
+      },
+      "boundary": {
+        "n": 20,
+        "recall": 0.7,
+        "confused": 6
+      }
+    }
+  },
+  "boundary_minus_reference_target_error_rate": -0.2,
+  "target_error_rate_ci95": [
+    -0.2875,
+    -0.1125
+  ],
+  "target_cases": 80
+}

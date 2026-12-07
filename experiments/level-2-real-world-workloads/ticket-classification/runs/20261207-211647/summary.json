@@ -1,0 +1,440 @@
+{
+  "status": "complete",
+  "variants": {
+    "reference": {
+      "n": 220,
+      "accuracy": 0.6909090909090909,
+      "macro_f1": 0.6725853260336491,
+      "invalid_rate": 0.0,
+      "per_label": {
+        "ACCOUNT": {
+          "support": 20,
+          "recall": 0.45,
+          "f1": 0.6
+        },
+        "CANCEL": {
+          "support": 20,
+          "recall": 0.1,
+          "f1": 0.14285714285714285
+        },
+        "CONTACT": {
+          "support": 20,
+          "recall": 1.0,
+          "f1": 0.9090909090909091
+        },
+        "DELIVERY": {
+          "support": 20,
+          "recall": 0.25,
+          "f1": 0.35714285714285715
+        },
+        "FEEDBACK": {
+          "support": 20,
+          "recall": 0.8,
+          "f1": 0.5333333333333333
+        },
+        "INVOICE": {
+          "support": 20,
+          "recall": 0.95,
+          "f1": 0.9743589743589743
+        },
+        "ORDER": {
+          "support": 20,
+          "recall": 0.85,
+          "f1": 0.8717948717948718
+        },
+        "PAYMENT": {
+          "support": 20,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "REFUND": {
+          "support": 20,
+          "recall": 0.8,
+          "f1": 0.6808510638297872
+        },
+        "SHIPPING": {
+          "support": 20,
+          "recall": 0.85,
+          "f1": 0.6415094339622641
+        },
+        "SUBSCRIPTION": {
+          "support": 20,
+          "recall": 0.55,
+          "f1": 0.6875
+        }
+      },
+      "confusion": {
+        "ACCOUNT": {
+          "ACCOUNT": 9,
+          "FEEDBACK": 5,
+          "CONTACT": 4,
+          "SUBSCRIPTION": 1,
+          "CANCEL": 1
+        },
+        "CANCEL": {
+          "FEEDBACK": 10,
+          "CANCEL": 2,
+          "SHIPPING": 1,
+          "REFUND": 7
+        },
+        "CONTACT": {
+          "CONTACT": 20
+        },
+        "DELIVERY": {
+          "SHIPPING": 14,
+          "ORDER": 1,
+          "DELIVERY": 5
+        },
+        "FEEDBACK": {
+          "FEEDBACK": 16,
+          "REFUND": 4
+        },
+        "INVOICE": {
+          "INVOICE": 19,
+          "ORDER": 1
+        },
+        "ORDER": {
+          "ORDER": 17,
+          "CANCEL": 1,
+          "FEEDBACK": 2
+        },
+        "PAYMENT": {
+          "PAYMENT": 20
+        },
+        "REFUND": {
+          "REFUND": 16,
+          "SHIPPING": 1,
+          "FEEDBACK": 2,
+          "ACCOUNT": 1
+        },
+        "SHIPPING": {
+          "DELIVERY": 3,
+          "SHIPPING": 17
+        },
+        "SUBSCRIPTION": {
+          "FEEDBACK": 5,
+          "SUBSCRIPTION": 11,
+          "CANCEL": 4
+        }
+      },
+      "latency": {
+        "decision_ms": {
+          "p50": 268.88275050000004,
+          "p95": 288.7400643
+        },
+        "ttft_ms": {
+          "p50": 216.470229,
+          "p95": 219.6870851
+        },
+        "prefill_ms": {
+          "p50": 215.79379149989109,
+          "p95": 218.81979410045463
+        },
+        "generation_tokens": {
+          "p50": 3.0,
+          "p95": 4.0
+        },
+        "prompt_tokens": {
+          "p50": 109.0,
+          "p95": 115.0
+        }
+      },
+      "by_length": {
+        "short": {
+          "n": 105,
+          "decision_ms": {
+            "p50": 268.664,
+            "p95": 287.732683
+          },
+          "ttft_ms": {
+            "p50": 216.223833,
+            "p95": 219.2388166
+          },
+          "prefill_ms": {
+            "p50": 215.56533300099545,
+            "p95": 218.32356659979268
+          },
+          "generation_tokens": {
+            "p50": 3.0,
+            "p95": 4.0
+          },
+          "prompt_tokens": {
+            "p50": 107.0,
+            "p95": 110.8
+          }
+        },
+        "medium": {
+          "n": 107,
+          "decision_ms": {
+            "p50": 269.166042,
+            "p95": 288.7674462
+          },
+          "ttft_ms": {
+            "p50": 216.596459,
+            "p95": 219.7456124
+          },
+          "prefill_ms": {
+            "p50": 215.93933399890375,
+            "p95": 218.85394640048617
+          },
+          "generation_tokens": {
+            "p50": 3.0,
+            "p95": 4.0
+          },
+          "prompt_tokens": {
+            "p50": 111.0,
+            "p95": 116.0
+          }
+        },
+        "long": {
+          "n": 8,
+          "decision_ms": {
+            "p50": 260.9647705,
+            "p95": 289.5238728
+          },
+          "ttft_ms": {
+            "p50": 217.7565415,
+            "p95": 225.31261415
+          },
+          "prefill_ms": {
+            "p50": 217.11050049998448,
+            "p95": 224.45299375094692
+          },
+          "generation_tokens": {
+            "p50": 2.0,
+            "p95": 4.0
+          },
+          "prompt_tokens": {
+            "p50": 115.0,
+            "p95": 118.95
+          }
+        }
+      }
+    },
+    "boundary": {
+      "n": 220,
+      "accuracy": 0.8090909090909091,
+      "macro_f1": 0.8135647856436893,
+      "invalid_rate": 0.0,
+      "per_label": {
+        "ACCOUNT": {
+          "support": 20,
+          "recall": 0.5,
+          "f1": 0.6451612903225806
+        },
+        "CANCEL": {
+          "support": 20,
+          "recall": 0.9,
+          "f1": 0.8372093023255814
+        },
+        "CONTACT": {
+          "support": 20,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DELIVERY": {
+          "support": 20,
+          "recall": 0.8,
+          "f1": 0.7441860465116279
+        },
+        "FEEDBACK": {
+          "support": 20,
+          "recall": 0.9,
+          "f1": 0.6101694915254238
+        },
+        "INVOICE": {
+          "support": 20,
+          "recall": 0.95,
+          "f1": 0.9743589743589743
+        },
+        "ORDER": {
+          "support": 20,
+          "recall": 0.8,
+          "f1": 0.8648648648648649
+        },
+        "PAYMENT": {
+          "support": 20,
+          "recall": 1.0,
+          "f1": 0.975609756097561
+        },
+        "REFUND": {
+          "support": 20,
+          "recall": 0.75,
+          "f1": 0.8108108108108109
+        },
+        "SHIPPING": {
+          "support": 20,
+          "recall": 0.7,
+          "f1": 0.7368421052631579
+        },
+        "SUBSCRIPTION": {
+          "support": 20,
+          "recall": 0.6,
+          "f1": 0.75
+        }
+      },
+      "confusion": {
+        "ACCOUNT": {
+          "ACCOUNT": 10,
+          "FEEDBACK": 10
+        },
+        "CANCEL": {
+          "CANCEL": 18,
+          "PAYMENT": 1,
+          "FEEDBACK": 1
+        },
+        "CONTACT": {
+          "CONTACT": 20
+        },
+        "DELIVERY": {
+          "DELIVERY": 16,
+          "SHIPPING": 4
+        },
+        "FEEDBACK": {
+          "FEEDBACK": 18,
+          "REFUND": 2
+        },
+        "INVOICE": {
+          "INVOICE": 19,
+          "ORDER": 1
+        },
+        "ORDER": {
+          "ORDER": 16,
+          "FEEDBACK": 2,
+          "CANCEL": 1,
+          "DELIVERY": 1
+        },
+        "PAYMENT": {
+          "PAYMENT": 20
+        },
+        "REFUND": {
+          "REFUND": 15,
+          "FEEDBACK": 4,
+          "ACCOUNT": 1
+        },
+        "SHIPPING": {
+          "DELIVERY": 6,
+          "SHIPPING": 14
+        },
+        "SUBSCRIPTION": {
+          "FEEDBACK": 4,
+          "SUBSCRIPTION": 12,
+          "CANCEL": 4
+        }
+      },
+      "latency": {
+        "decision_ms": {
+          "p50": 318.6994585,
+          "p95": 366.69616699999983
+        },
+        "ttft_ms": {
+          "p50": 266.00475,
+          "p95": 306.0505393
+        },
+        "prefill_ms": {
+          "p50": 265.3072710008928,
+          "p95": 305.3625729007763
+        },
+        "generation_tokens": {
+          "p50": 3.0,
+          "p95": 4.0
+        },
+        "prompt_tokens": {
+          "p50": 157.0,
+          "p95": 163.0
+        }
+      },
+      "by_length": {
+        "short": {
+          "n": 105,
+          "decision_ms": {
+            "p50": 318.39425,
+            "p95": 337.8307668
+          },
+          "ttft_ms": {
+            "p50": 265.799042,
+            "p95": 268.0611
+          },
+          "prefill_ms": {
+            "p50": 265.057374999742,
+            "p95": 267.02204200082633
+          },
+          "generation_tokens": {
+            "p50": 3.0,
+            "p95": 4.0
+          },
+          "prompt_tokens": {
+            "p50": 155.0,
+            "p95": 158.8
+          }
+        },
+        "medium": {
+          "n": 107,
+          "decision_ms": {
+            "p50": 318.912833,
+            "p95": 360.9330919
+          },
+          "ttft_ms": {
+            "p50": 266.034375,
+            "p95": 306.9097499
+          },
+          "prefill_ms": {
+            "p50": 265.3543750002427,
+            "p95": 306.19322059992555
+          },
+          "generation_tokens": {
+            "p50": 3.0,
+            "p95": 4.0
+          },
+          "prompt_tokens": {
+            "p50": 159.0,
+            "p95": 164.0
+          }
+        },
+        "long": {
+          "n": 8,
+          "decision_ms": {
+            "p50": 377.5361875,
+            "p95": 385.6776978
+          },
+          "ttft_ms": {
+            "p50": 305.8575415,
+            "p95": 308.5417124
+          },
+          "prefill_ms": {
+            "p50": 305.1364579996516,
+            "p95": 307.730916899709
+          },
+          "generation_tokens": {
+            "p50": 4.0,
+            "p95": 4.0
+          },
+          "prompt_tokens": {
+            "p50": 163.0,
+            "p95": 166.95
+          }
+        }
+      }
+    }
+  },
+  "majority_baseline": {
+    "prediction": "ACCOUNT",
+    "accuracy": 0.09090909090909091
+  },
+  "paired": {
+    "bootstrap_resamples": 2000,
+    "bootstrap_groups": 220,
+    "boundary_minus_reference": {
+      "macro_f1": 0.14097945961004021,
+      "macro_f1_ci95": [
+        0.09316466422720344,
+        0.19389629007800693
+      ],
+      "decision_p95_ms": 77.95610269999986,
+      "decision_p95_ms_ci95": [
+        69.64038682875001,
+        89.18531578375001
+      ]
+    }
+  }
+}

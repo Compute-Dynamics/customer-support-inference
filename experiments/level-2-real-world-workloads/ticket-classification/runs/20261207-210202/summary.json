@@ -1,0 +1,216 @@
+{
+  "status": "complete",
+  "variants": {
+    "reference": {
+      "n": 308,
+      "accuracy": 0.7694805194805194,
+      "macro_f1": 0.7596673488551187,
+      "invalid_rate": 0.0,
+      "per_label": {
+        "ACCOUNT": {
+          "support": 28,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        },
+        "CANCEL": {
+          "support": 28,
+          "recall": 0.25,
+          "f1": 0.34146341463414637
+        },
+        "CONTACT": {
+          "support": 28,
+          "recall": 1.0,
+          "f1": 0.9824561403508771
+        },
+        "DELIVERY": {
+          "support": 28,
+          "recall": 0.35714285714285715,
+          "f1": 0.5128205128205128
+        },
+        "FEEDBACK": {
+          "support": 28,
+          "recall": 0.9642857142857143,
+          "f1": 0.6136363636363636
+        },
+        "INVOICE": {
+          "support": 28,
+          "recall": 0.9642857142857143,
+          "f1": 0.9818181818181818
+        },
+        "ORDER": {
+          "support": 28,
+          "recall": 0.8214285714285714,
+          "f1": 0.8518518518518519
+        },
+        "PAYMENT": {
+          "support": 28,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "REFUND": {
+          "support": 28,
+          "recall": 0.8571428571428571,
+          "f1": 0.7619047619047619
+        },
+        "SHIPPING": {
+          "support": 28,
+          "recall": 0.9642857142857143,
+          "f1": 0.7714285714285715
+        },
+        "SUBSCRIPTION": {
+          "support": 28,
+          "recall": 0.5357142857142857,
+          "f1": 0.6818181818181818
+        }
+      },
+      "confusion": {
+        "ACCOUNT": {
+          "ACCOUNT": 21,
+          "FEEDBACK": 4,
+          "SUBSCRIPTION": 1,
+          "CANCEL": 1,
+          "CONTACT": 1
+        },
+        "CANCEL": {
+          "CANCEL": 7,
+          "FEEDBACK": 11,
+          "REFUND": 10
+        },
+        "CONTACT": {
+          "CONTACT": 28
+        },
+        "DELIVERY": {
+          "SHIPPING": 15,
+          "DELIVERY": 10,
+          "ORDER": 3
+        },
+        "FEEDBACK": {
+          "FEEDBACK": 27,
+          "REFUND": 1
+        },
+        "INVOICE": {
+          "INVOICE": 27,
+          "FEEDBACK": 1
+        },
+        "ORDER": {
+          "ORDER": 23,
+          "FEEDBACK": 2,
+          "CANCEL": 3
+        },
+        "PAYMENT": {
+          "PAYMENT": 28
+        },
+        "REFUND": {
+          "REFUND": 24,
+          "FEEDBACK": 4
+        },
+        "SHIPPING": {
+          "SHIPPING": 27,
+          "DELIVERY": 1
+        },
+        "SUBSCRIPTION": {
+          "CANCEL": 2,
+          "FEEDBACK": 11,
+          "SUBSCRIPTION": 15
+        }
+      },
+      "latency": {
+        "decision_ms": {
+          "p50": 269.2551665,
+          "p95": 291.14823344999996
+        },
+        "ttft_ms": {
+          "p50": 217.42708349999998,
+          "p95": 222.2785831
+        },
+        "prefill_ms": {
+          "p50": 216.71222900022258,
+          "p95": 221.3203977995363
+        },
+        "generation_tokens": {
+          "p50": 3.0,
+          "p95": 4.0
+        },
+        "prompt_tokens": {
+          "p50": 110.0,
+          "p95": 117.0
+        }
+      },
+      "by_length": {
+        "short": {
+          "n": 132,
+          "decision_ms": {
+            "p50": 268.89462549999996,
+            "p95": 289.0870981
+          },
+          "ttft_ms": {
+            "p50": 216.542833,
+            "p95": 222.59240815
+          },
+          "prefill_ms": {
+            "p50": 215.8767295004509,
+            "p95": 221.6691562503911
+          },
+          "generation_tokens": {
+            "p50": 3.0,
+            "p95": 4.0
+          },
+          "prompt_tokens": {
+            "p50": 107.0,
+            "p95": 111.44999999999999
+          }
+        },
+        "medium": {
+          "n": 126,
+          "decision_ms": {
+            "p50": 270.0770005,
+            "p95": 291.95077125
+          },
+          "ttft_ms": {
+            "p50": 217.62993799999998,
+            "p95": 221.15994799999999
+          },
+          "prefill_ms": {
+            "p50": 216.85177099971042,
+            "p95": 220.26345849963036
+          },
+          "generation_tokens": {
+            "p50": 3.0,
+            "p95": 4.0
+          },
+          "prompt_tokens": {
+            "p50": 111.0,
+            "p95": 116.0
+          }
+        },
+        "long": {
+          "n": 50,
+          "decision_ms": {
+            "p50": 270.3036875,
+            "p95": 290.76379375
+          },
+          "ttft_ms": {
+            "p50": 218.003646,
+            "p95": 221.80525365
+          },
+          "prefill_ms": {
+            "p50": 217.34147900042444,
+            "p95": 220.89684594939172
+          },
+          "generation_tokens": {
+            "p50": 3.0,
+            "p95": 4.0
+          },
+          "prompt_tokens": {
+            "p50": 115.5,
+            "p95": 120.0
+          }
+        }
+      }
+    }
+  },
+  "majority_baseline": {
+    "prediction": "ACCOUNT",
+    "accuracy": 0.09090909090909091
+  }
+}

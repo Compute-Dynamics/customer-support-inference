@@ -1,0 +1,39 @@
+{
+  "experiment": "ticket_classification",
+  "stage": "boundary",
+  "split": "test",
+  "dataset": "bitext",
+  "snapshot": {
+    "repository": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+    "revision": "430d1a89bd93bd1fa23c16f29dd53e73f0087443",
+    "file": "Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv",
+    "split": "train",
+    "license": "CDLA-Sharing-1.0"
+  },
+  "data_sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434",
+  "manifest_sha256": "35d0a02c4b81247548707e10c7e0575a12ede60c0e5b82763ed3dda74c51c3a5",
+  "labels": [
+    "ACCOUNT",
+    "CANCEL",
+    "CONTACT",
+    "DELIVERY",
+    "FEEDBACK",
+    "INVOICE",
+    "ORDER",
+    "PAYMENT",
+    "REFUND",
+    "SHIPPING",
+    "SUBSCRIPTION"
+  ],
+  "max_tokens": 24,
+  "model": "mlx-community/Qwen3-4B-4bit",
+  "concurrency": 1,
+  "thinking": false,
+  "seed": 8022,
+  "planned_measured_requests": 440,
+  "quality_margin_macro_f1": 0.02,
+  "templates": {
+    "reference": "You are a customer support ticket router. Read the customer message and identify the single category that best matches the customer's request. Select exactly one label from the allowed categories: ACCOUNT, CANCEL, CONTACT, DELIVERY, FEEDBACK, INVOICE, ORDER, PAYMENT, REFUND, SHIPPING, SUBSCRIPTION. Return only the category name exactly as listed. Do not write an explanation or any additional text.",
+    "boundary": "You are a customer support ticket router. Read the customer message and identify the single category that best matches the customer's request. Select exactly one label from the allowed categories: ACCOUNT, CANCEL, CONTACT, DELIVERY, FEEDBACK, INVOICE, ORDER, PAYMENT, REFUND, SHIPPING, SUBSCRIPTION. Return only the category name exactly as listed. Do not write an explanation or any additional text. CANCEL: ask about fees or penalties for cancelling or ending a service. FEEDBACK: submit a complaint or review. DELIVERY: ask about delivery methods, options, or arrival times. SHIPPING: add or change a shipping address."
+  }
+}
