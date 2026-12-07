@@ -1,0 +1,436 @@
+{
+  "status": "complete",
+  "model_loaded": {
+    "active_bytes": 2264693768,
+    "allocator_cache_bytes": 4660
+  },
+  "requests": 30,
+  "comparisons": [
+    {
+      "length": 46,
+      "output_tokens": 1,
+      "rep": 0,
+      "whole_peak_bytes": 2531163616,
+      "prefill_peak_bytes": 2531163616,
+      "decode_peak_bytes": 2306129324,
+      "prefill_kv_bytes": 37748736,
+      "final_kv_bytes": 37748736,
+      "active_after_bytes": 2264693768,
+      "reusable_after_bytes": 55850084,
+      "growth": []
+    },
+    {
+      "length": 46,
+      "output_tokens": 32,
+      "rep": 0,
+      "whole_peak_bytes": 2531163616,
+      "prefill_peak_bytes": 2531163616,
+      "decode_peak_bytes": 2306434600,
+      "prefill_kv_bytes": 37748736,
+      "final_kv_bytes": 37748736,
+      "active_after_bytes": 2264693768,
+      "reusable_after_bytes": 42205406,
+      "growth": []
+    },
+    {
+      "length": 46,
+      "output_tokens": 209,
+      "rep": 0,
+      "whole_peak_bytes": 2531163616,
+      "prefill_peak_bytes": 2531163616,
+      "decode_peak_bytes": 2306435308,
+      "prefill_kv_bytes": 37748736,
+      "final_kv_bytes": 37748736,
+      "active_after_bytes": 2264693768,
+      "reusable_after_bytes": 42209186,
+      "growth": []
+    },
+    {
+      "length": 46,
+      "output_tokens": 210,
+      "rep": 0,
+      "whole_peak_bytes": 2531163616,
+      "prefill_peak_bytes": 2531163616,
+      "decode_peak_bytes": 2306435312,
+      "prefill_kv_bytes": 37748736,
+      "final_kv_bytes": 37748736,
+      "active_after_bytes": 2264693768,
+      "reusable_after_bytes": 42215334,
+      "growth": []
+    },
+    {
+      "length": 46,
+      "output_tokens": 211,
+      "rep": 0,
+      "whole_peak_bytes": 2531163616,
+      "prefill_peak_bytes": 2531163616,
+      "decode_peak_bytes": 2390374706,
+      "prefill_kv_bytes": 37748736,
+      "final_kv_bytes": 75497472,
+      "active_after_bytes": 2264693768,
+      "reusable_after_bytes": 141830202,
+      "growth": [
+        {
+          "from": {
+            "phase": "decode",
+            "positions": 256,
+            "capacity": 256,
+            "allocated_bytes": 37748736,
+            "active_bytes": 2303377424,
+            "allocator_cache_bytes": 3513040,
+            "peak_bytes": 2306432240
+          },
+          "to": {
+            "phase": "decode",
+            "positions": 257,
+            "capacity": 512,
+            "allocated_bytes": 75497472,
+            "active_bytes": 2341126164,
+            "allocator_cache_bytes": 61184862,
+            "peak_bytes": 2390374706
+          }
+        }
+      ]
+    },
+    {
+      "length": 46,
+      "output_tokens": 465,
+      "rep": 0,
+      "whole_peak_bytes": 2531163616,
+      "prefill_peak_bytes": 2531163616,
+      "decode_peak_bytes": 2390374706,
+      "prefill_kv_bytes": 37748736,
+      "final_kv_bytes": 75497472,
+      "active_after_bytes": 2264693768,
+      "reusable_after_bytes": 79965858,
+      "growth": [
+        {
+          "from": {
+            "phase": "decode",
+            "positions": 256,
+            "capacity": 256,
+            "allocated_bytes": 37748736,
+            "active_bytes": 2303377424,
+            "allocator_cache_bytes": 3516112,
+            "peak_bytes": 2306435312
+          },
+          "to": {
+            "phase": "decode",
+            "positions": 257,
+            "capacity": 512,
+            "allocated_bytes": 75497472,
+            "active_bytes": 2341126164,
+            "allocator_cache_bytes": 61187934,
+            "peak_bytes": 2390374706
+          }
+        }
+      ]
+    },
+    {
+      "length": 46,
+      "output_tokens": 466,
+      "rep": 0,
+      "whole_peak_bytes": 2531163616,
+      "prefill_peak_bytes": 2531163616,
+      "decode_peak_bytes": 2390374706,
+      "prefill_kv_bytes": 37748736,
+      "final_kv_bytes": 75497472,
+      "active_after_bytes": 2264693768,
+      "reusable_after_bytes": 79968914,
+      "growth": [
+        {
+          "from": {
+            "phase": "decode",
+            "positions": 256,
+            "capacity": 256,
+            "allocated_bytes": 37748736,
+            "active_bytes": 2303377424,
+            "allocator_cache_bytes": 3522256,
+            "peak_bytes": 2306441456
+          },
+          "to": {
+            "phase": "decode",
+            "positions": 257,
+            "capacity": 512,
+            "allocated_bytes": 75497472,
+            "active_bytes": 2341126164,
+            "allocator_cache_bytes": 61194078,
+            "peak_bytes": 2390374706
+          }
+        }
+      ]
+    },
+    {
+      "length": 46,
+      "output_tokens": 467,
+      "rep": 0,
+      "whole_peak_bytes": 2531163616,
+      "prefill_peak_bytes": 2531163616,
+      "decode_peak_bytes": 2452241714,
+      "prefill_kv_bytes": 37748736,
+      "final_kv_bytes": 113246208,
+      "active_after_bytes": 2264693768,
+      "reusable_after_bytes": 217329466,
+      "growth": [
+        {
+          "from": {
+            "phase": "decode",
+            "positions": 256,
+            "capacity": 256,
+            "allocated_bytes": 37748736,
+            "active_bytes": 2303377424,
+            "allocator_cache_bytes": 3513040,
+            "peak_bytes": 2306432240
+          },
+          "to": {
+            "phase": "decode",
+            "positions": 257,
+            "capacity": 512,
+            "allocated_bytes": 75497472,
+            "active_bytes": 2341126164,
+            "allocator_cache_bytes": 61184862,
+            "peak_bytes": 2390374706
+          }
+        },
+        {
+          "from": {
+            "phase": "decode",
+            "positions": 512,
+            "capacity": 512,
+            "allocated_bytes": 75497472,
+            "active_bytes": 2341127184,
+            "allocator_cache_bytes": 3513040,
+            "peak_bytes": 2344182000
+          },
+          "to": {
+            "phase": "decode",
+            "positions": 513,
+            "capacity": 768,
+            "allocated_bytes": 113246208,
+            "active_bytes": 2378875924,
+            "allocator_cache_bytes": 103127902,
+            "peak_bytes": 2452241714
+          }
+        }
+      ]
+    },
+    {
+      "length": 128,
+      "output_tokens": 32,
+      "rep": 0,
+      "whole_peak_bytes": 2683305780,
+      "prefill_peak_bytes": 2683305780,
+      "decode_peak_bytes": 2306438000,
+      "prefill_kv_bytes": 37748736,
+      "final_kv_bytes": 37748736,
+      "active_after_bytes": 2264693768,
+      "reusable_after_bytes": 42214950,
+      "growth": []
+    },
+    {
+      "length": 256,
+      "output_tokens": 32,
+      "rep": 0,
+      "whole_peak_bytes": 2848080436,
+      "prefill_peak_bytes": 2848080436,
+      "decode_peak_bytes": 2390063666,
+      "prefill_kv_bytes": 37748736,
+      "final_kv_bytes": 75497472,
+      "active_after_bytes": 2264693768,
+      "reusable_after_bytes": 121896048,
+      "growth": [
+        {
+          "from": {
+            "phase": "prefill",
+            "positions": 256,
+            "capacity": 256,
+            "allocated_bytes": 37748736,
+            "active_bytes": 2302755084,
+            "allocator_cache_bytes": 10282692,
+            "peak_bytes": 2848080436
+          },
+          "to": {
+            "phase": "decode",
+            "positions": 257,
+            "capacity": 512,
+            "allocated_bytes": 75497472,
+            "active_bytes": 2340815124,
+            "allocator_cache_bytes": 66692958,
+            "peak_bytes": 2390063666
+          }
+        }
+      ]
+    },
+    {
+      "length": 512,
+      "output_tokens": 32,
+      "rep": 0,
+      "whole_peak_bytes": 2991932628,
+      "prefill_peak_bytes": 2991932628,
+      "decode_peak_bytes": 2451930418,
+      "prefill_kv_bytes": 75497472,
+      "final_kv_bytes": 113246208,
+      "active_after_bytes": 2264693768,
+      "reusable_after_bytes": 180617072,
+      "growth": [
+        {
+          "from": {
+            "phase": "prefill",
+            "positions": 512,
+            "capacity": 512,
+            "allocated_bytes": 75497472,
+            "active_bytes": 2340504588,
+            "allocator_cache_bytes": 3204800,
+            "peak_bytes": 2991932628
+          },
+          "to": {
+            "phase": "decode",
+            "positions": 513,
+            "capacity": 768,
+            "allocated_bytes": 113246208,
+            "active_bytes": 2378564628,
+            "allocator_cache_bytes": 103130974,
+            "peak_bytes": 2451930418
+          }
+        }
+      ]
+    },
+    {
+      "length": 1024,
+      "output_tokens": 32,
+      "rep": 0,
+      "whole_peak_bytes": 3123220596,
+      "prefill_peak_bytes": 3123220596,
+      "decode_peak_bytes": 2583348506,
+      "prefill_kv_bytes": 150994944,
+      "final_kv_bytes": 188743680,
+      "active_after_bytes": 2264693768,
+      "reusable_after_bytes": 297246556,
+      "growth": [
+        {
+          "from": {
+            "phase": "prefill",
+            "positions": 1024,
+            "capacity": 1024,
+            "allocated_bytes": 150994944,
+            "active_bytes": 2416005132,
+            "allocator_cache_bytes": 18145984,
+            "peak_bytes": 3123220596
+          },
+          "to": {
+            "phase": "decode",
+            "positions": 1025,
+            "capacity": 1280,
+            "allocated_bytes": 188743680,
+            "active_bytes": 2454065172,
+            "allocator_cache_bytes": 189375326,
+            "peak_bytes": 2583348506
+          }
+        }
+      ]
+    },
+    {
+      "length": 2048,
+      "output_tokens": 32,
+      "rep": 0,
+      "whole_peak_bytes": 3296369732,
+      "prefill_peak_bytes": 3296369732,
+      "decode_peak_bytes": 2826621210,
+      "prefill_kv_bytes": 301989888,
+      "final_kv_bytes": 339738624,
+      "active_after_bytes": 2264693768,
+      "reusable_after_bytes": 523736928,
+      "growth": [
+        {
+          "from": {
+            "phase": "prefill",
+            "positions": 2048,
+            "capacity": 2048,
+            "allocated_bytes": 301989888,
+            "active_bytes": 2567003148,
+            "allocator_cache_bytes": 18120384,
+            "peak_bytes": 3296369732
+          },
+          "to": {
+            "phase": "decode",
+            "positions": 2049,
+            "capacity": 2304,
+            "allocated_bytes": 339738624,
+            "active_bytes": 2605063188,
+            "allocator_cache_bytes": 340344670,
+            "peak_bytes": 2826621210
+          }
+        }
+      ]
+    },
+    {
+      "length": 4096,
+      "output_tokens": 32,
+      "rep": 0,
+      "whole_peak_bytes": 3665476676,
+      "prefill_peak_bytes": 3665476676,
+      "decode_peak_bytes": 3219122410,
+      "prefill_kv_bytes": 603979776,
+      "final_kv_bytes": 641728512,
+      "active_after_bytes": 2264693768,
+      "reusable_after_bytes": 884806444,
+      "growth": [
+        {
+          "from": {
+            "phase": "prefill",
+            "positions": 4096,
+            "capacity": 4096,
+            "allocated_bytes": 603979776,
+            "active_bytes": 2869001228,
+            "allocator_cache_bytes": 14254784,
+            "peak_bytes": 3665476676
+          },
+          "to": {
+            "phase": "decode",
+            "positions": 4097,
+            "capacity": 4352,
+            "allocated_bytes": 641728512,
+            "active_bytes": 2907061268,
+            "allocator_cache_bytes": 633226078,
+            "peak_bytes": 3219122410
+          }
+        }
+      ]
+    },
+    {
+      "length": 8192,
+      "output_tokens": 32,
+      "rep": 0,
+      "whole_peak_bytes": 4118510648,
+      "prefill_peak_bytes": 4118510648,
+      "decode_peak_bytes": 3898515614,
+      "prefill_kv_bytes": 1207959552,
+      "final_kv_bytes": 1245708288,
+      "active_after_bytes": 2264693768,
+      "reusable_after_bytes": 1583057652,
+      "growth": [
+        {
+          "from": {
+            "phase": "prefill",
+            "positions": 8192,
+            "capacity": 8192,
+            "allocated_bytes": 1207959552,
+            "active_bytes": 3472997388,
+            "allocator_cache_bytes": 11014848,
+            "peak_bytes": 4118510648
+          },
+          "to": {
+            "phase": "decode",
+            "positions": 8193,
+            "capacity": 8448,
+            "allocated_bytes": 1245708288,
+            "active_bytes": 3511057428,
+            "allocator_cache_bytes": 1228198750,
+            "peak_bytes": 3898515614
+          }
+        }
+      ]
+    }
+  ],
+  "median_active_after_bytes": 2264693768
+}

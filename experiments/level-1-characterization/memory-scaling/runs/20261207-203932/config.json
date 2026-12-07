@@ -1,0 +1,33 @@
+{
+  "experiment": "memory_scaling",
+  "stage": "confirmation",
+  "seed": 123,
+  "reps": 1,
+  "concurrency": 1,
+  "planned_measured_requests": 30,
+  "model_loaded": {
+    "active_bytes": 2264693768,
+    "allocator_cache_bytes": 4660
+  },
+  "input_tokens": [
+    46,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192
+  ],
+  "output_tokens": [
+    1,
+    209,
+    210,
+    211,
+    465,
+    466,
+    467
+  ],
+  "prefill_output_tokens": 32,
+  "generate_step_sha256": "f5dd8df9242ffb752fc65160d08fde54ae5148813dd4332b4a7f35852f36bdb0"
+}

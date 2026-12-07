@@ -1,0 +1,92 @@
+{
+  "status": "complete",
+  "model_loaded": {
+    "active_bytes": 2264693768,
+    "allocator_cache_bytes": 4660
+  },
+  "requests": 6,
+  "comparisons": [
+    {
+      "length": 46,
+      "output_tokens": 32,
+      "rep": 0,
+      "whole_peak_bytes": 2531163616,
+      "prefill_peak_bytes": 2531163616,
+      "decode_peak_bytes": 2306440744,
+      "prefill_kv_bytes": 37748736,
+      "final_kv_bytes": 37748736,
+      "active_after_bytes": 2264693768,
+      "reusable_after_bytes": 42212318,
+      "growth": []
+    },
+    {
+      "length": 46,
+      "output_tokens": 211,
+      "rep": 0,
+      "whole_peak_bytes": 2531163616,
+      "prefill_peak_bytes": 2484157848,
+      "decode_peak_bytes": 2390374706,
+      "prefill_kv_bytes": 37748736,
+      "final_kv_bytes": 75497472,
+      "active_after_bytes": 2264693768,
+      "reusable_after_bytes": 139729954,
+      "growth": [
+        {
+          "from": {
+            "phase": "decode",
+            "positions": 256,
+            "capacity": 256,
+            "allocated_bytes": 37748736,
+            "active_bytes": 2303377424,
+            "allocator_cache_bytes": 3519184,
+            "peak_bytes": 2306438384
+          },
+          "to": {
+            "phase": "decode",
+            "positions": 257,
+            "capacity": 512,
+            "allocated_bytes": 75497472,
+            "active_bytes": 2341126164,
+            "allocator_cache_bytes": 59093854,
+            "peak_bytes": 2390374706
+          }
+        }
+      ]
+    },
+    {
+      "length": 512,
+      "output_tokens": 32,
+      "rep": 0,
+      "whole_peak_bytes": 2991932628,
+      "prefill_peak_bytes": 2991932628,
+      "decode_peak_bytes": 2451930418,
+      "prefill_kv_bytes": 75497472,
+      "final_kv_bytes": 113246208,
+      "active_after_bytes": 2264693768,
+      "reusable_after_bytes": 180617072,
+      "growth": [
+        {
+          "from": {
+            "phase": "prefill",
+            "positions": 512,
+            "capacity": 512,
+            "allocated_bytes": 75497472,
+            "active_bytes": 2340504588,
+            "allocator_cache_bytes": 3194560,
+            "peak_bytes": 2991932628
+          },
+          "to": {
+            "phase": "decode",
+            "positions": 513,
+            "capacity": 768,
+            "allocated_bytes": 113246208,
+            "active_bytes": 2378564628,
+            "allocator_cache_bytes": 103120734,
+            "peak_bytes": 2451930418
+          }
+        }
+      ]
+    }
+  ],
+  "median_active_after_bytes": 2264693768
+}
