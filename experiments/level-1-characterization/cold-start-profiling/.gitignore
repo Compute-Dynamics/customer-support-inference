@@ -1,0 +1,7 @@
+# Instruments bundles and raw XML exports are retained locally.
+runs/**/capture.trace/
+runs/**/trace-export.xml
+
+/exploratory/
+runs/**/trace-toc.xml
+runs/**/process.log
