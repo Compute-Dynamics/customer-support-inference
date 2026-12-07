@@ -1,0 +1,137 @@
+{
+  "processes": 147,
+  "metal_cache_samples": 96,
+  "metal_cache_sizes_changed": [],
+  "snapshot_revisions": [
+    "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25"
+  ],
+  "observed_cache_metadata_states": 1,
+  "environment": {
+    "chip": [
+      "Apple M3 Pro"
+    ],
+    "macos": [
+      "26.3"
+    ],
+    "mlx": [
+      "0.32.5"
+    ],
+    "mlx_lm": [
+      "0.32.2"
+    ],
+    "power_source": [
+      "Now drawing from 'Battery Power'"
+    ],
+    "low_power_mode": [
+      "lowpowermode         0"
+    ]
+  },
+  "startup_ms": {
+    "spawn_to_entry": {
+      "median": 18.239792,
+      "min": 16.343459,
+      "max": 25.952458
+    },
+    "entry_to_load": {
+      "median": 707.115958,
+      "min": 679.57225,
+      "max": 1010.153625
+    },
+    "load": {
+      "median": 451.465666,
+      "min": 446.111458,
+      "max": 498.030375
+    },
+    "loaded_to_generate": {
+      "median": 0.197042,
+      "min": 0.182292,
+      "max": 0.221542
+    },
+    "generate_to_first_token": {
+      "median": 161.823583,
+      "min": 158.3475,
+      "max": 171.904708
+    },
+    "launch_to_first_token": {
+      "median": 1339.927708,
+      "min": 1303.88875,
+      "max": 1700.494208
+    }
+  },
+  "share_before_first_generation": {
+    "median": 0.8789579574224752,
+    "min": 0.8746268398116985,
+    "max": 0.9023012208930734
+  },
+  "penalty_ms_range": {
+    "zero": {
+      "median": 38.10408299999999,
+      "min": 33.92004199999998,
+      "max": 46.547042000000005
+    },
+    "one": {
+      "median": 1.2271659999999969,
+      "min": 0.3327499999999901,
+      "max": 2.331082000000009
+    },
+    "three": {
+      "median": 0.14016700000000526,
+      "min": -0.38129200000000196,
+      "max": 3.259999999999991
+    },
+    "new_short": {
+      "median": 1.2110830000000021,
+      "min": -1.9301659999999998,
+      "max": 2.590125999999998
+    },
+    "new_length": {
+      "median": 0.6404159999999592,
+      "min": -5.837374999999952,
+      "max": 4.842041999999992
+    },
+    "matched_length": {
+      "median": 0.36937399999999343,
+      "min": -4.065833999999995,
+      "max": 6.478124999999977
+    },
+    "cold_long": {
+      "median": 40.65558300000009,
+      "min": 34.64045799999997,
+      "max": 90.67200000000003
+    }
+  },
+  "launch_to_first_served_contrasts_ms": {
+    "one_minus_zero": {
+      "mean": 248.71515476190473,
+      "ci95": [
+        196.26509938095234,
+        307.39122995238097
+      ],
+      "n": 21
+    },
+    "three_minus_one": {
+      "mean": 346.38911133333335,
+      "ci95": [
+        251.73066490476194,
+        444.8203235238095
+      ],
+      "n": 21
+    },
+    "new_length_minus_matched_length": {
+      "mean": -636.2116428571429,
+      "ci95": [
+        -651.6985852380953,
+        -617.574527904762
+      ],
+      "n": 21
+    },
+    "new_length_minus_cold_long": {
+      "mean": 124.97830961904758,
+      "ci95": [
+        75.74152195238091,
+        163.91856361904763
+      ],
+      "n": 21
+    }
+  }
+}

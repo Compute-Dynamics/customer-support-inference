@@ -1,0 +1,3236 @@
+[
+  {
+    "request": 1,
+    "ns": 5495882019750,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 696
+  },
+  {
+    "request": 1,
+    "ns": 5495882021000,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 701
+  },
+  {
+    "request": 1,
+    "ns": 5495882022000,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 704
+  },
+  {
+    "request": 1,
+    "ns": 5495882023041,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 705
+  },
+  {
+    "request": 1,
+    "ns": 5495882023750,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 707
+  },
+  {
+    "request": 1,
+    "ns": 5495882036500,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 710
+  },
+  {
+    "request": 1,
+    "ns": 5495882469875,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 711
+  },
+  {
+    "request": 1,
+    "ns": 5495882493291,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 713
+  },
+  {
+    "request": 1,
+    "ns": 5495882530333,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 715
+  },
+  {
+    "request": 1,
+    "ns": 5495882530916,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 717
+  },
+  {
+    "request": 1,
+    "ns": 5495882531375,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 718
+  },
+  {
+    "request": 1,
+    "ns": 5495882532166,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 719
+  },
+  {
+    "request": 1,
+    "ns": 5495882533833,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 721
+  },
+  {
+    "request": 1,
+    "ns": 5495882534375,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 722
+  },
+  {
+    "request": 1,
+    "ns": 5495882534833,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 721
+  },
+  {
+    "request": 1,
+    "ns": 5495882535333,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 732
+  },
+  {
+    "request": 1,
+    "ns": 5495882549083,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 246
+  },
+  {
+    "request": 1,
+    "ns": 5495900142708,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 247
+  },
+  {
+    "request": 1,
+    "ns": 5495900144208,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 251
+  },
+  {
+    "request": 1,
+    "ns": 5495900145333,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 252
+  },
+  {
+    "request": 1,
+    "ns": 5495900146291,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 251
+  },
+  {
+    "request": 1,
+    "ns": 5495901394208,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 254
+  },
+  {
+    "request": 1,
+    "ns": 5495901398166,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 255
+  },
+  {
+    "request": 1,
+    "ns": 5495901399708,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 264
+  },
+  {
+    "request": 1,
+    "ns": 5495901400125,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 265
+  },
+  {
+    "request": 1,
+    "ns": 5495901400791,
+    "event": "return",
+    "function": "wired_limit",
+    "line": 265
+  },
+  {
+    "request": 1,
+    "ns": 5495901402458,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 733
+  },
+  {
+    "request": 1,
+    "ns": 5495901403333,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 734
+  },
+  {
+    "request": 1,
+    "ns": 5495901423166,
+    "event": "line",
+    "function": "generate_step",
+    "line": 361
+  },
+  {
+    "request": 1,
+    "ns": 5495901423583,
+    "event": "line",
+    "function": "generate_step",
+    "line": 370
+  },
+  {
+    "request": 1,
+    "ns": 5495901425500,
+    "event": "line",
+    "function": "generate_step",
+    "line": 375
+  },
+  {
+    "request": 1,
+    "ns": 5495901425916,
+    "event": "line",
+    "function": "generate_step",
+    "line": 378
+  },
+  {
+    "request": 1,
+    "ns": 5495901426458,
+    "event": "line",
+    "function": "generate_step",
+    "line": 379
+  },
+  {
+    "request": 1,
+    "ns": 5495901427166,
+    "event": "line",
+    "function": "generate_step",
+    "line": 380
+  },
+  {
+    "request": 1,
+    "ns": 5495901427541,
+    "event": "line",
+    "function": "generate_step",
+    "line": 381
+  },
+  {
+    "request": 1,
+    "ns": 5495901427916,
+    "event": "line",
+    "function": "generate_step",
+    "line": 379
+  },
+  {
+    "request": 1,
+    "ns": 5495901461625,
+    "event": "line",
+    "function": "generate_step",
+    "line": 384
+  },
+  {
+    "request": 1,
+    "ns": 5495901462250,
+    "event": "line",
+    "function": "generate_step",
+    "line": 386
+  },
+  {
+    "request": 1,
+    "ns": 5495901463458,
+    "event": "line",
+    "function": "generate_step",
+    "line": 387
+  },
+  {
+    "request": 1,
+    "ns": 5495901463958,
+    "event": "line",
+    "function": "generate_step",
+    "line": 388
+  },
+  {
+    "request": 1,
+    "ns": 5495901464375,
+    "event": "line",
+    "function": "generate_step",
+    "line": 389
+  },
+  {
+    "request": 1,
+    "ns": 5495901464791,
+    "event": "line",
+    "function": "generate_step",
+    "line": 390
+  },
+  {
+    "request": 1,
+    "ns": 5495901465291,
+    "event": "line",
+    "function": "generate_step",
+    "line": 386
+  },
+  {
+    "request": 1,
+    "ns": 5495901466083,
+    "event": "line",
+    "function": "generate_step",
+    "line": 393
+  },
+  {
+    "request": 1,
+    "ns": 5495901466708,
+    "event": "line",
+    "function": "generate_step",
+    "line": 395
+  },
+  {
+    "request": 1,
+    "ns": 5495901472833,
+    "event": "line",
+    "function": "generate_step",
+    "line": 403
+  },
+  {
+    "request": 1,
+    "ns": 5495901474333,
+    "event": "line",
+    "function": "generate_step",
+    "line": 431
+  },
+  {
+    "request": 1,
+    "ns": 5495901665458,
+    "event": "line",
+    "function": "generate_step",
+    "line": 433
+  },
+  {
+    "request": 1,
+    "ns": 5495901666708,
+    "event": "line",
+    "function": "generate_step",
+    "line": 432
+  },
+  {
+    "request": 1,
+    "ns": 5495901667083,
+    "event": "line",
+    "function": "generate_step",
+    "line": 435
+  },
+  {
+    "request": 1,
+    "ns": 5495901667500,
+    "event": "line",
+    "function": "generate_step",
+    "line": 436
+  },
+  {
+    "request": 1,
+    "ns": 5495901668875,
+    "event": "line",
+    "function": "generate_step",
+    "line": 437
+  },
+  {
+    "request": 1,
+    "ns": 5495901669458,
+    "event": "line",
+    "function": "generate_step",
+    "line": 438
+  },
+  {
+    "request": 1,
+    "ns": 5495901670208,
+    "event": "line",
+    "function": "generate_step",
+    "line": 439
+  },
+  {
+    "request": 1,
+    "ns": 5495901671500,
+    "event": "line",
+    "function": "generate_step",
+    "line": 440
+  },
+  {
+    "request": 1,
+    "ns": 5495901685916,
+    "event": "line",
+    "function": "generate_step",
+    "line": 441
+  },
+  {
+    "request": 1,
+    "ns": 5495901686375,
+    "event": "line",
+    "function": "generate_step",
+    "line": 442
+  },
+  {
+    "request": 1,
+    "ns": 5495901691958,
+    "event": "line",
+    "function": "generate_step",
+    "line": 445
+  },
+  {
+    "request": 1,
+    "ns": 5495901692500,
+    "event": "line",
+    "function": "generate_step",
+    "line": 446
+  },
+  {
+    "request": 1,
+    "ns": 5495901692916,
+    "event": "line",
+    "function": "generate_step",
+    "line": 441
+  },
+  {
+    "request": 1,
+    "ns": 5495901694791,
+    "event": "line",
+    "function": "_model_call",
+    "line": 396
+  },
+  {
+    "request": 1,
+    "ns": 5495901695166,
+    "event": "line",
+    "function": "_model_call",
+    "line": 401
+  },
+  {
+    "request": 1,
+    "ns": 5495903242458,
+    "event": "return",
+    "function": "_model_call",
+    "line": 401
+  },
+  {
+    "request": 1,
+    "ns": 5495903257458,
+    "event": "line",
+    "function": "generate_step",
+    "line": 449
+  },
+  {
+    "request": 1,
+    "ns": 5495903261291,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903264000,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903265291,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903266166,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903266916,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903267750,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903268791,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903269750,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903270625,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903271625,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903272375,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903273166,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903273958,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903275250,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903276041,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903276916,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903278000,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903279041,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903280125,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903280916,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903281791,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903282583,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903283416,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903284250,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903285000,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903285958,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903286750,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903287541,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903288291,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903289333,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903290083,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903290833,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903291625,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903292583,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903293458,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903294250,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5495903295041,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 1,
+    "ns": 5496022176166,
+    "event": "line",
+    "function": "generate_step",
+    "line": 451
+  },
+  {
+    "request": 1,
+    "ns": 5496022180833,
+    "event": "line",
+    "function": "generate_step",
+    "line": 455
+  },
+  {
+    "request": 1,
+    "ns": 5496022182125,
+    "event": "line",
+    "function": "generate_step",
+    "line": 456
+  },
+  {
+    "request": 1,
+    "ns": 5496022186166,
+    "event": "line",
+    "function": "generate_step",
+    "line": 457
+  },
+  {
+    "request": 1,
+    "ns": 5496022199083,
+    "event": "line",
+    "function": "generate_step",
+    "line": 460
+  },
+  {
+    "request": 1,
+    "ns": 5496022199583,
+    "event": "line",
+    "function": "generate_step",
+    "line": 461
+  },
+  {
+    "request": 1,
+    "ns": 5496022200000,
+    "event": "line",
+    "function": "generate_step",
+    "line": 458
+  },
+  {
+    "request": 1,
+    "ns": 5496022200416,
+    "event": "line",
+    "function": "generate_step",
+    "line": 463
+  },
+  {
+    "request": 1,
+    "ns": 5496024287125,
+    "event": "line",
+    "function": "generate_step",
+    "line": 437
+  },
+  {
+    "request": 1,
+    "ns": 5496024288833,
+    "event": "line",
+    "function": "generate_step",
+    "line": 465
+  },
+  {
+    "request": 1,
+    "ns": 5496024299333,
+    "event": "line",
+    "function": "_step",
+    "line": 406
+  },
+  {
+    "request": 1,
+    "ns": 5496024305250,
+    "event": "line",
+    "function": "_step",
+    "line": 407
+  },
+  {
+    "request": 1,
+    "ns": 5496024305833,
+    "event": "line",
+    "function": "_step",
+    "line": 408
+  },
+  {
+    "request": 1,
+    "ns": 5496024309833,
+    "event": "line",
+    "function": "_step",
+    "line": 410
+  },
+  {
+    "request": 1,
+    "ns": 5496024310541,
+    "event": "line",
+    "function": "_step",
+    "line": 407
+  },
+  {
+    "request": 1,
+    "ns": 5496024312416,
+    "event": "line",
+    "function": "_model_call",
+    "line": 396
+  },
+  {
+    "request": 1,
+    "ns": 5496024312958,
+    "event": "line",
+    "function": "_model_call",
+    "line": 401
+  },
+  {
+    "request": 1,
+    "ns": 5496025626916,
+    "event": "return",
+    "function": "_model_call",
+    "line": 401
+  },
+  {
+    "request": 1,
+    "ns": 5496025628333,
+    "event": "line",
+    "function": "_step",
+    "line": 414
+  },
+  {
+    "request": 1,
+    "ns": 5496025631041,
+    "event": "line",
+    "function": "_step",
+    "line": 416
+  },
+  {
+    "request": 1,
+    "ns": 5496025631750,
+    "event": "line",
+    "function": "_step",
+    "line": 425
+  },
+  {
+    "request": 1,
+    "ns": 5496025634125,
+    "event": "line",
+    "function": "_step",
+    "line": 427
+  },
+  {
+    "request": 1,
+    "ns": 5496025643500,
+    "event": "line",
+    "function": "_step",
+    "line": 428
+  },
+  {
+    "request": 1,
+    "ns": 5496025652541,
+    "event": "line",
+    "function": "_step",
+    "line": 429
+  },
+  {
+    "request": 1,
+    "ns": 5496025653833,
+    "event": "line",
+    "function": "_step",
+    "line": 406
+  },
+  {
+    "request": 1,
+    "ns": 5496025656875,
+    "event": "return",
+    "function": "_step",
+    "line": 406
+  },
+  {
+    "request": 1,
+    "ns": 5496025658625,
+    "event": "line",
+    "function": "generate_step",
+    "line": 466
+  },
+  {
+    "request": 1,
+    "ns": 5496032669375,
+    "event": "line",
+    "function": "generate_step",
+    "line": 468
+  },
+  {
+    "request": 1,
+    "ns": 5496032674416,
+    "event": "line",
+    "function": "generate_step",
+    "line": 469
+  },
+  {
+    "request": 1,
+    "ns": 5496032675166,
+    "event": "line",
+    "function": "generate_step",
+    "line": 470
+  },
+  {
+    "request": 1,
+    "ns": 5496032676958,
+    "event": "line",
+    "function": "generate_step",
+    "line": 471
+  },
+  {
+    "request": 1,
+    "ns": 5496032683916,
+    "event": "line",
+    "function": "_step",
+    "line": 406
+  },
+  {
+    "request": 1,
+    "ns": 5496032694291,
+    "event": "line",
+    "function": "_step",
+    "line": 407
+  },
+  {
+    "request": 1,
+    "ns": 5496032694958,
+    "event": "line",
+    "function": "_step",
+    "line": 408
+  },
+  {
+    "request": 1,
+    "ns": 5496032700875,
+    "event": "line",
+    "function": "_step",
+    "line": 410
+  },
+  {
+    "request": 1,
+    "ns": 5496032701541,
+    "event": "line",
+    "function": "_step",
+    "line": 407
+  },
+  {
+    "request": 1,
+    "ns": 5496032703875,
+    "event": "line",
+    "function": "_model_call",
+    "line": 396
+  },
+  {
+    "request": 1,
+    "ns": 5496032704500,
+    "event": "line",
+    "function": "_model_call",
+    "line": 401
+  },
+  {
+    "request": 1,
+    "ns": 5496034116625,
+    "event": "return",
+    "function": "_model_call",
+    "line": 401
+  },
+  {
+    "request": 1,
+    "ns": 5496034118375,
+    "event": "line",
+    "function": "_step",
+    "line": 414
+  },
+  {
+    "request": 1,
+    "ns": 5496034121541,
+    "event": "line",
+    "function": "_step",
+    "line": 416
+  },
+  {
+    "request": 1,
+    "ns": 5496034122041,
+    "event": "line",
+    "function": "_step",
+    "line": 425
+  },
+  {
+    "request": 1,
+    "ns": 5496034124583,
+    "event": "line",
+    "function": "_step",
+    "line": 427
+  },
+  {
+    "request": 1,
+    "ns": 5496034131166,
+    "event": "line",
+    "function": "_step",
+    "line": 428
+  },
+  {
+    "request": 1,
+    "ns": 5496034135333,
+    "event": "line",
+    "function": "_step",
+    "line": 429
+  },
+  {
+    "request": 1,
+    "ns": 5496034136458,
+    "event": "line",
+    "function": "_step",
+    "line": 406
+  },
+  {
+    "request": 1,
+    "ns": 5496034138500,
+    "event": "return",
+    "function": "_step",
+    "line": 406
+  },
+  {
+    "request": 1,
+    "ns": 5496034140541,
+    "event": "line",
+    "function": "generate_step",
+    "line": 472
+  },
+  {
+    "request": 1,
+    "ns": 5496052200500,
+    "event": "line",
+    "function": "generate_step",
+    "line": 473
+  },
+  {
+    "request": 1,
+    "ns": 5496052206958,
+    "event": "line",
+    "function": "generate_step",
+    "line": 474
+  },
+  {
+    "request": 1,
+    "ns": 5496052216041,
+    "event": "line",
+    "function": "generate_step",
+    "line": 475
+  },
+  {
+    "request": 1,
+    "ns": 5496052219458,
+    "event": "line",
+    "function": "generate_step",
+    "line": 476
+  },
+  {
+    "request": 1,
+    "ns": 5496052220250,
+    "event": "line",
+    "function": "generate_step",
+    "line": 478
+  },
+  {
+    "request": 1,
+    "ns": 5496052223416,
+    "event": "return",
+    "function": "generate_step",
+    "line": 478
+  },
+  {
+    "request": 1,
+    "ns": 5496052228875,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 735
+  },
+  {
+    "request": 1,
+    "ns": 5496052229708,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 736
+  },
+  {
+    "request": 1,
+    "ns": 5496052231625,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 737
+  },
+  {
+    "request": 1,
+    "ns": 5496052234125,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 738
+  },
+  {
+    "request": 1,
+    "ns": 5496052234791,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 739
+  },
+  {
+    "request": 1,
+    "ns": 5496052240291,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 742
+  },
+  {
+    "request": 1,
+    "ns": 5496052328875,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 743
+  },
+  {
+    "request": 1,
+    "ns": 5496052329708,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 746
+  },
+  {
+    "request": 1,
+    "ns": 5496052330541,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 747
+  },
+  {
+    "request": 1,
+    "ns": 5496052334166,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 748
+  },
+  {
+    "request": 1,
+    "ns": 5496052334666,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 749
+  },
+  {
+    "request": 1,
+    "ns": 5496052335166,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 750
+  },
+  {
+    "request": 1,
+    "ns": 5496052335666,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 751
+  },
+  {
+    "request": 1,
+    "ns": 5496052336291,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 752
+  },
+  {
+    "request": 1,
+    "ns": 5496052336833,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 753
+  },
+  {
+    "request": 1,
+    "ns": 5496052337541,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 754
+  },
+  {
+    "request": 1,
+    "ns": 5496052338666,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 755
+  },
+  {
+    "request": 1,
+    "ns": 5496052341125,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 756
+  },
+  {
+    "request": 1,
+    "ns": 5496052342583,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 746
+  },
+  {
+    "request": 1,
+    "ns": 5496052350416,
+    "event": "return",
+    "function": "stream_generate",
+    "line": 746
+  },
+  {
+    "request": 1,
+    "ns": 5496052360625,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 734
+  },
+  {
+    "request": 1,
+    "ns": 5496052362791,
+    "event": "line",
+    "function": "generate_step",
+    "line": 479
+  },
+  {
+    "request": 1,
+    "ns": 5496052363500,
+    "event": "line",
+    "function": "generate_step",
+    "line": 480
+  },
+  {
+    "request": 1,
+    "ns": 5496052539833,
+    "event": "line",
+    "function": "generate_step",
+    "line": 481
+  },
+  {
+    "request": 1,
+    "ns": 5496052541666,
+    "event": "line",
+    "function": "generate_step",
+    "line": 482
+  },
+  {
+    "request": 1,
+    "ns": 5496052542250,
+    "event": "line",
+    "function": "generate_step",
+    "line": 469
+  },
+  {
+    "request": 1,
+    "ns": 5496052542875,
+    "event": "line",
+    "function": "generate_step",
+    "line": 470
+  },
+  {
+    "request": 1,
+    "ns": 5496052543625,
+    "event": "line",
+    "function": "generate_step",
+    "line": 471
+  },
+  {
+    "request": 1,
+    "ns": 5496052546083,
+    "event": "line",
+    "function": "_step",
+    "line": 406
+  },
+  {
+    "request": 1,
+    "ns": 5496052552291,
+    "event": "line",
+    "function": "_step",
+    "line": 407
+  },
+  {
+    "request": 1,
+    "ns": 5496052552791,
+    "event": "line",
+    "function": "_step",
+    "line": 408
+  },
+  {
+    "request": 1,
+    "ns": 5496052557875,
+    "event": "line",
+    "function": "_step",
+    "line": 410
+  },
+  {
+    "request": 1,
+    "ns": 5496052558458,
+    "event": "line",
+    "function": "_step",
+    "line": 407
+  },
+  {
+    "request": 1,
+    "ns": 5496052559875,
+    "event": "line",
+    "function": "_model_call",
+    "line": 396
+  },
+  {
+    "request": 1,
+    "ns": 5496052560500,
+    "event": "line",
+    "function": "_model_call",
+    "line": 401
+  },
+  {
+    "request": 1,
+    "ns": 5496054291333,
+    "event": "return",
+    "function": "_model_call",
+    "line": 401
+  },
+  {
+    "request": 1,
+    "ns": 5496054293916,
+    "event": "line",
+    "function": "_step",
+    "line": 414
+  },
+  {
+    "request": 1,
+    "ns": 5496054298000,
+    "event": "line",
+    "function": "_step",
+    "line": 416
+  },
+  {
+    "request": 1,
+    "ns": 5496054298666,
+    "event": "line",
+    "function": "_step",
+    "line": 425
+  },
+  {
+    "request": 1,
+    "ns": 5496054302041,
+    "event": "line",
+    "function": "_step",
+    "line": 427
+  },
+  {
+    "request": 1,
+    "ns": 5496054309458,
+    "event": "line",
+    "function": "_step",
+    "line": 428
+  },
+  {
+    "request": 1,
+    "ns": 5496054314875,
+    "event": "line",
+    "function": "_step",
+    "line": 429
+  },
+  {
+    "request": 1,
+    "ns": 5496054316250,
+    "event": "line",
+    "function": "_step",
+    "line": 406
+  },
+  {
+    "request": 1,
+    "ns": 5496054318583,
+    "event": "return",
+    "function": "_step",
+    "line": 406
+  },
+  {
+    "request": 1,
+    "ns": 5496054320666,
+    "event": "line",
+    "function": "generate_step",
+    "line": 472
+  },
+  {
+    "request": 1,
+    "ns": 5496072341625,
+    "event": "line",
+    "function": "generate_step",
+    "line": 473
+  },
+  {
+    "request": 1,
+    "ns": 5496072347250,
+    "event": "line",
+    "function": "generate_step",
+    "line": 476
+  },
+  {
+    "request": 1,
+    "ns": 5496072347791,
+    "event": "line",
+    "function": "generate_step",
+    "line": 478
+  },
+  {
+    "request": 1,
+    "ns": 5496072351958,
+    "event": "return",
+    "function": "generate_step",
+    "line": 478
+  },
+  {
+    "request": 1,
+    "ns": 5496072355666,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 735
+  },
+  {
+    "request": 1,
+    "ns": 5496072356250,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 739
+  },
+  {
+    "request": 1,
+    "ns": 5496072359916,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 740
+  },
+  {
+    "request": 1,
+    "ns": 5496072361833,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 759
+  },
+  {
+    "request": 1,
+    "ns": 5496072381250,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 760
+  },
+  {
+    "request": 1,
+    "ns": 5496072382083,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 761
+  },
+  {
+    "request": 1,
+    "ns": 5496072386000,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 762
+  },
+  {
+    "request": 1,
+    "ns": 5496072386458,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 763
+  },
+  {
+    "request": 1,
+    "ns": 5496072386833,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 764
+  },
+  {
+    "request": 1,
+    "ns": 5496072387375,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 765
+  },
+  {
+    "request": 1,
+    "ns": 5496072388666,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 766
+  },
+  {
+    "request": 1,
+    "ns": 5496072389541,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 767
+  },
+  {
+    "request": 1,
+    "ns": 5496072390000,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 768
+  },
+  {
+    "request": 1,
+    "ns": 5496072392791,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 769
+  },
+  {
+    "request": 1,
+    "ns": 5496072395291,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 770
+  },
+  {
+    "request": 1,
+    "ns": 5496072396208,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 760
+  },
+  {
+    "request": 1,
+    "ns": 5496072402125,
+    "event": "return",
+    "function": "stream_generate",
+    "line": 760
+  },
+  {
+    "request": 1,
+    "ns": 5496072410625,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 732
+  },
+  {
+    "request": 1,
+    "ns": 5496072419791,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 267
+  },
+  {
+    "request": 1,
+    "ns": 5496072420208,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 268
+  },
+  {
+    "request": 1,
+    "ns": 5496072420833,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 269
+  },
+  {
+    "request": 1,
+    "ns": 5496086959000,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 268
+  },
+  {
+    "request": 1,
+    "ns": 5496086961791,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 272
+  },
+  {
+    "request": 1,
+    "ns": 5496087183958,
+    "event": "return",
+    "function": "wired_limit",
+    "line": 272
+  },
+  {
+    "request": 1,
+    "ns": 5496087195333,
+    "event": "return",
+    "function": "stream_generate",
+    "line": 732
+  },
+  {
+    "request": 1,
+    "ns": 5496087207875,
+    "event": "line",
+    "function": "generate_step",
+    "line": 431
+  },
+  {
+    "request": 1,
+    "ns": 5496087211916,
+    "event": "return",
+    "function": "generate_step",
+    "line": 478
+  },
+  {
+    "request": 2,
+    "ns": 5496087454500,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 696
+  },
+  {
+    "request": 2,
+    "ns": 5496087455375,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 701
+  },
+  {
+    "request": 2,
+    "ns": 5496087457958,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 704
+  },
+  {
+    "request": 2,
+    "ns": 5496087459375,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 705
+  },
+  {
+    "request": 2,
+    "ns": 5496087460166,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 707
+  },
+  {
+    "request": 2,
+    "ns": 5496087470958,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 710
+  },
+  {
+    "request": 2,
+    "ns": 5496087738166,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 711
+  },
+  {
+    "request": 2,
+    "ns": 5496087747416,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 713
+  },
+  {
+    "request": 2,
+    "ns": 5496087764291,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 715
+  },
+  {
+    "request": 2,
+    "ns": 5496087776375,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 717
+  },
+  {
+    "request": 2,
+    "ns": 5496087777000,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 718
+  },
+  {
+    "request": 2,
+    "ns": 5496087778291,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 719
+  },
+  {
+    "request": 2,
+    "ns": 5496087780458,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 721
+  },
+  {
+    "request": 2,
+    "ns": 5496087781250,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 722
+  },
+  {
+    "request": 2,
+    "ns": 5496087781875,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 721
+  },
+  {
+    "request": 2,
+    "ns": 5496087782625,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 732
+  },
+  {
+    "request": 2,
+    "ns": 5496087789125,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 246
+  },
+  {
+    "request": 2,
+    "ns": 5496087957083,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 247
+  },
+  {
+    "request": 2,
+    "ns": 5496087957916,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 251
+  },
+  {
+    "request": 2,
+    "ns": 5496087958791,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 252
+  },
+  {
+    "request": 2,
+    "ns": 5496087959708,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 251
+  },
+  {
+    "request": 2,
+    "ns": 5496089274083,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 254
+  },
+  {
+    "request": 2,
+    "ns": 5496089276958,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 255
+  },
+  {
+    "request": 2,
+    "ns": 5496089278458,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 264
+  },
+  {
+    "request": 2,
+    "ns": 5496089278875,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 265
+  },
+  {
+    "request": 2,
+    "ns": 5496089279416,
+    "event": "return",
+    "function": "wired_limit",
+    "line": 265
+  },
+  {
+    "request": 2,
+    "ns": 5496089280875,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 733
+  },
+  {
+    "request": 2,
+    "ns": 5496089281833,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 734
+  },
+  {
+    "request": 2,
+    "ns": 5496089284166,
+    "event": "line",
+    "function": "generate_step",
+    "line": 361
+  },
+  {
+    "request": 2,
+    "ns": 5496089284625,
+    "event": "line",
+    "function": "generate_step",
+    "line": 370
+  },
+  {
+    "request": 2,
+    "ns": 5496089286416,
+    "event": "line",
+    "function": "generate_step",
+    "line": 375
+  },
+  {
+    "request": 2,
+    "ns": 5496089286833,
+    "event": "line",
+    "function": "generate_step",
+    "line": 378
+  },
+  {
+    "request": 2,
+    "ns": 5496089287250,
+    "event": "line",
+    "function": "generate_step",
+    "line": 379
+  },
+  {
+    "request": 2,
+    "ns": 5496089287833,
+    "event": "line",
+    "function": "generate_step",
+    "line": 380
+  },
+  {
+    "request": 2,
+    "ns": 5496089288333,
+    "event": "line",
+    "function": "generate_step",
+    "line": 381
+  },
+  {
+    "request": 2,
+    "ns": 5496089288750,
+    "event": "line",
+    "function": "generate_step",
+    "line": 379
+  },
+  {
+    "request": 2,
+    "ns": 5496089316458,
+    "event": "line",
+    "function": "generate_step",
+    "line": 384
+  },
+  {
+    "request": 2,
+    "ns": 5496089317041,
+    "event": "line",
+    "function": "generate_step",
+    "line": 386
+  },
+  {
+    "request": 2,
+    "ns": 5496089318375,
+    "event": "line",
+    "function": "generate_step",
+    "line": 387
+  },
+  {
+    "request": 2,
+    "ns": 5496089318875,
+    "event": "line",
+    "function": "generate_step",
+    "line": 388
+  },
+  {
+    "request": 2,
+    "ns": 5496089319333,
+    "event": "line",
+    "function": "generate_step",
+    "line": 389
+  },
+  {
+    "request": 2,
+    "ns": 5496089319708,
+    "event": "line",
+    "function": "generate_step",
+    "line": 390
+  },
+  {
+    "request": 2,
+    "ns": 5496089320083,
+    "event": "line",
+    "function": "generate_step",
+    "line": 386
+  },
+  {
+    "request": 2,
+    "ns": 5496089320875,
+    "event": "line",
+    "function": "generate_step",
+    "line": 393
+  },
+  {
+    "request": 2,
+    "ns": 5496089321583,
+    "event": "line",
+    "function": "generate_step",
+    "line": 395
+  },
+  {
+    "request": 2,
+    "ns": 5496089325541,
+    "event": "line",
+    "function": "generate_step",
+    "line": 403
+  },
+  {
+    "request": 2,
+    "ns": 5496089327000,
+    "event": "line",
+    "function": "generate_step",
+    "line": 431
+  },
+  {
+    "request": 2,
+    "ns": 5496089330500,
+    "event": "line",
+    "function": "generate_step",
+    "line": 433
+  },
+  {
+    "request": 2,
+    "ns": 5496089331125,
+    "event": "line",
+    "function": "generate_step",
+    "line": 432
+  },
+  {
+    "request": 2,
+    "ns": 5496089331541,
+    "event": "line",
+    "function": "generate_step",
+    "line": 435
+  },
+  {
+    "request": 2,
+    "ns": 5496089331958,
+    "event": "line",
+    "function": "generate_step",
+    "line": 436
+  },
+  {
+    "request": 2,
+    "ns": 5496089333000,
+    "event": "line",
+    "function": "generate_step",
+    "line": 437
+  },
+  {
+    "request": 2,
+    "ns": 5496089333708,
+    "event": "line",
+    "function": "generate_step",
+    "line": 438
+  },
+  {
+    "request": 2,
+    "ns": 5496089334125,
+    "event": "line",
+    "function": "generate_step",
+    "line": 439
+  },
+  {
+    "request": 2,
+    "ns": 5496089335291,
+    "event": "line",
+    "function": "generate_step",
+    "line": 440
+  },
+  {
+    "request": 2,
+    "ns": 5496089339083,
+    "event": "line",
+    "function": "generate_step",
+    "line": 441
+  },
+  {
+    "request": 2,
+    "ns": 5496089339708,
+    "event": "line",
+    "function": "generate_step",
+    "line": 442
+  },
+  {
+    "request": 2,
+    "ns": 5496089341916,
+    "event": "line",
+    "function": "generate_step",
+    "line": 445
+  },
+  {
+    "request": 2,
+    "ns": 5496089342333,
+    "event": "line",
+    "function": "generate_step",
+    "line": 446
+  },
+  {
+    "request": 2,
+    "ns": 5496089342750,
+    "event": "line",
+    "function": "generate_step",
+    "line": 441
+  },
+  {
+    "request": 2,
+    "ns": 5496089343791,
+    "event": "line",
+    "function": "_model_call",
+    "line": 396
+  },
+  {
+    "request": 2,
+    "ns": 5496089344208,
+    "event": "line",
+    "function": "_model_call",
+    "line": 401
+  },
+  {
+    "request": 2,
+    "ns": 5496090808125,
+    "event": "return",
+    "function": "_model_call",
+    "line": 401
+  },
+  {
+    "request": 2,
+    "ns": 5496090818708,
+    "event": "line",
+    "function": "generate_step",
+    "line": 449
+  },
+  {
+    "request": 2,
+    "ns": 5496090821125,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090823333,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090824333,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090825166,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090826041,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090827125,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090828041,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090828875,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090829708,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090830583,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090831458,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090832333,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090833083,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090833875,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090835583,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090836333,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090837125,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090838083,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090838833,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090839625,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090840500,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090841291,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090842125,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090842958,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090843750,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090844583,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090845458,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090846250,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090847041,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090847833,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090848625,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090849458,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090850208,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090851166,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090851958,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090852791,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496090853583,
+    "event": "line",
+    "function": "generate_step",
+    "line": 450
+  },
+  {
+    "request": 2,
+    "ns": 5496186451375,
+    "event": "line",
+    "function": "generate_step",
+    "line": 451
+  },
+  {
+    "request": 2,
+    "ns": 5496186455708,
+    "event": "line",
+    "function": "generate_step",
+    "line": 455
+  },
+  {
+    "request": 2,
+    "ns": 5496186456750,
+    "event": "line",
+    "function": "generate_step",
+    "line": 456
+  },
+  {
+    "request": 2,
+    "ns": 5496186459875,
+    "event": "line",
+    "function": "generate_step",
+    "line": 457
+  },
+  {
+    "request": 2,
+    "ns": 5496186470083,
+    "event": "line",
+    "function": "generate_step",
+    "line": 460
+  },
+  {
+    "request": 2,
+    "ns": 5496186470666,
+    "event": "line",
+    "function": "generate_step",
+    "line": 461
+  },
+  {
+    "request": 2,
+    "ns": 5496186471166,
+    "event": "line",
+    "function": "generate_step",
+    "line": 458
+  },
+  {
+    "request": 2,
+    "ns": 5496186471625,
+    "event": "line",
+    "function": "generate_step",
+    "line": 463
+  },
+  {
+    "request": 2,
+    "ns": 5496188809583,
+    "event": "line",
+    "function": "generate_step",
+    "line": 437
+  },
+  {
+    "request": 2,
+    "ns": 5496188811500,
+    "event": "line",
+    "function": "generate_step",
+    "line": 465
+  },
+  {
+    "request": 2,
+    "ns": 5496188816250,
+    "event": "line",
+    "function": "_step",
+    "line": 406
+  },
+  {
+    "request": 2,
+    "ns": 5496188821041,
+    "event": "line",
+    "function": "_step",
+    "line": 407
+  },
+  {
+    "request": 2,
+    "ns": 5496188821625,
+    "event": "line",
+    "function": "_step",
+    "line": 408
+  },
+  {
+    "request": 2,
+    "ns": 5496188824458,
+    "event": "line",
+    "function": "_step",
+    "line": 410
+  },
+  {
+    "request": 2,
+    "ns": 5496188825041,
+    "event": "line",
+    "function": "_step",
+    "line": 407
+  },
+  {
+    "request": 2,
+    "ns": 5496188826666,
+    "event": "line",
+    "function": "_model_call",
+    "line": 396
+  },
+  {
+    "request": 2,
+    "ns": 5496188827166,
+    "event": "line",
+    "function": "_model_call",
+    "line": 401
+  },
+  {
+    "request": 2,
+    "ns": 5496190311125,
+    "event": "return",
+    "function": "_model_call",
+    "line": 401
+  },
+  {
+    "request": 2,
+    "ns": 5496190312250,
+    "event": "line",
+    "function": "_step",
+    "line": 414
+  },
+  {
+    "request": 2,
+    "ns": 5496190314875,
+    "event": "line",
+    "function": "_step",
+    "line": 416
+  },
+  {
+    "request": 2,
+    "ns": 5496190315541,
+    "event": "line",
+    "function": "_step",
+    "line": 425
+  },
+  {
+    "request": 2,
+    "ns": 5496190319250,
+    "event": "line",
+    "function": "_step",
+    "line": 427
+  },
+  {
+    "request": 2,
+    "ns": 5496190323583,
+    "event": "line",
+    "function": "_step",
+    "line": 428
+  },
+  {
+    "request": 2,
+    "ns": 5496190326833,
+    "event": "line",
+    "function": "_step",
+    "line": 429
+  },
+  {
+    "request": 2,
+    "ns": 5496190327833,
+    "event": "line",
+    "function": "_step",
+    "line": 406
+  },
+  {
+    "request": 2,
+    "ns": 5496190329166,
+    "event": "return",
+    "function": "_step",
+    "line": 406
+  },
+  {
+    "request": 2,
+    "ns": 5496190331000,
+    "event": "line",
+    "function": "generate_step",
+    "line": 466
+  },
+  {
+    "request": 2,
+    "ns": 5496196289166,
+    "event": "line",
+    "function": "generate_step",
+    "line": 468
+  },
+  {
+    "request": 2,
+    "ns": 5496196290875,
+    "event": "line",
+    "function": "generate_step",
+    "line": 469
+  },
+  {
+    "request": 2,
+    "ns": 5496196291416,
+    "event": "line",
+    "function": "generate_step",
+    "line": 470
+  },
+  {
+    "request": 2,
+    "ns": 5496196292250,
+    "event": "line",
+    "function": "generate_step",
+    "line": 471
+  },
+  {
+    "request": 2,
+    "ns": 5496196294958,
+    "event": "line",
+    "function": "_step",
+    "line": 406
+  },
+  {
+    "request": 2,
+    "ns": 5496196297666,
+    "event": "line",
+    "function": "_step",
+    "line": 407
+  },
+  {
+    "request": 2,
+    "ns": 5496196298125,
+    "event": "line",
+    "function": "_step",
+    "line": 408
+  },
+  {
+    "request": 2,
+    "ns": 5496196300083,
+    "event": "line",
+    "function": "_step",
+    "line": 410
+  },
+  {
+    "request": 2,
+    "ns": 5496196300625,
+    "event": "line",
+    "function": "_step",
+    "line": 407
+  },
+  {
+    "request": 2,
+    "ns": 5496196302083,
+    "event": "line",
+    "function": "_model_call",
+    "line": 396
+  },
+  {
+    "request": 2,
+    "ns": 5496196302541,
+    "event": "line",
+    "function": "_model_call",
+    "line": 401
+  },
+  {
+    "request": 2,
+    "ns": 5496197571291,
+    "event": "return",
+    "function": "_model_call",
+    "line": 401
+  },
+  {
+    "request": 2,
+    "ns": 5496197572083,
+    "event": "line",
+    "function": "_step",
+    "line": 414
+  },
+  {
+    "request": 2,
+    "ns": 5496197574166,
+    "event": "line",
+    "function": "_step",
+    "line": 416
+  },
+  {
+    "request": 2,
+    "ns": 5496197574625,
+    "event": "line",
+    "function": "_step",
+    "line": 425
+  },
+  {
+    "request": 2,
+    "ns": 5496197576916,
+    "event": "line",
+    "function": "_step",
+    "line": 427
+  },
+  {
+    "request": 2,
+    "ns": 5496197580125,
+    "event": "line",
+    "function": "_step",
+    "line": 428
+  },
+  {
+    "request": 2,
+    "ns": 5496197583166,
+    "event": "line",
+    "function": "_step",
+    "line": 429
+  },
+  {
+    "request": 2,
+    "ns": 5496197584041,
+    "event": "line",
+    "function": "_step",
+    "line": 406
+  },
+  {
+    "request": 2,
+    "ns": 5496197584875,
+    "event": "return",
+    "function": "_step",
+    "line": 406
+  },
+  {
+    "request": 2,
+    "ns": 5496197586125,
+    "event": "line",
+    "function": "generate_step",
+    "line": 472
+  },
+  {
+    "request": 2,
+    "ns": 5496215436708,
+    "event": "line",
+    "function": "generate_step",
+    "line": 473
+  },
+  {
+    "request": 2,
+    "ns": 5496215440500,
+    "event": "line",
+    "function": "generate_step",
+    "line": 474
+  },
+  {
+    "request": 2,
+    "ns": 5496215447708,
+    "event": "line",
+    "function": "generate_step",
+    "line": 475
+  },
+  {
+    "request": 2,
+    "ns": 5496215450458,
+    "event": "line",
+    "function": "generate_step",
+    "line": 476
+  },
+  {
+    "request": 2,
+    "ns": 5496215450958,
+    "event": "line",
+    "function": "generate_step",
+    "line": 478
+  },
+  {
+    "request": 2,
+    "ns": 5496215452791,
+    "event": "return",
+    "function": "generate_step",
+    "line": 478
+  },
+  {
+    "request": 2,
+    "ns": 5496215456458,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 735
+  },
+  {
+    "request": 2,
+    "ns": 5496215457041,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 736
+  },
+  {
+    "request": 2,
+    "ns": 5496215458416,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 737
+  },
+  {
+    "request": 2,
+    "ns": 5496215461041,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 738
+  },
+  {
+    "request": 2,
+    "ns": 5496215462083,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 739
+  },
+  {
+    "request": 2,
+    "ns": 5496215465291,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 742
+  },
+  {
+    "request": 2,
+    "ns": 5496215486458,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 743
+  },
+  {
+    "request": 2,
+    "ns": 5496215487083,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 746
+  },
+  {
+    "request": 2,
+    "ns": 5496215487958,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 747
+  },
+  {
+    "request": 2,
+    "ns": 5496215490916,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 748
+  },
+  {
+    "request": 2,
+    "ns": 5496215491375,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 749
+  },
+  {
+    "request": 2,
+    "ns": 5496215491875,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 750
+  },
+  {
+    "request": 2,
+    "ns": 5496215492333,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 751
+  },
+  {
+    "request": 2,
+    "ns": 5496215492833,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 752
+  },
+  {
+    "request": 2,
+    "ns": 5496215493291,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 753
+  },
+  {
+    "request": 2,
+    "ns": 5496215495291,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 754
+  },
+  {
+    "request": 2,
+    "ns": 5496215495958,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 755
+  },
+  {
+    "request": 2,
+    "ns": 5496215497916,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 756
+  },
+  {
+    "request": 2,
+    "ns": 5496215498333,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 746
+  },
+  {
+    "request": 2,
+    "ns": 5496215503000,
+    "event": "return",
+    "function": "stream_generate",
+    "line": 746
+  },
+  {
+    "request": 2,
+    "ns": 5496215510625,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 734
+  },
+  {
+    "request": 2,
+    "ns": 5496215512333,
+    "event": "line",
+    "function": "generate_step",
+    "line": 479
+  },
+  {
+    "request": 2,
+    "ns": 5496215513791,
+    "event": "line",
+    "function": "generate_step",
+    "line": 480
+  },
+  {
+    "request": 2,
+    "ns": 5496215663166,
+    "event": "line",
+    "function": "generate_step",
+    "line": 481
+  },
+  {
+    "request": 2,
+    "ns": 5496215664875,
+    "event": "line",
+    "function": "generate_step",
+    "line": 482
+  },
+  {
+    "request": 2,
+    "ns": 5496215665375,
+    "event": "line",
+    "function": "generate_step",
+    "line": 469
+  },
+  {
+    "request": 2,
+    "ns": 5496215666000,
+    "event": "line",
+    "function": "generate_step",
+    "line": 470
+  },
+  {
+    "request": 2,
+    "ns": 5496215666500,
+    "event": "line",
+    "function": "generate_step",
+    "line": 471
+  },
+  {
+    "request": 2,
+    "ns": 5496215668125,
+    "event": "line",
+    "function": "_step",
+    "line": 406
+  },
+  {
+    "request": 2,
+    "ns": 5496215673250,
+    "event": "line",
+    "function": "_step",
+    "line": 407
+  },
+  {
+    "request": 2,
+    "ns": 5496215673708,
+    "event": "line",
+    "function": "_step",
+    "line": 408
+  },
+  {
+    "request": 2,
+    "ns": 5496215677541,
+    "event": "line",
+    "function": "_step",
+    "line": 410
+  },
+  {
+    "request": 2,
+    "ns": 5496215678041,
+    "event": "line",
+    "function": "_step",
+    "line": 407
+  },
+  {
+    "request": 2,
+    "ns": 5496215679208,
+    "event": "line",
+    "function": "_model_call",
+    "line": 396
+  },
+  {
+    "request": 2,
+    "ns": 5496215679666,
+    "event": "line",
+    "function": "_model_call",
+    "line": 401
+  },
+  {
+    "request": 2,
+    "ns": 5496217077166,
+    "event": "return",
+    "function": "_model_call",
+    "line": 401
+  },
+  {
+    "request": 2,
+    "ns": 5496217078000,
+    "event": "line",
+    "function": "_step",
+    "line": 414
+  },
+  {
+    "request": 2,
+    "ns": 5496217080875,
+    "event": "line",
+    "function": "_step",
+    "line": 416
+  },
+  {
+    "request": 2,
+    "ns": 5496217081416,
+    "event": "line",
+    "function": "_step",
+    "line": 425
+  },
+  {
+    "request": 2,
+    "ns": 5496217083791,
+    "event": "line",
+    "function": "_step",
+    "line": 427
+  },
+  {
+    "request": 2,
+    "ns": 5496217088416,
+    "event": "line",
+    "function": "_step",
+    "line": 428
+  },
+  {
+    "request": 2,
+    "ns": 5496217092208,
+    "event": "line",
+    "function": "_step",
+    "line": 429
+  },
+  {
+    "request": 2,
+    "ns": 5496217093333,
+    "event": "line",
+    "function": "_step",
+    "line": 406
+  },
+  {
+    "request": 2,
+    "ns": 5496217094500,
+    "event": "return",
+    "function": "_step",
+    "line": 406
+  },
+  {
+    "request": 2,
+    "ns": 5496217095708,
+    "event": "line",
+    "function": "generate_step",
+    "line": 472
+  },
+  {
+    "request": 2,
+    "ns": 5496234231416,
+    "event": "line",
+    "function": "generate_step",
+    "line": 473
+  },
+  {
+    "request": 2,
+    "ns": 5496234233500,
+    "event": "line",
+    "function": "generate_step",
+    "line": 476
+  },
+  {
+    "request": 2,
+    "ns": 5496234234166,
+    "event": "line",
+    "function": "generate_step",
+    "line": 478
+  },
+  {
+    "request": 2,
+    "ns": 5496234235916,
+    "event": "return",
+    "function": "generate_step",
+    "line": 478
+  },
+  {
+    "request": 2,
+    "ns": 5496234239291,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 735
+  },
+  {
+    "request": 2,
+    "ns": 5496234239791,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 739
+  },
+  {
+    "request": 2,
+    "ns": 5496234242166,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 740
+  },
+  {
+    "request": 2,
+    "ns": 5496234242833,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 759
+  },
+  {
+    "request": 2,
+    "ns": 5496234253125,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 760
+  },
+  {
+    "request": 2,
+    "ns": 5496234253791,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 761
+  },
+  {
+    "request": 2,
+    "ns": 5496234256166,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 762
+  },
+  {
+    "request": 2,
+    "ns": 5496234256625,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 763
+  },
+  {
+    "request": 2,
+    "ns": 5496234257083,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 764
+  },
+  {
+    "request": 2,
+    "ns": 5496234257708,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 765
+  },
+  {
+    "request": 2,
+    "ns": 5496234258416,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 766
+  },
+  {
+    "request": 2,
+    "ns": 5496234258875,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 767
+  },
+  {
+    "request": 2,
+    "ns": 5496234259583,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 768
+  },
+  {
+    "request": 2,
+    "ns": 5496234261083,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 769
+  },
+  {
+    "request": 2,
+    "ns": 5496234262833,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 770
+  },
+  {
+    "request": 2,
+    "ns": 5496234263833,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 760
+  },
+  {
+    "request": 2,
+    "ns": 5496234267375,
+    "event": "return",
+    "function": "stream_generate",
+    "line": 760
+  },
+  {
+    "request": 2,
+    "ns": 5496234274291,
+    "event": "line",
+    "function": "stream_generate",
+    "line": 732
+  },
+  {
+    "request": 2,
+    "ns": 5496234277333,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 267
+  },
+  {
+    "request": 2,
+    "ns": 5496234277916,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 268
+  },
+  {
+    "request": 2,
+    "ns": 5496234278541,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 269
+  },
+  {
+    "request": 2,
+    "ns": 5496248207125,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 268
+  },
+  {
+    "request": 2,
+    "ns": 5496248209041,
+    "event": "line",
+    "function": "wired_limit",
+    "line": 272
+  },
+  {
+    "request": 2,
+    "ns": 5496248469000,
+    "event": "return",
+    "function": "wired_limit",
+    "line": 272
+  },
+  {
+    "request": 2,
+    "ns": 5496248475083,
+    "event": "return",
+    "function": "stream_generate",
+    "line": 732
+  },
+  {
+    "request": 2,
+    "ns": 5496248482208,
+    "event": "line",
+    "function": "generate_step",
+    "line": 431
+  },
+  {
+    "request": 2,
+    "ns": 5496248484750,
+    "event": "return",
+    "function": "generate_step",
+    "line": 478
+  }
+]

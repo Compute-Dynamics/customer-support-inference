@@ -1,0 +1,53 @@
+{
+  "1": {
+    "markers_ns": {
+      "Begin": 2289468416,
+      "Event": 2669759208,
+      "End": 2704194666
+    },
+    "ttft_signpost_ms": 380.290792,
+    "shader_compiler": {
+      "count": 23,
+      "union_ms": 1.439501
+    },
+    "gpu_execution": {
+      "count": 41,
+      "union_ms": 132.6885
+    },
+    "metal_driver": {
+      "count": 738,
+      "union_ms": 80.658506
+    },
+    "metal_driver_operations": {
+      "Driver Processing / Wire Memory": 80.635704,
+      "Driver Processing / Unwire Memory Request": 0.022802
+    },
+    "cpu_samples": 260,
+    "function_compiled_signposts": 23
+  },
+  "2": {
+    "markers_ns": {
+      "Begin": 2704303458,
+      "Event": 2839061083,
+      "End": 2873411375
+    },
+    "ttft_signpost_ms": 134.757625,
+    "shader_compiler": {
+      "count": 0,
+      "union_ms": 0.0
+    },
+    "gpu_execution": {
+      "count": 43,
+      "union_ms": 120.302169
+    },
+    "metal_driver": {
+      "count": 430,
+      "union_ms": 0.040425
+    },
+    "metal_driver_operations": {
+      "Driver Processing / Unwire Memory Request": 0.040425
+    },
+    "cpu_samples": 39,
+    "function_compiled_signposts": 0
+  }
+}

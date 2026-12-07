@@ -1,0 +1,16 @@
+{
+  "seed": 718,
+  "margin_ms": 10,
+  "snapshot": "$HOME/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-4bit/snapshots/4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+  "command": [
+    "$REPO/src/customer_support_inference/benchmarks/cold_start.py",
+    "--trace",
+    "Metal System Trace",
+    "--signposts",
+    "/tmp/customer-support-cold-start-signposts.dylib"
+  ],
+  "source_sha256": "dcbc49872191de5f7a3817689882ca4f00f2c8fdabbfe6f7a8ae7d9d375a3857",
+  "pilot_blocks": 3,
+  "target_ci_half_width_ms": 5,
+  "maximum_confirmation_blocks": 21
+}

@@ -1,0 +1,77 @@
+{
+  "status": "complete",
+  "cache_after": {
+    "snapshot_files": {
+      "added_tokens.json": [
+        "$HOME/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-4bit/blobs/b54f9135e44c1e81047e8d05cb027af8bc039eed",
+        707,
+        1796307304054548761
+      ],
+      "config.json": [
+        "$HOME/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-4bit/blobs/032ad326a0daaaeeec00f2a585262acf5f692861",
+        937,
+        1796307304173145640
+      ],
+      "merges.txt": [
+        "$HOME/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-4bit/blobs/31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+        1671853,
+        1796307304229914855
+      ],
+      "model.safetensors": [
+        "$HOME/.cache/huggingface/hub/blobs/60/601fe235ed8e6169951922b2216cc39c57dc1464f3c252286efcd23af834ad8b",
+        2263022529,
+        1796307347425796326
+      ],
+      "model.safetensors.index.json": [
+        "$HOME/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-4bit/blobs/07e230a328dd17a09d96ee045d49b27596656aff",
+        63924,
+        1796307304277469506
+      ],
+      "special_tokens_map.json": [
+        "$HOME/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-4bit/blobs/ac23c0aaa2434523c494330aeb79c58395378103",
+        613,
+        1796307304259711001
+      ],
+      "tokenizer.json": [
+        "$HOME/.cache/huggingface/hub/blobs/6a/6aec39639a0a2d1ca966356b8c2b8426a484f80ff80731f44fa8482040713bdf",
+        11422654,
+        1796307304788832403
+      ],
+      "tokenizer_config.json": [
+        "$HOME/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-4bit/blobs/7345216a0785dc7086e8c245b2a9d3896ce2b756",
+        9706,
+        1796307304173590180
+      ],
+      "vocab.json": [
+        "$HOME/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-4bit/blobs/4783fe10ac3adce15ac8f358ef5462739852c569",
+        2776833,
+        1796307304527592153
+      ]
+    },
+    "observed_paths": {
+      "$HOME/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-4bit/refs/main": [
+        40,
+        1796307303523244323
+      ],
+      "$HOME/Library/Caches/com.apple.metal": "FileNotFoundError",
+      "$HOME/Library/Caches/com.apple.Metal": "FileNotFoundError"
+    },
+    "hf_hub_offline": true
+  },
+  "launch_ns": 5145187771208,
+  "child_exit_observed_ns": 5147458617416,
+  "segments_ms": {
+    "spawn_to_entry": 17.879,
+    "entry_to_load": 687.340583,
+    "load": 449.962834,
+    "loaded_to_generate": 0.206708,
+    "generate_to_first_token": 165.618958
+  },
+  "launch_to_first_token_ms": 1321.008083,
+  "intervention_ms": 0.0,
+  "first_served_ttft_ms": 165.615916,
+  "steady_ttft_ms": 123.742833,
+  "penalty_ms": 41.873082999999994,
+  "warmup_ms": 0.0,
+  "launch_to_first_served_ms": 1321.008083
+}
