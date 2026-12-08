@@ -1,0 +1,288 @@
+{
+  "dataset_sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434",
+  "manifest_sha256": "35d0a02c4b81247548707e10c7e0575a12ede60c0e5b82763ed3dda74c51c3a5",
+  "local_reference_sha256": "18681bc5dcfe17eec1017be4443e34f2d69de97e9105e871bf571ed0b38038e0",
+  "seed": 8051,
+  "model": "mlx-community/Qwen3-4B-4bit",
+  "labels": [
+    "ACCOUNT",
+    "CANCEL",
+    "CONTACT",
+    "DELIVERY",
+    "FEEDBACK",
+    "INVOICE",
+    "ORDER",
+    "PAYMENT",
+    "REFUND",
+    "SHIPPING",
+    "SUBSCRIPTION"
+  ],
+  "levels": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "blocks": 3,
+  "timeout_s": 20,
+  "cases": [
+    {
+      "row": 5813,
+      "band": "short",
+      "ticket_words": 4,
+      "gold": "PAYMENT",
+      "local_label": "PAYMENT",
+      "local_prompt_tokens": 153
+    },
+    {
+      "row": 3188,
+      "band": "short",
+      "ticket_words": 6,
+      "gold": "CANCEL",
+      "local_label": "CANCEL",
+      "local_prompt_tokens": 155
+    },
+    {
+      "row": 7446,
+      "band": "short",
+      "ticket_words": 5,
+      "gold": "FEEDBACK",
+      "local_label": "FEEDBACK",
+      "local_prompt_tokens": 154
+    },
+    {
+      "row": 11910,
+      "band": "short",
+      "ticket_words": 6,
+      "gold": "DELIVERY",
+      "local_label": "DELIVERY",
+      "local_prompt_tokens": 154
+    },
+    {
+      "row": 17086,
+      "band": "short",
+      "ticket_words": 6,
+      "gold": "SUBSCRIPTION",
+      "local_label": "FEEDBACK",
+      "local_prompt_tokens": 156
+    },
+    {
+      "row": 9358,
+      "band": "short",
+      "ticket_words": 5,
+      "gold": "CONTACT",
+      "local_label": "CONTACT",
+      "local_prompt_tokens": 155
+    },
+    {
+      "row": 12530,
+      "band": "short",
+      "ticket_words": 3,
+      "gold": "DELIVERY",
+      "local_label": "SHIPPING",
+      "local_prompt_tokens": 155
+    },
+    {
+      "row": 16429,
+      "band": "short",
+      "ticket_words": 6,
+      "gold": "REFUND",
+      "local_label": "REFUND",
+      "local_prompt_tokens": 154
+    },
+    {
+      "row": 3109,
+      "band": "short",
+      "ticket_words": 3,
+      "gold": "CANCEL",
+      "local_label": "CANCEL",
+      "local_prompt_tokens": 151
+    },
+    {
+      "row": 12635,
+      "band": "short",
+      "ticket_words": 6,
+      "gold": "DELIVERY",
+      "local_label": "DELIVERY",
+      "local_prompt_tokens": 154
+    },
+    {
+      "row": 7196,
+      "band": "short",
+      "ticket_words": 6,
+      "gold": "FEEDBACK",
+      "local_label": "REFUND",
+      "local_prompt_tokens": 154
+    },
+    {
+      "row": 16541,
+      "band": "short",
+      "ticket_words": 6,
+      "gold": "REFUND",
+      "local_label": "REFUND",
+      "local_prompt_tokens": 155
+    },
+    {
+      "row": 3736,
+      "band": "short",
+      "ticket_words": 3,
+      "gold": "CANCEL",
+      "local_label": "PAYMENT",
+      "local_prompt_tokens": 151
+    },
+    {
+      "row": 9893,
+      "band": "short",
+      "ticket_words": 6,
+      "gold": "CONTACT",
+      "local_label": "CONTACT",
+      "local_prompt_tokens": 155
+    },
+    {
+      "row": 9285,
+      "band": "short",
+      "ticket_words": 4,
+      "gold": "CONTACT",
+      "local_label": "CONTACT",
+      "local_prompt_tokens": 153
+    },
+    {
+      "row": 5063,
+      "band": "short",
+      "ticket_words": 3,
+      "gold": "PAYMENT",
+      "local_label": "PAYMENT",
+      "local_prompt_tokens": 152
+    },
+    {
+      "row": 8022,
+      "band": "long",
+      "ticket_words": 11,
+      "gold": "CONTACT",
+      "local_label": "CONTACT",
+      "local_prompt_tokens": 160
+    },
+    {
+      "row": 25355,
+      "band": "long",
+      "ticket_words": 10,
+      "gold": "ORDER",
+      "local_label": "ORDER",
+      "local_prompt_tokens": 162
+    },
+    {
+      "row": 11356,
+      "band": "long",
+      "ticket_words": 12,
+      "gold": "ACCOUNT",
+      "local_label": "ACCOUNT",
+      "local_prompt_tokens": 165
+    },
+    {
+      "row": 9009,
+      "band": "long",
+      "ticket_words": 11,
+      "gold": "CONTACT",
+      "local_label": "CONTACT",
+      "local_prompt_tokens": 159
+    },
+    {
+      "row": 17432,
+      "band": "long",
+      "ticket_words": 11,
+      "gold": "SUBSCRIPTION",
+      "local_label": "SUBSCRIPTION",
+      "local_prompt_tokens": 160
+    },
+    {
+      "row": 13111,
+      "band": "long",
+      "ticket_words": 13,
+      "gold": "DELIVERY",
+      "local_label": "DELIVERY",
+      "local_prompt_tokens": 162
+    },
+    {
+      "row": 26079,
+      "band": "long",
+      "ticket_words": 11,
+      "gold": "REFUND",
+      "local_label": "FEEDBACK",
+      "local_prompt_tokens": 161
+    },
+    {
+      "row": 17245,
+      "band": "long",
+      "ticket_words": 12,
+      "gold": "SUBSCRIPTION",
+      "local_label": "SUBSCRIPTION",
+      "local_prompt_tokens": 160
+    },
+    {
+      "row": 21164,
+      "band": "long",
+      "ticket_words": 15,
+      "gold": "ACCOUNT",
+      "local_label": "FEEDBACK",
+      "local_prompt_tokens": 165
+    },
+    {
+      "row": 23544,
+      "band": "long",
+      "ticket_words": 10,
+      "gold": "SHIPPING",
+      "local_label": "SHIPPING",
+      "local_prompt_tokens": 158
+    },
+    {
+      "row": 26758,
+      "band": "long",
+      "ticket_words": 14,
+      "gold": "REFUND",
+      "local_label": "REFUND",
+      "local_prompt_tokens": 163
+    },
+    {
+      "row": 4300,
+      "band": "long",
+      "ticket_words": 14,
+      "gold": "INVOICE",
+      "local_label": "INVOICE",
+      "local_prompt_tokens": 167
+    },
+    {
+      "row": 23111,
+      "band": "long",
+      "ticket_words": 12,
+      "gold": "SHIPPING",
+      "local_label": "SHIPPING",
+      "local_prompt_tokens": 161
+    },
+    {
+      "row": 24968,
+      "band": "long",
+      "ticket_words": 11,
+      "gold": "ORDER",
+      "local_label": "ORDER",
+      "local_prompt_tokens": 162
+    },
+    {
+      "row": 21045,
+      "band": "long",
+      "ticket_words": 15,
+      "gold": "ACCOUNT",
+      "local_label": "FEEDBACK",
+      "local_prompt_tokens": 163
+    },
+    {
+      "row": 4363,
+      "band": "long",
+      "ticket_words": 14,
+      "gold": "INVOICE",
+      "local_label": "INVOICE",
+      "local_prompt_tokens": 167
+    }
+  ],
+  "prompt_variant": "boundary",
+  "connections": "prepare initial sockets before send barrier"
+}
