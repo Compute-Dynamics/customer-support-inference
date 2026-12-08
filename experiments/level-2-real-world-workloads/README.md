@@ -7,4 +7,4 @@ lengths, mixed tasks, and several customers at the same time.
 | Experiment | Scientific question | Status |
 |---|---|---|
 | [Customer Support Ticket Routing](ticket-classification/report.md) | How quickly and accurately can the model route varied support tickets? | Complete |
-| [Concurrency Scaling](concurrency-scaling/README.md) | How do latency and throughput change when several requests arrive at the same time? | Planned |
+| [Concurrency Scaling](concurrency-scaling/README.md) | How do latency and throughput change when several requests arrive at the same time? | Complete |

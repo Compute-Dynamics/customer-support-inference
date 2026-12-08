@@ -7,6 +7,6 @@
 - [ ] Report the pipelining finding upstream to ml-explore/mlx-lm
 - [x] Input Length Scaling: prefill cost and the remaining ~11 ms of the TTFT gap
 - [ ] Long-context decode: TPOT and KV cache growth from 2K to 32K tokens
-- [ ] Concurrency Scaling: concurrency sweep with `mlx_lm.server` + AIPerf
+- [x] Concurrency Scaling: synchronized bursts and sustained load on `mlx_lm.server`, with AIPerf cross-checks
 - [ ] System telemetry (CPU/GPU load, frequency, temperature) in run metadata
 - [ ] Additional backends (llama.cpp, vLLM)

@@ -53,7 +53,7 @@ The first level characterizes inference on one machine. The second uses customer
 | 1. Characterization | [Cold Start Profiling](experiments/level-1-characterization/cold-start-profiling/report.md) | Which parts of the first request take longer? |
 | 1. Characterization | [Memory Scaling](experiments/level-1-characterization/memory-scaling/report.md) | How does memory use change as sequence length grows? |
 | 2. Customer-support workloads | [Ticket Routing](experiments/level-2-real-world-workloads/ticket-classification/report.md) | How quickly and accurately can the model route varied support tickets? |
-| 2. Customer-support workloads | [Concurrency Scaling](experiments/level-2-real-world-workloads/concurrency-scaling/README.md) (planned) | How do latency and throughput change when requests arrive together? |
+| 2. Customer-support workloads | [Concurrency Scaling](experiments/level-2-real-world-workloads/concurrency-scaling/README.md) | How do latency and throughput change when requests arrive together? |
 
 The experiment reports contain the detailed results and figures. The Python benchmark runners live in [the benchmarks directory](src/customer_support_inference/benchmarks/), and the scripts that produce the figures live in [the analysis directory](analysis/).
 
