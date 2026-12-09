@@ -49,17 +49,23 @@ MESSAGES = [
 DEFAULT_OUT = Path("experiments/level-1-characterization/output-length-scaling/runs")
 
 
+def inter_token_stats(token_times_ms: list[float]) -> dict:
+    itl = np.diff(token_times_ms).tolist()
+    return {
+        "itl_ms": itl,
+        # Exclude the last gap, which includes end-of-generation work.
+        "tpot_ms": float(np.median(itl[:-1])) if len(itl) >= 2 else None,
+        "last_itl_ms": itl[-1] if itl else None,
+    }
+
+
 def record(result, n_target: int) -> dict:
     """Fields of one requests.jsonl line, derived from a backend result."""
     d = result.to_dict()
-    itl = np.diff(d["token_times_ms"]).tolist()  # inter-token latencies
     d.update(
         n_target=n_target,
         exact_length=d["generation_tokens"] == n_target,
-        itl_ms=itl,
-        # Steady-state TPOT: median ITL, excluding the last gap (end-of-generation work).
-        tpot_ms=float(np.median(itl[:-1])) if len(itl) >= 2 else None,
-        last_itl_ms=itl[-1] if itl else None,
+        **inter_token_stats(d["token_times_ms"]),
     )
     d.pop("text")
     return d
