@@ -1,0 +1,9 @@
+20:00  up 2 days,  1:50, 3 users, load averages: 3.77 3.40 3.37
+hw.ncpu: 12
+vm.swapusage: total = 8192.00M  used = 7214.56M  free = 977.44M  (encrypted)
+Swapins:                                 461588.
+Swapouts:                                944361.
+20:02  up 2 days,  1:52, 3 users, load averages: 4.35 3.78 3.52
+vm.swapusage: total = 10240.00M  used = 9534.88M  free = 705.12M  (encrypted)
+Swapins:                                 507723.
+Swapouts:                               1137917.

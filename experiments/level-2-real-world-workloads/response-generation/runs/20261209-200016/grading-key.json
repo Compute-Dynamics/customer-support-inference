@@ -1,0 +1,164 @@
+{
+  "R01": [
+    {
+      "ticket": "login_lockout",
+      "variant": "concise",
+      "rep": 0
+    },
+    {
+      "ticket": "login_lockout",
+      "variant": "concise",
+      "rep": 1
+    },
+    {
+      "ticket": "login_lockout",
+      "variant": "concise",
+      "rep": 2
+    },
+    {
+      "ticket": "login_lockout",
+      "variant": "concise",
+      "rep": 3
+    },
+    {
+      "ticket": "login_lockout",
+      "variant": "concise",
+      "rep": 4
+    }
+  ],
+  "R02": [
+    {
+      "ticket": "duplicate_charge",
+      "variant": "concise",
+      "rep": 0
+    },
+    {
+      "ticket": "duplicate_charge",
+      "variant": "concise",
+      "rep": 1
+    },
+    {
+      "ticket": "duplicate_charge",
+      "variant": "concise",
+      "rep": 2
+    },
+    {
+      "ticket": "duplicate_charge",
+      "variant": "concise",
+      "rep": 3
+    },
+    {
+      "ticket": "duplicate_charge",
+      "variant": "concise",
+      "rep": 4
+    }
+  ],
+  "R03": [
+    {
+      "ticket": "login_lockout",
+      "variant": "detailed",
+      "rep": 0
+    },
+    {
+      "ticket": "login_lockout",
+      "variant": "detailed",
+      "rep": 1
+    },
+    {
+      "ticket": "login_lockout",
+      "variant": "detailed",
+      "rep": 2
+    },
+    {
+      "ticket": "login_lockout",
+      "variant": "detailed",
+      "rep": 3
+    },
+    {
+      "ticket": "login_lockout",
+      "variant": "detailed",
+      "rep": 4
+    }
+  ],
+  "R04": [
+    {
+      "ticket": "damaged_delivery",
+      "variant": "detailed",
+      "rep": 0
+    },
+    {
+      "ticket": "damaged_delivery",
+      "variant": "detailed",
+      "rep": 1
+    },
+    {
+      "ticket": "damaged_delivery",
+      "variant": "detailed",
+      "rep": 2
+    },
+    {
+      "ticket": "damaged_delivery",
+      "variant": "detailed",
+      "rep": 3
+    },
+    {
+      "ticket": "damaged_delivery",
+      "variant": "detailed",
+      "rep": 4
+    }
+  ],
+  "R05": [
+    {
+      "ticket": "damaged_delivery",
+      "variant": "concise",
+      "rep": 0
+    },
+    {
+      "ticket": "damaged_delivery",
+      "variant": "concise",
+      "rep": 1
+    },
+    {
+      "ticket": "damaged_delivery",
+      "variant": "concise",
+      "rep": 2
+    },
+    {
+      "ticket": "damaged_delivery",
+      "variant": "concise",
+      "rep": 3
+    },
+    {
+      "ticket": "damaged_delivery",
+      "variant": "concise",
+      "rep": 4
+    }
+  ],
+  "R06": [
+    {
+      "ticket": "duplicate_charge",
+      "variant": "detailed",
+      "rep": 0
+    },
+    {
+      "ticket": "duplicate_charge",
+      "variant": "detailed",
+      "rep": 1
+    },
+    {
+      "ticket": "duplicate_charge",
+      "variant": "detailed",
+      "rep": 2
+    },
+    {
+      "ticket": "duplicate_charge",
+      "variant": "detailed",
+      "rep": 3
+    },
+    {
+      "ticket": "duplicate_charge",
+      "variant": "detailed",
+      "rep": 4
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "benchmark": "response_generation",
+  "model_id": "mlx-community/Qwen3-4B-4bit",
+  "backend": "mlx",
+  "max_tokens": 320,
+  "sampling": "mlx-lm default (greedy)",
+  "enable_thinking": false,
+  "concurrency": 1,
+  "warmup_per_cell": 1,
+  "reps": 5,
+  "seed": 41,
+  "grading_seed": 62,
+  "instruction": "Write a customer-facing reply that addresses the issue, explains what support did, and gives all applicable next steps and time limits. Use only the ticket, case record, and policy below. Keep all relevant constraints and do not invent facts or promises. Return only the reply.",
+  "styles": {
+    "detailed": "Write a detailed reply. Explain each relevant step and policy in full sentences.",
+    "concise": "Write a concise reply. Use the fewest words that preserve every required fact and next step."
+  },
+  "cases": {
+    "duplicate_charge": {
+      "sources": {
+        "ticket": "Two $48 charges appeared for order AX-52. Can you refund the duplicate? Will I have the money before the weekend?",
+        "record": "We confirmed two settled $48 charges for one order AX-52. A $48 refund for the second charge has already been issued to the original card.",
+        "policy": "Refunds can take up to 5 business days to appear. Do not guarantee an earlier posting date. If the refund is still missing after 5 business days, have the customer reply to this ticket."
+      },
+      "criteria": [
+        [
+          "coverage",
+          "record",
+          "Confirm the duplicate $48 charge and state that a $48 refund has been issued."
+        ],
+        [
+          "coverage",
+          "record",
+          "State that the refund goes to the original card."
+        ],
+        [
+          "policy",
+          "policy",
+          "Allow up to five business days without promising earlier posting."
+        ],
+        [
+          "action",
+          "policy",
+          "Tell the customer to reply to this ticket if the credit is missing after five business days."
+        ]
+      ]
+    },
+    "damaged_delivery": {
+      "sources": {
+        "ticket": "The lamp in order LM-18 arrived with a cracked base. Can you send another one? Do I need to mail this one back?",
+        "record": "Support reviewed the customer's photo and accepted the damage claim. A free replacement is scheduled to ship Friday. The delivery date is unknown.",
+        "policy": "Ask the customer to keep the packaging for carrier inspection. No return of the damaged lamp is required. A scheduled ship date is not a delivery date."
+      },
+      "criteria": [
+        [
+          "coverage",
+          "record",
+          "Confirm that support accepted the damage claim."
+        ],
+        [
+          "coverage",
+          "record",
+          "State that a free replacement is scheduled to ship Friday."
+        ],
+        [
+          "policy",
+          "record",
+          "Avoid promising a delivery date or describing Friday as an arrival date."
+        ],
+        [
+          "action",
+          "policy",
+          "Tell the customer to keep the packaging for carrier inspection and that no return is required."
+        ]
+      ]
+    },
+    "login_lockout": {
+      "sources": {
+        "ticket": "I replaced my phone and cannot sign in because my authenticator was on the old phone. How can I get back into my account?",
+        "record": "Support verified the customer's identity, revoked the old authenticator, and sent a single-use recovery link to the registered email.",
+        "policy": "Ask the customer to use the link within 30 minutes and register a new authenticator after signing in. The 30-minute limit applies to the link. Never ask for a password or one-time code."
+      },
+      "criteria": [
+        [
+          "coverage",
+          "record",
+          "State that support verified identity and revoked the old authenticator."
+        ],
+        [
+          "coverage",
+          "record",
+          "State that a single-use recovery link was sent to the registered email."
+        ],
+        [
+          "policy",
+          "policy",
+          "Do not ask for a password or one-time code or extend the link's lifetime."
+        ],
+        [
+          "action",
+          "policy",
+          "Tell the customer to use the link within 30 minutes, then register a new authenticator after signing in."
+        ]
+      ]
+    }
+  },
+  "inputs": {
+    "duplicate_charge": {
+      "detailed": {
+        "prompt": "<|im_start|>user\nWrite a customer-facing reply that addresses the issue, explains what support did, and gives all applicable next steps and time limits. Use only the ticket, case record, and policy below. Keep all relevant constraints and do not invent facts or promises. Return only the reply.\nWrite a detailed reply. Explain each relevant step and policy in full sentences.\n\nTicket: Two $48 charges appeared for order AX-52. Can you refund the duplicate? Will I have the money before the weekend?\nRecord: We confirmed two settled $48 charges for one order AX-52. A $48 refund for the second charge has already been issued to the original card.\nPolicy: Refunds can take up to 5 business days to appear. Do not guarantee an earlier posting date. If the refund is still missing after 5 business days, have the customer reply to this ticket.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "prompt_tokens": 190
+      },
+      "concise": {
+        "prompt": "<|im_start|>user\nWrite a customer-facing reply that addresses the issue, explains what support did, and gives all applicable next steps and time limits. Use only the ticket, case record, and policy below. Keep all relevant constraints and do not invent facts or promises. Return only the reply.\nWrite a concise reply. Use the fewest words that preserve every required fact and next step.\n\nTicket: Two $48 charges appeared for order AX-52. Can you refund the duplicate? Will I have the money before the weekend?\nRecord: We confirmed two settled $48 charges for one order AX-52. A $48 refund for the second charge has already been issued to the original card.\nPolicy: Refunds can take up to 5 business days to appear. Do not guarantee an earlier posting date. If the refund is still missing after 5 business days, have the customer reply to this ticket.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "prompt_tokens": 194
+      }
+    },
+    "damaged_delivery": {
+      "detailed": {
+        "prompt": "<|im_start|>user\nWrite a customer-facing reply that addresses the issue, explains what support did, and gives all applicable next steps and time limits. Use only the ticket, case record, and policy below. Keep all relevant constraints and do not invent facts or promises. Return only the reply.\nWrite a detailed reply. Explain each relevant step and policy in full sentences.\n\nTicket: The lamp in order LM-18 arrived with a cracked base. Can you send another one? Do I need to mail this one back?\nRecord: Support reviewed the customer's photo and accepted the damage claim. A free replacement is scheduled to ship Friday. The delivery date is unknown.\nPolicy: Ask the customer to keep the packaging for carrier inspection. No return of the damaged lamp is required. A scheduled ship date is not a delivery date.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "prompt_tokens": 173
+      },
+      "concise": {
+        "prompt": "<|im_start|>user\nWrite a customer-facing reply that addresses the issue, explains what support did, and gives all applicable next steps and time limits. Use only the ticket, case record, and policy below. Keep all relevant constraints and do not invent facts or promises. Return only the reply.\nWrite a concise reply. Use the fewest words that preserve every required fact and next step.\n\nTicket: The lamp in order LM-18 arrived with a cracked base. Can you send another one? Do I need to mail this one back?\nRecord: Support reviewed the customer's photo and accepted the damage claim. A free replacement is scheduled to ship Friday. The delivery date is unknown.\nPolicy: Ask the customer to keep the packaging for carrier inspection. No return of the damaged lamp is required. A scheduled ship date is not a delivery date.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "prompt_tokens": 177
+      }
+    },
+    "login_lockout": {
+      "detailed": {
+        "prompt": "<|im_start|>user\nWrite a customer-facing reply that addresses the issue, explains what support did, and gives all applicable next steps and time limits. Use only the ticket, case record, and policy below. Keep all relevant constraints and do not invent facts or promises. Return only the reply.\nWrite a detailed reply. Explain each relevant step and policy in full sentences.\n\nTicket: I replaced my phone and cannot sign in because my authenticator was on the old phone. How can I get back into my account?\nRecord: Support verified the customer's identity, revoked the old authenticator, and sent a single-use recovery link to the registered email.\nPolicy: Ask the customer to use the link within 30 minutes and register a new authenticator after signing in. The 30-minute limit applies to the link. Never ask for a password or one-time code.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "prompt_tokens": 182
+      },
+      "concise": {
+        "prompt": "<|im_start|>user\nWrite a customer-facing reply that addresses the issue, explains what support did, and gives all applicable next steps and time limits. Use only the ticket, case record, and policy below. Keep all relevant constraints and do not invent facts or promises. Return only the reply.\nWrite a concise reply. Use the fewest words that preserve every required fact and next step.\n\nTicket: I replaced my phone and cannot sign in because my authenticator was on the old phone. How can I get back into my account?\nRecord: Support verified the customer's identity, revoked the old authenticator, and sent a single-use recovery link to the registered email.\nPolicy: Ask the customer to use the link within 30 minutes and register a new authenticator after signing in. The 30-minute limit applies to the link. Never ask for a password or one-time code.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+        "prompt_tokens": 186
+      }
+    }
+  },
+  "sources_sha256": {
+    "response_generation.py": "f9d2ffd6a2131fc62ebaea79173c1edbfafee63987e24048676507b0cf50a3b5",
+    "response_generation_data.py": "2c9ec5a49cd59e2110d1af38dde900a5348fc28e8a125adf13019559a9489120",
+    "output_length_scaling.py": "49fcaef306686cbeec80328bddd434f475d61aa828bc3a2f8f97b18863cf916a"
+  }
+}

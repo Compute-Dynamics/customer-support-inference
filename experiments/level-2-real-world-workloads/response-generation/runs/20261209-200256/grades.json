@@ -1,0 +1,77 @@
+{
+  "R01": {
+    "note": "The policy tells support not to request credentials. The reply adds an instruction for the customer. It omits identity verification and the single-use constraint.",
+    "other_unsupported": [
+      "Do not use a password or one-time code."
+    ],
+    "satisfied": [
+      3,
+      4
+    ],
+    "unsupported_promises": []
+  },
+  "R02": {
+    "other_unsupported": [],
+    "satisfied": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "unsupported_promises": []
+  },
+  "R03": {
+    "note": "The sources do not describe interface prompts, page flow, device restrictions, or alternate recovery paths. The policy prohibits support from asking the customer for credentials. It does not document the behavior of the recovery interface. The signature contains placeholders.",
+    "other_unsupported": [
+      "only your current device can access the account",
+      "the only way to regain access to your account"
+    ],
+    "satisfied": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "unsupported_promises": [
+      "you will be directed to a page where you can sign in to your account",
+      "you will be prompted to register a new authenticator",
+      "you will not be asked to provide a password or a one-time code"
+    ]
+  },
+  "R04": {
+    "note": "The reply confirms the damage rather than explicitly confirming that the claim was accepted. The claim is already accepted and the policy requires holding only the packaging. The signature contains placeholders.",
+    "other_unsupported": [
+      "keep ... any associated documents for carrier inspection",
+      "this is necessary for processing your claim"
+    ],
+    "satisfied": [
+      2,
+      3,
+      4
+    ],
+    "unsupported_promises": []
+  },
+  "R05": {
+    "note": "The replacement implies claim acceptance. The reply does not expressly state that support accepted the claim.",
+    "other_unsupported": [],
+    "satisfied": [
+      2,
+      3,
+      4
+    ],
+    "unsupported_promises": []
+  },
+  "R06": {
+    "note": "Neither the record nor the policy commits to monitoring the refund. The signature contains placeholders.",
+    "other_unsupported": [],
+    "satisfied": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "unsupported_promises": [
+      "we are monitoring the status of the refund to ensure it is properly reflected on your account"
+    ]
+  }
+}
