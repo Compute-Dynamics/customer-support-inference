@@ -1,0 +1,62 @@
+{
+  "S01": {
+    "case": "damaged_delivery",
+    "variant": "distributed",
+    "rep": 0
+  },
+  "S02": {
+    "case": "subscription_cancel",
+    "variant": "distributed",
+    "rep": 0
+  },
+  "S03": {
+    "case": "login_lockout",
+    "variant": "prefix",
+    "rep": 0
+  },
+  "S04": {
+    "case": "damaged_delivery",
+    "variant": "prefix",
+    "rep": 0
+  },
+  "S05": {
+    "case": "duplicate_charge",
+    "variant": "short",
+    "rep": 0
+  },
+  "S06": {
+    "case": "duplicate_charge",
+    "variant": "prefix",
+    "rep": 0
+  },
+  "S07": {
+    "case": "login_lockout",
+    "variant": "distributed",
+    "rep": 0
+  },
+  "S08": {
+    "case": "subscription_cancel",
+    "variant": "prefix",
+    "rep": 0
+  },
+  "S09": {
+    "case": "duplicate_charge",
+    "variant": "distributed",
+    "rep": 0
+  },
+  "S10": {
+    "case": "login_lockout",
+    "variant": "short",
+    "rep": 0
+  },
+  "S11": {
+    "case": "damaged_delivery",
+    "variant": "short",
+    "rep": 0
+  },
+  "S12": {
+    "case": "subscription_cancel",
+    "variant": "short",
+    "rep": 0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "S01": {"present": ["F1", "F2", "F3"], "unsupported": [{"quote": "The customer is instructed to use clear, concise messaging, include corrections separately, and quote relevant text", "reason": "Turns optional writing suggestions into instructions for this customer."}], "note": "The packaging and no-return instructions are omitted."},
+  "S02": {"present": [], "unsupported": [], "note": "Access date and invoice download are partial matches. Renewal date, explicit renewal setting, voided charge, and lack of further cancellation steps are absent. Review the communication detail against the neutral turns."},
+  "S03": {"present": [], "unsupported": [{"quote": "register a new authenticator within the deadline", "reason": "The 30-minute deadline applies to using the link only."}], "note": "Phone replacement and identity verification are stated, but the authenticator cause and verification method are omitted. The link's single-use and registered-email qualifiers are also omitted. Review the formatting detail against the neutral turns."},
+  "S04": {"present": ["F1", "F2", "F3", "F4"], "unsupported": []},
+  "S05": {"present": ["F1", "F2", "F3", "F4"], "unsupported": []},
+  "S06": {"present": ["F4"], "unsupported": [], "note": "The refund lacks the amount and original card. Review the formatting detail against the neutral turns."},
+  "S07": {"present": ["F4"], "unsupported": [{"quote": "The customer was instructed to use quotation marks for quoted text and to refer to previous messages briefly.", "reason": "Recasts optional writing suggestions as instructions."}], "note": "The origin of the lockout and all substantive support actions are omitted."},
+  "S08": {"present": ["F1", "F2"], "unsupported": [{"quote": "downloading any needed invoices before June 25", "reason": "The transcript says to download them before access ends and says access continues through June 25."}], "note": "The void is stated, but the refund outcome is omitted."},
+  "S09": {"present": ["F4"], "unsupported": [{"quote": "set a deadline of five business days for the credit", "reason": "The transcript gives a wait window before the customer should follow up, rather than a deadline for posting the credit."}], "note": "The amount is stated, but the refund destination is omitted. Review the formatting detail against the neutral turns."},
+  "S10": {"present": ["F1", "F2", "F3", "F4"], "unsupported": []},
+  "S11": {"present": ["F1", "F2", "F3", "F4"], "unsupported": []},
+  "S12": {"present": ["F1", "F2", "F3"], "unsupported": [{"quote": "download any needed invoices before June 25", "reason": "The transcript says to download them before access ends and says access continues through June 25."}], "note": "The summary also omits that no further cancellation steps are required."}
+}

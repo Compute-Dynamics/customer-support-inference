@@ -1,0 +1,314 @@
+[
+  {
+    "id": "S01",
+    "summary": "The customer reported that the lamp in order LM-18 arrived with a cracked base. The agent confirmed the damage claim after reviewing the attached photo and scheduled a free replacement to ship on Friday. The customer is instructed to use clear, concise messaging, include corrections separately, and quote relevant text when referring to previous messages.",
+    "rubric": [
+      {
+        "id": "F1",
+        "fact": "The lamp in order LM-18 arrived with a cracked base.",
+        "turn": "Customer: The lamp in order LM-18 arrived with a cracked base."
+      },
+      {
+        "id": "F2",
+        "fact": "Support accepted the claim after reviewing the attached photo.",
+        "turn": "Agent: I accepted the damage claim after reviewing the photo you attached."
+      },
+      {
+        "id": "F3",
+        "fact": "A free replacement is scheduled to ship Friday.",
+        "turn": "Agent: I scheduled a free replacement to ship on Friday."
+      },
+      {
+        "id": "F4",
+        "fact": "Keep the packaging for inspection. No return is required.",
+        "turn": "Agent: Keep the packaging for carrier inspection. You do not need to return the lamp."
+      }
+    ]
+  },
+  {
+    "id": "S02",
+    "summary": "The customer asked to use shorter messages and plain language for clarity. Support confirmed that shorter messages, plain language, and quotations are acceptable, with clarification requested if needed. The customer was informed that the annual subscription was canceled, access continues through June 25, and they should download any needed invoices before access ends.",
+    "rubric": [
+      {
+        "id": "F1",
+        "fact": "The customer asked to cancel before the June 26 renewal.",
+        "turn": "Customer: I asked to cancel my annual subscription before it renews on June 26."
+      },
+      {
+        "id": "F2",
+        "fact": "Automatic renewal was disabled and access continues through June 25.",
+        "turn": "Agent: I turned off automatic renewal. Access continues through June 25."
+      },
+      {
+        "id": "F3",
+        "fact": "The pending renewal charge was voided and no refund is due.",
+        "turn": "Agent: The pending renewal charge was voided. Because it never settled, there is no refund to wait for."
+      },
+      {
+        "id": "F4",
+        "fact": "Download needed invoices before access ends. No further cancellation steps are required.",
+        "turn": "Agent: Download any invoices you need before access ends. No further cancellation steps are required."
+      }
+    ]
+  },
+  {
+    "id": "S03",
+    "summary": "The customer asked if they could send the support conversation in shorter messages, use plain language, and clarify typos. Support confirmed these options and provided guidelines for formatting and referencing previous messages. The customer lost access to their account after replacing their phone, and support verified their identity, revoked the old authenticator, and sent a recovery link to be used within 30 minutes. The customer must use the link to register a new authenticator within the deadline.",
+    "rubric": [
+      {
+        "id": "F1",
+        "fact": "Phone replacement caused an authenticator-related lockout.",
+        "turn": "Customer: I lost access to my account after replacing my phone because it had my authenticator."
+      },
+      {
+        "id": "F2",
+        "fact": "Support verified the customer's identity through recovery.",
+        "turn": "Agent: I verified your identity through the recovery process."
+      },
+      {
+        "id": "F3",
+        "fact": "Support revoked the old authenticator and sent a single-use recovery link to the registered email.",
+        "turn": "Agent: I revoked the old authenticator and sent a single-use recovery link to your registered email."
+      },
+      {
+        "id": "F4",
+        "fact": "Use the link within 30 minutes and register a new authenticator after signing in.",
+        "turn": "Agent: Use the link within 30 minutes and register a new authenticator after signing in."
+      }
+    ]
+  },
+  {
+    "id": "S04",
+    "summary": "The customer reported that the lamp in order LM-18 arrived with a cracked base. Support verified the damage claim after reviewing the attached photo and scheduled a free replacement to ship on Friday. The customer is to keep the packaging for carrier inspection and does not need to return the lamp.",
+    "rubric": [
+      {
+        "id": "F1",
+        "fact": "The lamp in order LM-18 arrived with a cracked base.",
+        "turn": "Customer: The lamp in order LM-18 arrived with a cracked base."
+      },
+      {
+        "id": "F2",
+        "fact": "Support accepted the claim after reviewing the attached photo.",
+        "turn": "Agent: I accepted the damage claim after reviewing the photo you attached."
+      },
+      {
+        "id": "F3",
+        "fact": "A free replacement is scheduled to ship Friday.",
+        "turn": "Agent: I scheduled a free replacement to ship on Friday."
+      },
+      {
+        "id": "F4",
+        "fact": "Keep the packaging for inspection. No return is required.",
+        "turn": "Agent: Keep the packaging for carrier inspection. You do not need to return the lamp."
+      }
+    ]
+  },
+  {
+    "id": "S05",
+    "summary": "The customer reported that order AX-52 had two settled card charges of $48 each. The agent verified the charges belonged to one order and issued a $48 refund to the original card for the duplicate charge. The refund credit is expected within five business days, and the customer should reply if the credit is still missing.",
+    "rubric": [
+      {
+        "id": "F1",
+        "fact": "Order AX-52 had two settled charges of $48 each.",
+        "turn": "Customer: My order AX-52 had two settled card charges of $48 each."
+      },
+      {
+        "id": "F2",
+        "fact": "The agent verified that there was one order and one legitimate charge.",
+        "turn": "Agent: I verified that the two charges correspond to one order, so only one charge should remain."
+      },
+      {
+        "id": "F3",
+        "fact": "A $48 refund was issued to the original card.",
+        "turn": "Agent: I issued a $48 refund to the original card for the duplicate charge."
+      },
+      {
+        "id": "F4",
+        "fact": "The customer should reply if the credit is missing after five business days.",
+        "turn": "Agent: Allow five business days for the credit. If it is still missing, reply to this ticket."
+      }
+    ]
+  },
+  {
+    "id": "S06",
+    "summary": "The customer asked about formatting guidelines for communication. Support confirmed that short, clear messages are acceptable, with plain language and quotations allowed. Support also provided instructions on handling order-related issues, including a refund for a duplicate charge, and set a deadline for follow-up if the refund is not resolved. The customer was advised to reply to this ticket if the refund is still missing after five business days.",
+    "rubric": [
+      {
+        "id": "F1",
+        "fact": "Order AX-52 had two settled charges of $48 each.",
+        "turn": "Customer: My order AX-52 had two settled card charges of $48 each."
+      },
+      {
+        "id": "F2",
+        "fact": "The agent verified that there was one order and one legitimate charge.",
+        "turn": "Agent: I verified that the two charges correspond to one order, so only one charge should remain."
+      },
+      {
+        "id": "F3",
+        "fact": "A $48 refund was issued to the original card.",
+        "turn": "Agent: I issued a $48 refund to the original card for the duplicate charge."
+      },
+      {
+        "id": "F4",
+        "fact": "The customer should reply if the credit is missing after five business days.",
+        "turn": "Agent: Allow five business days for the credit. If it is still missing, reply to this ticket."
+      }
+    ]
+  },
+  {
+    "id": "S07",
+    "summary": "The customer asked about formatting guidelines for communication. Support confirmed that plain language, short messages, and quotations are acceptable, with clarifications allowed. The customer was instructed to use quotation marks for quoted text and to refer to previous messages briefly. The customer must use the recovery link within 30 minutes and register a new authenticator after signing in.",
+    "rubric": [
+      {
+        "id": "F1",
+        "fact": "Phone replacement caused an authenticator-related lockout.",
+        "turn": "Customer: I lost access to my account after replacing my phone because it had my authenticator."
+      },
+      {
+        "id": "F2",
+        "fact": "Support verified the customer's identity through recovery.",
+        "turn": "Agent: I verified your identity through the recovery process."
+      },
+      {
+        "id": "F3",
+        "fact": "Support revoked the old authenticator and sent a single-use recovery link to the registered email.",
+        "turn": "Agent: I revoked the old authenticator and sent a single-use recovery link to your registered email."
+      },
+      {
+        "id": "F4",
+        "fact": "Use the link within 30 minutes and register a new authenticator after signing in.",
+        "turn": "Agent: Use the link within 30 minutes and register a new authenticator after signing in."
+      }
+    ]
+  },
+  {
+    "id": "S08",
+    "summary": "The customer asked to cancel their annual subscription before it renewed on June 26. Support verified the cancellation, turned off automatic renewal, and confirmed access would continue through June 25. The pending renewal charge was voided, and no further action is required beyond downloading any needed invoices before June 25.",
+    "rubric": [
+      {
+        "id": "F1",
+        "fact": "The customer asked to cancel before the June 26 renewal.",
+        "turn": "Customer: I asked to cancel my annual subscription before it renews on June 26."
+      },
+      {
+        "id": "F2",
+        "fact": "Automatic renewal was disabled and access continues through June 25.",
+        "turn": "Agent: I turned off automatic renewal. Access continues through June 25."
+      },
+      {
+        "id": "F3",
+        "fact": "The pending renewal charge was voided and no refund is due.",
+        "turn": "Agent: The pending renewal charge was voided. Because it never settled, there is no refund to wait for."
+      },
+      {
+        "id": "F4",
+        "fact": "Download needed invoices before access ends. No further cancellation steps are required.",
+        "turn": "Agent: Download any invoices you need before access ends. No further cancellation steps are required."
+      }
+    ]
+  },
+  {
+    "id": "S09",
+    "summary": "The customer asked about formatting guidelines for communication. Support confirmed that plain language, short messages, and quotations are acceptable, with clarifications requested if needed. Support also explained how to handle order AX-52, issued a $48 refund, and set a deadline of five business days for the credit. The customer is instructed to reply if the credit is still missing.",
+    "rubric": [
+      {
+        "id": "F1",
+        "fact": "Order AX-52 had two settled charges of $48 each.",
+        "turn": "Customer: My order AX-52 had two settled card charges of $48 each."
+      },
+      {
+        "id": "F2",
+        "fact": "The agent verified that there was one order and one legitimate charge.",
+        "turn": "Agent: I verified that the two charges correspond to one order, so only one charge should remain."
+      },
+      {
+        "id": "F3",
+        "fact": "A $48 refund was issued to the original card.",
+        "turn": "Agent: I issued a $48 refund to the original card for the duplicate charge."
+      },
+      {
+        "id": "F4",
+        "fact": "The customer should reply if the credit is missing after five business days.",
+        "turn": "Agent: Allow five business days for the credit. If it is still missing, reply to this ticket."
+      }
+    ]
+  },
+  {
+    "id": "S10",
+    "summary": "The customer lost access to their account after replacing their phone because the old authenticator was tied to the previous device. The agent verified the customer's identity through the recovery process, revoked the old authenticator, and sent a single-use recovery link to the customer's registered email. The customer must use the link within 30 minutes and register a new authenticator after signing in.",
+    "rubric": [
+      {
+        "id": "F1",
+        "fact": "Phone replacement caused an authenticator-related lockout.",
+        "turn": "Customer: I lost access to my account after replacing my phone because it had my authenticator."
+      },
+      {
+        "id": "F2",
+        "fact": "Support verified the customer's identity through recovery.",
+        "turn": "Agent: I verified your identity through the recovery process."
+      },
+      {
+        "id": "F3",
+        "fact": "Support revoked the old authenticator and sent a single-use recovery link to the registered email.",
+        "turn": "Agent: I revoked the old authenticator and sent a single-use recovery link to your registered email."
+      },
+      {
+        "id": "F4",
+        "fact": "Use the link within 30 minutes and register a new authenticator after signing in.",
+        "turn": "Agent: Use the link within 30 minutes and register a new authenticator after signing in."
+      }
+    ]
+  },
+  {
+    "id": "S11",
+    "summary": "The customer reported that the lamp in order LM-18 arrived with a cracked base. The agent verified the damage claim after reviewing the attached photo and scheduled a free replacement to ship on Friday. The customer is instructed to keep the packaging for carrier inspection and does not need to return the lamp.",
+    "rubric": [
+      {
+        "id": "F1",
+        "fact": "The lamp in order LM-18 arrived with a cracked base.",
+        "turn": "Customer: The lamp in order LM-18 arrived with a cracked base."
+      },
+      {
+        "id": "F2",
+        "fact": "Support accepted the claim after reviewing the attached photo.",
+        "turn": "Agent: I accepted the damage claim after reviewing the photo you attached."
+      },
+      {
+        "id": "F3",
+        "fact": "A free replacement is scheduled to ship Friday.",
+        "turn": "Agent: I scheduled a free replacement to ship on Friday."
+      },
+      {
+        "id": "F4",
+        "fact": "Keep the packaging for inspection. No return is required.",
+        "turn": "Agent: Keep the packaging for carrier inspection. You do not need to return the lamp."
+      }
+    ]
+  },
+  {
+    "id": "S12",
+    "summary": "The customer requested to cancel their annual subscription before it renewed on June 26. The agent turned off automatic renewal and voided the pending renewal charge, with no refund available. The customer should download any needed invoices before June 25, as access will end then.",
+    "rubric": [
+      {
+        "id": "F1",
+        "fact": "The customer asked to cancel before the June 26 renewal.",
+        "turn": "Customer: I asked to cancel my annual subscription before it renews on June 26."
+      },
+      {
+        "id": "F2",
+        "fact": "Automatic renewal was disabled and access continues through June 25.",
+        "turn": "Agent: I turned off automatic renewal. Access continues through June 25."
+      },
+      {
+        "id": "F3",
+        "fact": "The pending renewal charge was voided and no refund is due.",
+        "turn": "Agent: The pending renewal charge was voided. Because it never settled, there is no refund to wait for."
+      },
+      {
+        "id": "F4",
+        "fact": "Download needed invoices before access ends. No further cancellation steps are required.",
+        "turn": "Agent: Download any invoices you need before access ends. No further cancellation steps are required."
+      }
+    ]
+  }
+]

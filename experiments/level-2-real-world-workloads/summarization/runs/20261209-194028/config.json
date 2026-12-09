@@ -1,0 +1,464 @@
+{
+  "benchmark": "summarization",
+  "model_id": "mlx-community/Qwen3-4B-4bit",
+  "backend": "mlx",
+  "max_tokens": 96,
+  "sampling": "mlx-lm default (greedy, temp=0)",
+  "enable_thinking": false,
+  "concurrency": 1,
+  "warmup_per_cell": 1,
+  "reps": 5,
+  "seed": 31,
+  "grading_seed": 73,
+  "instruction": "Summarize this customer support conversation in at most three sentences. Include the issue, what support verified or did, and any remaining customer actions or deadlines. Use only facts stated in the conversation. Return only the summary.",
+  "sources_sha256": {
+    "summarization.py": "7079c56e8cdaf70edc9ed7dfda33713a223d7c9fffec8322967d838b87675343",
+    "summarization_data.py": "878b8284e93f57908d5678aac111fa58c4978de1db94592f1644e1c0960fad51"
+  },
+  "inputs": [
+    {
+      "case": "duplicate_charge",
+      "variant": "short",
+      "prompt": "<|im_start|>user\nSummarize this customer support conversation in at most three sentences. Include the issue, what support verified or did, and any remaining customer actions or deadlines. Use only facts stated in the conversation. Return only the summary.\n\nCustomer: My order AX-52 had two settled card charges of $48 each.\nAgent: I verified that the two charges correspond to one order, so only one charge should remain.\nAgent: I issued a $48 refund to the original card for the duplicate charge.\nAgent: Allow five business days for the credit. If it is still missing, reply to this ticket.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "transcript": "Customer: My order AX-52 had two settled card charges of $48 each.\nAgent: I verified that the two charges correspond to one order, so only one charge should remain.\nAgent: I issued a $48 refund to the original card for the duplicate charge.\nAgent: Allow five business days for the credit. If it is still missing, reply to this ticket.",
+      "prompt_tokens": 134,
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Order AX-52 had two settled charges of $48 each.",
+          "turn": "Customer: My order AX-52 had two settled card charges of $48 each.",
+          "start_token": 47,
+          "end_token_exclusive": 66
+        },
+        {
+          "id": "F2",
+          "fact": "The agent verified that there was one order and one legitimate charge.",
+          "turn": "Agent: I verified that the two charges correspond to one order, so only one charge should remain.",
+          "start_token": 66,
+          "end_token_exclusive": 86
+        },
+        {
+          "id": "F3",
+          "fact": "A $48 refund was issued to the original card.",
+          "turn": "Agent: I issued a $48 refund to the original card for the duplicate charge.",
+          "start_token": 86,
+          "end_token_exclusive": 104
+        },
+        {
+          "id": "F4",
+          "fact": "The customer should reply if the credit is missing after five business days.",
+          "turn": "Agent: Allow five business days for the credit. If it is still missing, reply to this ticket.",
+          "start_token": 104,
+          "end_token_exclusive": 125
+        }
+      ]
+    },
+    {
+      "case": "duplicate_charge",
+      "variant": "prefix",
+      "prompt": "<|im_start|>user\nSummarize this customer support conversation in at most three sentences. Include the issue, what support verified or did, and any remaining customer actions or deadlines. Use only facts stated in the conversation. Return only the summary.\n\nCustomer: Is it okay if I explain this in a few shorter messages? I find long chat messages harder to read.\nAgent: Yes, use whatever format is comfortable. I can follow shorter messages as they come in.\nCustomer: Can I write in plain language? Some of the labels in the help center are hard to understand.\nAgent: Plain language is fine. If I need you to clarify a term, I'll ask about that term here.\nCustomer: If I notice a typo in a message, should I write a correction separately?\nAgent: Yes. A separate correction is fine, especially if you point to the wording you meant to change.\nCustomer: How do I make it clear which line I'm responding to when there are several messages on the screen?\nAgent: You can quote a few words from the line you mean before writing your reply.\nCustomer: I might take a moment to read before replying. Is that all right?\nAgent: Take the time you need to read the message. There's no need to reply before you've read it.\nCustomer: Should I paste an entire previous message if I refer back to it?\nAgent: A short quotation is enough if it makes the reference clear. You can leave out the rest.\nCustomer: Can I ask you to explain an abbreviation if one comes up?\nAgent: Of course. Send me the abbreviation and I'll explain what it means in this conversation.\nCustomer: Should I put everything in bullet points, or is a short paragraph okay?\nAgent: Either works. Pick the format that makes the message easiest to read.\nCustomer: Can I ask a follow-up if I don't understand the wording in a reply?\nAgent: Yes. Tell me which part is unclear and I can explain it in more detail.\nCustomer: If I send a message before I finish typing, can I add the rest in the next message?\nAgent: Yes. You can continue in a second message and say that it goes with the previous one.\nCustomer: Should I separate a question and a clarification into different messages?\nAgent: You can keep them together if they're related. Separate messages are fine as well.\nCustomer: Can I put a short quote in quotation marks so it doesn't look like my own wording?\nAgent: Yes. Quotation marks make it clear which words you're quoting and which are yours.\nCustomer: Is it okay to check that I've understood a reply before moving on?\nAgent: Yes. You can say how you understood it and I can clear up any confusion.\nCustomer: Is a formal salutation needed every time I answer?\nAgent: No. Reply directly in the chat in whatever style is comfortable for you.\nCustomer: If I have two unrelated questions, is a blank line between them helpful?\nAgent: Yes. A blank line is a good way to show where one question ends and the next begins.\nCustomer: Do I need to repeat my wording every time I refer to an earlier message?\nAgent: You can refer to an earlier message briefly as long as I can tell which one you mean.\nCustomer: My order AX-52 had two settled card charges of $48 each.\nAgent: I verified that the two charges correspond to one order, so only one charge should remain.\nAgent: I issued a $48 refund to the original card for the duplicate charge.\nAgent: Allow five business days for the credit. If it is still missing, reply to this ticket.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "transcript": "Customer: Is it okay if I explain this in a few shorter messages? I find long chat messages harder to read.\nAgent: Yes, use whatever format is comfortable. I can follow shorter messages as they come in.\nCustomer: Can I write in plain language? Some of the labels in the help center are hard to understand.\nAgent: Plain language is fine. If I need you to clarify a term, I'll ask about that term here.\nCustomer: If I notice a typo in a message, should I write a correction separately?\nAgent: Yes. A separate correction is fine, especially if you point to the wording you meant to change.\nCustomer: How do I make it clear which line I'm responding to when there are several messages on the screen?\nAgent: You can quote a few words from the line you mean before writing your reply.\nCustomer: I might take a moment to read before replying. Is that all right?\nAgent: Take the time you need to read the message. There's no need to reply before you've read it.\nCustomer: Should I paste an entire previous message if I refer back to it?\nAgent: A short quotation is enough if it makes the reference clear. You can leave out the rest.\nCustomer: Can I ask you to explain an abbreviation if one comes up?\nAgent: Of course. Send me the abbreviation and I'll explain what it means in this conversation.\nCustomer: Should I put everything in bullet points, or is a short paragraph okay?\nAgent: Either works. Pick the format that makes the message easiest to read.\nCustomer: Can I ask a follow-up if I don't understand the wording in a reply?\nAgent: Yes. Tell me which part is unclear and I can explain it in more detail.\nCustomer: If I send a message before I finish typing, can I add the rest in the next message?\nAgent: Yes. You can continue in a second message and say that it goes with the previous one.\nCustomer: Should I separate a question and a clarification into different messages?\nAgent: You can keep them together if they're related. Separate messages are fine as well.\nCustomer: Can I put a short quote in quotation marks so it doesn't look like my own wording?\nAgent: Yes. Quotation marks make it clear which words you're quoting and which are yours.\nCustomer: Is it okay to check that I've understood a reply before moving on?\nAgent: Yes. You can say how you understood it and I can clear up any confusion.\nCustomer: Is a formal salutation needed every time I answer?\nAgent: No. Reply directly in the chat in whatever style is comfortable for you.\nCustomer: If I have two unrelated questions, is a blank line between them helpful?\nAgent: Yes. A blank line is a good way to show where one question ends and the next begins.\nCustomer: Do I need to repeat my wording every time I refer to an earlier message?\nAgent: You can refer to an earlier message briefly as long as I can tell which one you mean.\nCustomer: My order AX-52 had two settled card charges of $48 each.\nAgent: I verified that the two charges correspond to one order, so only one charge should remain.\nAgent: I issued a $48 refund to the original card for the duplicate charge.\nAgent: Allow five business days for the credit. If it is still missing, reply to this ticket.",
+      "prompt_tokens": 751,
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Order AX-52 had two settled charges of $48 each.",
+          "turn": "Customer: My order AX-52 had two settled card charges of $48 each.",
+          "start_token": 664,
+          "end_token_exclusive": 683
+        },
+        {
+          "id": "F2",
+          "fact": "The agent verified that there was one order and one legitimate charge.",
+          "turn": "Agent: I verified that the two charges correspond to one order, so only one charge should remain.",
+          "start_token": 683,
+          "end_token_exclusive": 703
+        },
+        {
+          "id": "F3",
+          "fact": "A $48 refund was issued to the original card.",
+          "turn": "Agent: I issued a $48 refund to the original card for the duplicate charge.",
+          "start_token": 703,
+          "end_token_exclusive": 721
+        },
+        {
+          "id": "F4",
+          "fact": "The customer should reply if the credit is missing after five business days.",
+          "turn": "Agent: Allow five business days for the credit. If it is still missing, reply to this ticket.",
+          "start_token": 721,
+          "end_token_exclusive": 742
+        }
+      ]
+    },
+    {
+      "case": "duplicate_charge",
+      "variant": "distributed",
+      "prompt": "<|im_start|>user\nSummarize this customer support conversation in at most three sentences. Include the issue, what support verified or did, and any remaining customer actions or deadlines. Use only facts stated in the conversation. Return only the summary.\n\nCustomer: Is it okay if I explain this in a few shorter messages? I find long chat messages harder to read.\nAgent: Yes, use whatever format is comfortable. I can follow shorter messages as they come in.\nCustomer: Can I write in plain language? Some of the labels in the help center are hard to understand.\nAgent: Plain language is fine. If I need you to clarify a term, I'll ask about that term here.\nCustomer: If I notice a typo in a message, should I write a correction separately?\nAgent: Yes. A separate correction is fine, especially if you point to the wording you meant to change.\nCustomer: How do I make it clear which line I'm responding to when there are several messages on the screen?\nAgent: You can quote a few words from the line you mean before writing your reply.\nCustomer: My order AX-52 had two settled card charges of $48 each.\nCustomer: I might take a moment to read before replying. Is that all right?\nAgent: Take the time you need to read the message. There's no need to reply before you've read it.\nCustomer: Should I paste an entire previous message if I refer back to it?\nAgent: A short quotation is enough if it makes the reference clear. You can leave out the rest.\nCustomer: Can I ask you to explain an abbreviation if one comes up?\nAgent: Of course. Send me the abbreviation and I'll explain what it means in this conversation.\nCustomer: Should I put everything in bullet points, or is a short paragraph okay?\nAgent: Either works. Pick the format that makes the message easiest to read.\nAgent: I verified that the two charges correspond to one order, so only one charge should remain.\nCustomer: Can I ask a follow-up if I don't understand the wording in a reply?\nAgent: Yes. Tell me which part is unclear and I can explain it in more detail.\nCustomer: If I send a message before I finish typing, can I add the rest in the next message?\nAgent: Yes. You can continue in a second message and say that it goes with the previous one.\nCustomer: Should I separate a question and a clarification into different messages?\nAgent: You can keep them together if they're related. Separate messages are fine as well.\nCustomer: Can I put a short quote in quotation marks so it doesn't look like my own wording?\nAgent: Yes. Quotation marks make it clear which words you're quoting and which are yours.\nAgent: I issued a $48 refund to the original card for the duplicate charge.\nCustomer: Is it okay to check that I've understood a reply before moving on?\nAgent: Yes. You can say how you understood it and I can clear up any confusion.\nCustomer: Is a formal salutation needed every time I answer?\nAgent: No. Reply directly in the chat in whatever style is comfortable for you.\nCustomer: If I have two unrelated questions, is a blank line between them helpful?\nAgent: Yes. A blank line is a good way to show where one question ends and the next begins.\nCustomer: Do I need to repeat my wording every time I refer to an earlier message?\nAgent: You can refer to an earlier message briefly as long as I can tell which one you mean.\nAgent: Allow five business days for the credit. If it is still missing, reply to this ticket.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "transcript": "Customer: Is it okay if I explain this in a few shorter messages? I find long chat messages harder to read.\nAgent: Yes, use whatever format is comfortable. I can follow shorter messages as they come in.\nCustomer: Can I write in plain language? Some of the labels in the help center are hard to understand.\nAgent: Plain language is fine. If I need you to clarify a term, I'll ask about that term here.\nCustomer: If I notice a typo in a message, should I write a correction separately?\nAgent: Yes. A separate correction is fine, especially if you point to the wording you meant to change.\nCustomer: How do I make it clear which line I'm responding to when there are several messages on the screen?\nAgent: You can quote a few words from the line you mean before writing your reply.\nCustomer: My order AX-52 had two settled card charges of $48 each.\nCustomer: I might take a moment to read before replying. Is that all right?\nAgent: Take the time you need to read the message. There's no need to reply before you've read it.\nCustomer: Should I paste an entire previous message if I refer back to it?\nAgent: A short quotation is enough if it makes the reference clear. You can leave out the rest.\nCustomer: Can I ask you to explain an abbreviation if one comes up?\nAgent: Of course. Send me the abbreviation and I'll explain what it means in this conversation.\nCustomer: Should I put everything in bullet points, or is a short paragraph okay?\nAgent: Either works. Pick the format that makes the message easiest to read.\nAgent: I verified that the two charges correspond to one order, so only one charge should remain.\nCustomer: Can I ask a follow-up if I don't understand the wording in a reply?\nAgent: Yes. Tell me which part is unclear and I can explain it in more detail.\nCustomer: If I send a message before I finish typing, can I add the rest in the next message?\nAgent: Yes. You can continue in a second message and say that it goes with the previous one.\nCustomer: Should I separate a question and a clarification into different messages?\nAgent: You can keep them together if they're related. Separate messages are fine as well.\nCustomer: Can I put a short quote in quotation marks so it doesn't look like my own wording?\nAgent: Yes. Quotation marks make it clear which words you're quoting and which are yours.\nAgent: I issued a $48 refund to the original card for the duplicate charge.\nCustomer: Is it okay to check that I've understood a reply before moving on?\nAgent: Yes. You can say how you understood it and I can clear up any confusion.\nCustomer: Is a formal salutation needed every time I answer?\nAgent: No. Reply directly in the chat in whatever style is comfortable for you.\nCustomer: If I have two unrelated questions, is a blank line between them helpful?\nAgent: Yes. A blank line is a good way to show where one question ends and the next begins.\nCustomer: Do I need to repeat my wording every time I refer to an earlier message?\nAgent: You can refer to an earlier message briefly as long as I can tell which one you mean.\nAgent: Allow five business days for the credit. If it is still missing, reply to this ticket.",
+      "prompt_tokens": 751,
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Order AX-52 had two settled charges of $48 each.",
+          "turn": "Customer: My order AX-52 had two settled card charges of $48 each.",
+          "start_token": 218,
+          "end_token_exclusive": 237
+        },
+        {
+          "id": "F2",
+          "fact": "The agent verified that there was one order and one legitimate charge.",
+          "turn": "Agent: I verified that the two charges correspond to one order, so only one charge should remain.",
+          "start_token": 384,
+          "end_token_exclusive": 404
+        },
+        {
+          "id": "F3",
+          "fact": "A $48 refund was issued to the original card.",
+          "turn": "Agent: I issued a $48 refund to the original card for the duplicate charge.",
+          "start_token": 559,
+          "end_token_exclusive": 577
+        },
+        {
+          "id": "F4",
+          "fact": "The customer should reply if the credit is missing after five business days.",
+          "turn": "Agent: Allow five business days for the credit. If it is still missing, reply to this ticket.",
+          "start_token": 721,
+          "end_token_exclusive": 742
+        }
+      ]
+    },
+    {
+      "case": "damaged_delivery",
+      "variant": "short",
+      "prompt": "<|im_start|>user\nSummarize this customer support conversation in at most three sentences. Include the issue, what support verified or did, and any remaining customer actions or deadlines. Use only facts stated in the conversation. Return only the summary.\n\nCustomer: The lamp in order LM-18 arrived with a cracked base.\nAgent: I accepted the damage claim after reviewing the photo you attached.\nAgent: I scheduled a free replacement to ship on Friday.\nAgent: Keep the packaging for carrier inspection. You do not need to return the lamp.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "transcript": "Customer: The lamp in order LM-18 arrived with a cracked base.\nAgent: I accepted the damage claim after reviewing the photo you attached.\nAgent: I scheduled a free replacement to ship on Friday.\nAgent: Keep the packaging for carrier inspection. You do not need to return the lamp.",
+      "prompt_tokens": 116,
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "The lamp in order LM-18 arrived with a cracked base.",
+          "turn": "Customer: The lamp in order LM-18 arrived with a cracked base.",
+          "start_token": 47,
+          "end_token_exclusive": 63
+        },
+        {
+          "id": "F2",
+          "fact": "Support accepted the claim after reviewing the attached photo.",
+          "turn": "Agent: I accepted the damage claim after reviewing the photo you attached.",
+          "start_token": 63,
+          "end_token_exclusive": 77
+        },
+        {
+          "id": "F3",
+          "fact": "A free replacement is scheduled to ship Friday.",
+          "turn": "Agent: I scheduled a free replacement to ship on Friday.",
+          "start_token": 77,
+          "end_token_exclusive": 89
+        },
+        {
+          "id": "F4",
+          "fact": "Keep the packaging for inspection. No return is required.",
+          "turn": "Agent: Keep the packaging for carrier inspection. You do not need to return the lamp.",
+          "start_token": 89,
+          "end_token_exclusive": 107
+        }
+      ]
+    },
+    {
+      "case": "damaged_delivery",
+      "variant": "prefix",
+      "prompt": "<|im_start|>user\nSummarize this customer support conversation in at most three sentences. Include the issue, what support verified or did, and any remaining customer actions or deadlines. Use only facts stated in the conversation. Return only the summary.\n\nCustomer: Is it okay if I explain this in a few shorter messages? I find long chat messages harder to read.\nAgent: Yes, use whatever format is comfortable. I can follow shorter messages as they come in.\nCustomer: Can I write in plain language? Some of the labels in the help center are hard to understand.\nAgent: Plain language is fine. If I need you to clarify a term, I'll ask about that term here.\nCustomer: If I notice a typo in a message, should I write a correction separately?\nAgent: Yes. A separate correction is fine, especially if you point to the wording you meant to change.\nCustomer: How do I make it clear which line I'm responding to when there are several messages on the screen?\nAgent: You can quote a few words from the line you mean before writing your reply.\nCustomer: I might take a moment to read before replying. Is that all right?\nAgent: Take the time you need to read the message. There's no need to reply before you've read it.\nCustomer: Should I paste an entire previous message if I refer back to it?\nAgent: A short quotation is enough if it makes the reference clear. You can leave out the rest.\nCustomer: Can I ask you to explain an abbreviation if one comes up?\nAgent: Of course. Send me the abbreviation and I'll explain what it means in this conversation.\nCustomer: Should I put everything in bullet points, or is a short paragraph okay?\nAgent: Either works. Pick the format that makes the message easiest to read.\nCustomer: Can I ask a follow-up if I don't understand the wording in a reply?\nAgent: Yes. Tell me which part is unclear and I can explain it in more detail.\nCustomer: If I send a message before I finish typing, can I add the rest in the next message?\nAgent: Yes. You can continue in a second message and say that it goes with the previous one.\nCustomer: Should I separate a question and a clarification into different messages?\nAgent: You can keep them together if they're related. Separate messages are fine as well.\nCustomer: Can I put a short quote in quotation marks so it doesn't look like my own wording?\nAgent: Yes. Quotation marks make it clear which words you're quoting and which are yours.\nCustomer: Is it okay to check that I've understood a reply before moving on?\nAgent: Yes. You can say how you understood it and I can clear up any confusion.\nCustomer: Is a formal salutation needed every time I answer?\nAgent: No. Reply directly in the chat in whatever style is comfortable for you.\nCustomer: If I have two unrelated questions, is a blank line between them helpful?\nAgent: Yes. A blank line is a good way to show where one question ends and the next begins.\nCustomer: Do I need to repeat my wording every time I refer to an earlier message?\nAgent: You can refer to an earlier message briefly as long as I can tell which one you mean.\nCustomer: The lamp in order LM-18 arrived with a cracked base.\nAgent: I accepted the damage claim after reviewing the photo you attached.\nAgent: I scheduled a free replacement to ship on Friday.\nAgent: Keep the packaging for carrier inspection. You do not need to return the lamp.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "transcript": "Customer: Is it okay if I explain this in a few shorter messages? I find long chat messages harder to read.\nAgent: Yes, use whatever format is comfortable. I can follow shorter messages as they come in.\nCustomer: Can I write in plain language? Some of the labels in the help center are hard to understand.\nAgent: Plain language is fine. If I need you to clarify a term, I'll ask about that term here.\nCustomer: If I notice a typo in a message, should I write a correction separately?\nAgent: Yes. A separate correction is fine, especially if you point to the wording you meant to change.\nCustomer: How do I make it clear which line I'm responding to when there are several messages on the screen?\nAgent: You can quote a few words from the line you mean before writing your reply.\nCustomer: I might take a moment to read before replying. Is that all right?\nAgent: Take the time you need to read the message. There's no need to reply before you've read it.\nCustomer: Should I paste an entire previous message if I refer back to it?\nAgent: A short quotation is enough if it makes the reference clear. You can leave out the rest.\nCustomer: Can I ask you to explain an abbreviation if one comes up?\nAgent: Of course. Send me the abbreviation and I'll explain what it means in this conversation.\nCustomer: Should I put everything in bullet points, or is a short paragraph okay?\nAgent: Either works. Pick the format that makes the message easiest to read.\nCustomer: Can I ask a follow-up if I don't understand the wording in a reply?\nAgent: Yes. Tell me which part is unclear and I can explain it in more detail.\nCustomer: If I send a message before I finish typing, can I add the rest in the next message?\nAgent: Yes. You can continue in a second message and say that it goes with the previous one.\nCustomer: Should I separate a question and a clarification into different messages?\nAgent: You can keep them together if they're related. Separate messages are fine as well.\nCustomer: Can I put a short quote in quotation marks so it doesn't look like my own wording?\nAgent: Yes. Quotation marks make it clear which words you're quoting and which are yours.\nCustomer: Is it okay to check that I've understood a reply before moving on?\nAgent: Yes. You can say how you understood it and I can clear up any confusion.\nCustomer: Is a formal salutation needed every time I answer?\nAgent: No. Reply directly in the chat in whatever style is comfortable for you.\nCustomer: If I have two unrelated questions, is a blank line between them helpful?\nAgent: Yes. A blank line is a good way to show where one question ends and the next begins.\nCustomer: Do I need to repeat my wording every time I refer to an earlier message?\nAgent: You can refer to an earlier message briefly as long as I can tell which one you mean.\nCustomer: The lamp in order LM-18 arrived with a cracked base.\nAgent: I accepted the damage claim after reviewing the photo you attached.\nAgent: I scheduled a free replacement to ship on Friday.\nAgent: Keep the packaging for carrier inspection. You do not need to return the lamp.",
+      "prompt_tokens": 733,
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "The lamp in order LM-18 arrived with a cracked base.",
+          "turn": "Customer: The lamp in order LM-18 arrived with a cracked base.",
+          "start_token": 664,
+          "end_token_exclusive": 680
+        },
+        {
+          "id": "F2",
+          "fact": "Support accepted the claim after reviewing the attached photo.",
+          "turn": "Agent: I accepted the damage claim after reviewing the photo you attached.",
+          "start_token": 680,
+          "end_token_exclusive": 694
+        },
+        {
+          "id": "F3",
+          "fact": "A free replacement is scheduled to ship Friday.",
+          "turn": "Agent: I scheduled a free replacement to ship on Friday.",
+          "start_token": 694,
+          "end_token_exclusive": 706
+        },
+        {
+          "id": "F4",
+          "fact": "Keep the packaging for inspection. No return is required.",
+          "turn": "Agent: Keep the packaging for carrier inspection. You do not need to return the lamp.",
+          "start_token": 706,
+          "end_token_exclusive": 724
+        }
+      ]
+    },
+    {
+      "case": "damaged_delivery",
+      "variant": "distributed",
+      "prompt": "<|im_start|>user\nSummarize this customer support conversation in at most three sentences. Include the issue, what support verified or did, and any remaining customer actions or deadlines. Use only facts stated in the conversation. Return only the summary.\n\nCustomer: Is it okay if I explain this in a few shorter messages? I find long chat messages harder to read.\nAgent: Yes, use whatever format is comfortable. I can follow shorter messages as they come in.\nCustomer: Can I write in plain language? Some of the labels in the help center are hard to understand.\nAgent: Plain language is fine. If I need you to clarify a term, I'll ask about that term here.\nCustomer: If I notice a typo in a message, should I write a correction separately?\nAgent: Yes. A separate correction is fine, especially if you point to the wording you meant to change.\nCustomer: How do I make it clear which line I'm responding to when there are several messages on the screen?\nAgent: You can quote a few words from the line you mean before writing your reply.\nCustomer: The lamp in order LM-18 arrived with a cracked base.\nCustomer: I might take a moment to read before replying. Is that all right?\nAgent: Take the time you need to read the message. There's no need to reply before you've read it.\nCustomer: Should I paste an entire previous message if I refer back to it?\nAgent: A short quotation is enough if it makes the reference clear. You can leave out the rest.\nCustomer: Can I ask you to explain an abbreviation if one comes up?\nAgent: Of course. Send me the abbreviation and I'll explain what it means in this conversation.\nCustomer: Should I put everything in bullet points, or is a short paragraph okay?\nAgent: Either works. Pick the format that makes the message easiest to read.\nAgent: I accepted the damage claim after reviewing the photo you attached.\nCustomer: Can I ask a follow-up if I don't understand the wording in a reply?\nAgent: Yes. Tell me which part is unclear and I can explain it in more detail.\nCustomer: If I send a message before I finish typing, can I add the rest in the next message?\nAgent: Yes. You can continue in a second message and say that it goes with the previous one.\nCustomer: Should I separate a question and a clarification into different messages?\nAgent: You can keep them together if they're related. Separate messages are fine as well.\nCustomer: Can I put a short quote in quotation marks so it doesn't look like my own wording?\nAgent: Yes. Quotation marks make it clear which words you're quoting and which are yours.\nAgent: I scheduled a free replacement to ship on Friday.\nCustomer: Is it okay to check that I've understood a reply before moving on?\nAgent: Yes. You can say how you understood it and I can clear up any confusion.\nCustomer: Is a formal salutation needed every time I answer?\nAgent: No. Reply directly in the chat in whatever style is comfortable for you.\nCustomer: If I have two unrelated questions, is a blank line between them helpful?\nAgent: Yes. A blank line is a good way to show where one question ends and the next begins.\nCustomer: Do I need to repeat my wording every time I refer to an earlier message?\nAgent: You can refer to an earlier message briefly as long as I can tell which one you mean.\nAgent: Keep the packaging for carrier inspection. You do not need to return the lamp.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "transcript": "Customer: Is it okay if I explain this in a few shorter messages? I find long chat messages harder to read.\nAgent: Yes, use whatever format is comfortable. I can follow shorter messages as they come in.\nCustomer: Can I write in plain language? Some of the labels in the help center are hard to understand.\nAgent: Plain language is fine. If I need you to clarify a term, I'll ask about that term here.\nCustomer: If I notice a typo in a message, should I write a correction separately?\nAgent: Yes. A separate correction is fine, especially if you point to the wording you meant to change.\nCustomer: How do I make it clear which line I'm responding to when there are several messages on the screen?\nAgent: You can quote a few words from the line you mean before writing your reply.\nCustomer: The lamp in order LM-18 arrived with a cracked base.\nCustomer: I might take a moment to read before replying. Is that all right?\nAgent: Take the time you need to read the message. There's no need to reply before you've read it.\nCustomer: Should I paste an entire previous message if I refer back to it?\nAgent: A short quotation is enough if it makes the reference clear. You can leave out the rest.\nCustomer: Can I ask you to explain an abbreviation if one comes up?\nAgent: Of course. Send me the abbreviation and I'll explain what it means in this conversation.\nCustomer: Should I put everything in bullet points, or is a short paragraph okay?\nAgent: Either works. Pick the format that makes the message easiest to read.\nAgent: I accepted the damage claim after reviewing the photo you attached.\nCustomer: Can I ask a follow-up if I don't understand the wording in a reply?\nAgent: Yes. Tell me which part is unclear and I can explain it in more detail.\nCustomer: If I send a message before I finish typing, can I add the rest in the next message?\nAgent: Yes. You can continue in a second message and say that it goes with the previous one.\nCustomer: Should I separate a question and a clarification into different messages?\nAgent: You can keep them together if they're related. Separate messages are fine as well.\nCustomer: Can I put a short quote in quotation marks so it doesn't look like my own wording?\nAgent: Yes. Quotation marks make it clear which words you're quoting and which are yours.\nAgent: I scheduled a free replacement to ship on Friday.\nCustomer: Is it okay to check that I've understood a reply before moving on?\nAgent: Yes. You can say how you understood it and I can clear up any confusion.\nCustomer: Is a formal salutation needed every time I answer?\nAgent: No. Reply directly in the chat in whatever style is comfortable for you.\nCustomer: If I have two unrelated questions, is a blank line between them helpful?\nAgent: Yes. A blank line is a good way to show where one question ends and the next begins.\nCustomer: Do I need to repeat my wording every time I refer to an earlier message?\nAgent: You can refer to an earlier message briefly as long as I can tell which one you mean.\nAgent: Keep the packaging for carrier inspection. You do not need to return the lamp.",
+      "prompt_tokens": 733,
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "The lamp in order LM-18 arrived with a cracked base.",
+          "turn": "Customer: The lamp in order LM-18 arrived with a cracked base.",
+          "start_token": 218,
+          "end_token_exclusive": 234
+        },
+        {
+          "id": "F2",
+          "fact": "Support accepted the claim after reviewing the attached photo.",
+          "turn": "Agent: I accepted the damage claim after reviewing the photo you attached.",
+          "start_token": 381,
+          "end_token_exclusive": 395
+        },
+        {
+          "id": "F3",
+          "fact": "A free replacement is scheduled to ship Friday.",
+          "turn": "Agent: I scheduled a free replacement to ship on Friday.",
+          "start_token": 550,
+          "end_token_exclusive": 562
+        },
+        {
+          "id": "F4",
+          "fact": "Keep the packaging for inspection. No return is required.",
+          "turn": "Agent: Keep the packaging for carrier inspection. You do not need to return the lamp.",
+          "start_token": 706,
+          "end_token_exclusive": 724
+        }
+      ]
+    },
+    {
+      "case": "login_lockout",
+      "variant": "short",
+      "prompt": "<|im_start|>user\nSummarize this customer support conversation in at most three sentences. Include the issue, what support verified or did, and any remaining customer actions or deadlines. Use only facts stated in the conversation. Return only the summary.\n\nCustomer: I lost access to my account after replacing my phone because it had my authenticator.\nAgent: I verified your identity through the recovery process.\nAgent: I revoked the old authenticator and sent a single-use recovery link to your registered email.\nAgent: Use the link within 30 minutes and register a new authenticator after signing in.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "transcript": "Customer: I lost access to my account after replacing my phone because it had my authenticator.\nAgent: I verified your identity through the recovery process.\nAgent: I revoked the old authenticator and sent a single-use recovery link to your registered email.\nAgent: Use the link within 30 minutes and register a new authenticator after signing in.",
+      "prompt_tokens": 126,
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Phone replacement caused an authenticator-related lockout.",
+          "turn": "Customer: I lost access to my account after replacing my phone because it had my authenticator.",
+          "start_token": 47,
+          "end_token_exclusive": 66
+        },
+        {
+          "id": "F2",
+          "fact": "Support verified the customer's identity through recovery.",
+          "turn": "Agent: I verified your identity through the recovery process.",
+          "start_token": 66,
+          "end_token_exclusive": 77
+        },
+        {
+          "id": "F3",
+          "fact": "Support revoked the old authenticator and sent a single-use recovery link to the registered email.",
+          "turn": "Agent: I revoked the old authenticator and sent a single-use recovery link to your registered email.",
+          "start_token": 77,
+          "end_token_exclusive": 97
+        },
+        {
+          "id": "F4",
+          "fact": "Use the link within 30 minutes and register a new authenticator after signing in.",
+          "turn": "Agent: Use the link within 30 minutes and register a new authenticator after signing in.",
+          "start_token": 97,
+          "end_token_exclusive": 117
+        }
+      ]
+    },
+    {
+      "case": "login_lockout",
+      "variant": "prefix",
+      "prompt": "<|im_start|>user\nSummarize this customer support conversation in at most three sentences. Include the issue, what support verified or did, and any remaining customer actions or deadlines. Use only facts stated in the conversation. Return only the summary.\n\nCustomer: Is it okay if I explain this in a few shorter messages? I find long chat messages harder to read.\nAgent: Yes, use whatever format is comfortable. I can follow shorter messages as they come in.\nCustomer: Can I write in plain language? Some of the labels in the help center are hard to understand.\nAgent: Plain language is fine. If I need you to clarify a term, I'll ask about that term here.\nCustomer: If I notice a typo in a message, should I write a correction separately?\nAgent: Yes. A separate correction is fine, especially if you point to the wording you meant to change.\nCustomer: How do I make it clear which line I'm responding to when there are several messages on the screen?\nAgent: You can quote a few words from the line you mean before writing your reply.\nCustomer: I might take a moment to read before replying. Is that all right?\nAgent: Take the time you need to read the message. There's no need to reply before you've read it.\nCustomer: Should I paste an entire previous message if I refer back to it?\nAgent: A short quotation is enough if it makes the reference clear. You can leave out the rest.\nCustomer: Can I ask you to explain an abbreviation if one comes up?\nAgent: Of course. Send me the abbreviation and I'll explain what it means in this conversation.\nCustomer: Should I put everything in bullet points, or is a short paragraph okay?\nAgent: Either works. Pick the format that makes the message easiest to read.\nCustomer: Can I ask a follow-up if I don't understand the wording in a reply?\nAgent: Yes. Tell me which part is unclear and I can explain it in more detail.\nCustomer: If I send a message before I finish typing, can I add the rest in the next message?\nAgent: Yes. You can continue in a second message and say that it goes with the previous one.\nCustomer: Should I separate a question and a clarification into different messages?\nAgent: You can keep them together if they're related. Separate messages are fine as well.\nCustomer: Can I put a short quote in quotation marks so it doesn't look like my own wording?\nAgent: Yes. Quotation marks make it clear which words you're quoting and which are yours.\nCustomer: Is it okay to check that I've understood a reply before moving on?\nAgent: Yes. You can say how you understood it and I can clear up any confusion.\nCustomer: Is a formal salutation needed every time I answer?\nAgent: No. Reply directly in the chat in whatever style is comfortable for you.\nCustomer: If I have two unrelated questions, is a blank line between them helpful?\nAgent: Yes. A blank line is a good way to show where one question ends and the next begins.\nCustomer: Do I need to repeat my wording every time I refer to an earlier message?\nAgent: You can refer to an earlier message briefly as long as I can tell which one you mean.\nCustomer: I lost access to my account after replacing my phone because it had my authenticator.\nAgent: I verified your identity through the recovery process.\nAgent: I revoked the old authenticator and sent a single-use recovery link to your registered email.\nAgent: Use the link within 30 minutes and register a new authenticator after signing in.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "transcript": "Customer: Is it okay if I explain this in a few shorter messages? I find long chat messages harder to read.\nAgent: Yes, use whatever format is comfortable. I can follow shorter messages as they come in.\nCustomer: Can I write in plain language? Some of the labels in the help center are hard to understand.\nAgent: Plain language is fine. If I need you to clarify a term, I'll ask about that term here.\nCustomer: If I notice a typo in a message, should I write a correction separately?\nAgent: Yes. A separate correction is fine, especially if you point to the wording you meant to change.\nCustomer: How do I make it clear which line I'm responding to when there are several messages on the screen?\nAgent: You can quote a few words from the line you mean before writing your reply.\nCustomer: I might take a moment to read before replying. Is that all right?\nAgent: Take the time you need to read the message. There's no need to reply before you've read it.\nCustomer: Should I paste an entire previous message if I refer back to it?\nAgent: A short quotation is enough if it makes the reference clear. You can leave out the rest.\nCustomer: Can I ask you to explain an abbreviation if one comes up?\nAgent: Of course. Send me the abbreviation and I'll explain what it means in this conversation.\nCustomer: Should I put everything in bullet points, or is a short paragraph okay?\nAgent: Either works. Pick the format that makes the message easiest to read.\nCustomer: Can I ask a follow-up if I don't understand the wording in a reply?\nAgent: Yes. Tell me which part is unclear and I can explain it in more detail.\nCustomer: If I send a message before I finish typing, can I add the rest in the next message?\nAgent: Yes. You can continue in a second message and say that it goes with the previous one.\nCustomer: Should I separate a question and a clarification into different messages?\nAgent: You can keep them together if they're related. Separate messages are fine as well.\nCustomer: Can I put a short quote in quotation marks so it doesn't look like my own wording?\nAgent: Yes. Quotation marks make it clear which words you're quoting and which are yours.\nCustomer: Is it okay to check that I've understood a reply before moving on?\nAgent: Yes. You can say how you understood it and I can clear up any confusion.\nCustomer: Is a formal salutation needed every time I answer?\nAgent: No. Reply directly in the chat in whatever style is comfortable for you.\nCustomer: If I have two unrelated questions, is a blank line between them helpful?\nAgent: Yes. A blank line is a good way to show where one question ends and the next begins.\nCustomer: Do I need to repeat my wording every time I refer to an earlier message?\nAgent: You can refer to an earlier message briefly as long as I can tell which one you mean.\nCustomer: I lost access to my account after replacing my phone because it had my authenticator.\nAgent: I verified your identity through the recovery process.\nAgent: I revoked the old authenticator and sent a single-use recovery link to your registered email.\nAgent: Use the link within 30 minutes and register a new authenticator after signing in.",
+      "prompt_tokens": 743,
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Phone replacement caused an authenticator-related lockout.",
+          "turn": "Customer: I lost access to my account after replacing my phone because it had my authenticator.",
+          "start_token": 664,
+          "end_token_exclusive": 683
+        },
+        {
+          "id": "F2",
+          "fact": "Support verified the customer's identity through recovery.",
+          "turn": "Agent: I verified your identity through the recovery process.",
+          "start_token": 683,
+          "end_token_exclusive": 694
+        },
+        {
+          "id": "F3",
+          "fact": "Support revoked the old authenticator and sent a single-use recovery link to the registered email.",
+          "turn": "Agent: I revoked the old authenticator and sent a single-use recovery link to your registered email.",
+          "start_token": 694,
+          "end_token_exclusive": 714
+        },
+        {
+          "id": "F4",
+          "fact": "Use the link within 30 minutes and register a new authenticator after signing in.",
+          "turn": "Agent: Use the link within 30 minutes and register a new authenticator after signing in.",
+          "start_token": 714,
+          "end_token_exclusive": 734
+        }
+      ]
+    },
+    {
+      "case": "login_lockout",
+      "variant": "distributed",
+      "prompt": "<|im_start|>user\nSummarize this customer support conversation in at most three sentences. Include the issue, what support verified or did, and any remaining customer actions or deadlines. Use only facts stated in the conversation. Return only the summary.\n\nCustomer: Is it okay if I explain this in a few shorter messages? I find long chat messages harder to read.\nAgent: Yes, use whatever format is comfortable. I can follow shorter messages as they come in.\nCustomer: Can I write in plain language? Some of the labels in the help center are hard to understand.\nAgent: Plain language is fine. If I need you to clarify a term, I'll ask about that term here.\nCustomer: If I notice a typo in a message, should I write a correction separately?\nAgent: Yes. A separate correction is fine, especially if you point to the wording you meant to change.\nCustomer: How do I make it clear which line I'm responding to when there are several messages on the screen?\nAgent: You can quote a few words from the line you mean before writing your reply.\nCustomer: I lost access to my account after replacing my phone because it had my authenticator.\nCustomer: I might take a moment to read before replying. Is that all right?\nAgent: Take the time you need to read the message. There's no need to reply before you've read it.\nCustomer: Should I paste an entire previous message if I refer back to it?\nAgent: A short quotation is enough if it makes the reference clear. You can leave out the rest.\nCustomer: Can I ask you to explain an abbreviation if one comes up?\nAgent: Of course. Send me the abbreviation and I'll explain what it means in this conversation.\nCustomer: Should I put everything in bullet points, or is a short paragraph okay?\nAgent: Either works. Pick the format that makes the message easiest to read.\nAgent: I verified your identity through the recovery process.\nCustomer: Can I ask a follow-up if I don't understand the wording in a reply?\nAgent: Yes. Tell me which part is unclear and I can explain it in more detail.\nCustomer: If I send a message before I finish typing, can I add the rest in the next message?\nAgent: Yes. You can continue in a second message and say that it goes with the previous one.\nCustomer: Should I separate a question and a clarification into different messages?\nAgent: You can keep them together if they're related. Separate messages are fine as well.\nCustomer: Can I put a short quote in quotation marks so it doesn't look like my own wording?\nAgent: Yes. Quotation marks make it clear which words you're quoting and which are yours.\nAgent: I revoked the old authenticator and sent a single-use recovery link to your registered email.\nCustomer: Is it okay to check that I've understood a reply before moving on?\nAgent: Yes. You can say how you understood it and I can clear up any confusion.\nCustomer: Is a formal salutation needed every time I answer?\nAgent: No. Reply directly in the chat in whatever style is comfortable for you.\nCustomer: If I have two unrelated questions, is a blank line between them helpful?\nAgent: Yes. A blank line is a good way to show where one question ends and the next begins.\nCustomer: Do I need to repeat my wording every time I refer to an earlier message?\nAgent: You can refer to an earlier message briefly as long as I can tell which one you mean.\nAgent: Use the link within 30 minutes and register a new authenticator after signing in.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "transcript": "Customer: Is it okay if I explain this in a few shorter messages? I find long chat messages harder to read.\nAgent: Yes, use whatever format is comfortable. I can follow shorter messages as they come in.\nCustomer: Can I write in plain language? Some of the labels in the help center are hard to understand.\nAgent: Plain language is fine. If I need you to clarify a term, I'll ask about that term here.\nCustomer: If I notice a typo in a message, should I write a correction separately?\nAgent: Yes. A separate correction is fine, especially if you point to the wording you meant to change.\nCustomer: How do I make it clear which line I'm responding to when there are several messages on the screen?\nAgent: You can quote a few words from the line you mean before writing your reply.\nCustomer: I lost access to my account after replacing my phone because it had my authenticator.\nCustomer: I might take a moment to read before replying. Is that all right?\nAgent: Take the time you need to read the message. There's no need to reply before you've read it.\nCustomer: Should I paste an entire previous message if I refer back to it?\nAgent: A short quotation is enough if it makes the reference clear. You can leave out the rest.\nCustomer: Can I ask you to explain an abbreviation if one comes up?\nAgent: Of course. Send me the abbreviation and I'll explain what it means in this conversation.\nCustomer: Should I put everything in bullet points, or is a short paragraph okay?\nAgent: Either works. Pick the format that makes the message easiest to read.\nAgent: I verified your identity through the recovery process.\nCustomer: Can I ask a follow-up if I don't understand the wording in a reply?\nAgent: Yes. Tell me which part is unclear and I can explain it in more detail.\nCustomer: If I send a message before I finish typing, can I add the rest in the next message?\nAgent: Yes. You can continue in a second message and say that it goes with the previous one.\nCustomer: Should I separate a question and a clarification into different messages?\nAgent: You can keep them together if they're related. Separate messages are fine as well.\nCustomer: Can I put a short quote in quotation marks so it doesn't look like my own wording?\nAgent: Yes. Quotation marks make it clear which words you're quoting and which are yours.\nAgent: I revoked the old authenticator and sent a single-use recovery link to your registered email.\nCustomer: Is it okay to check that I've understood a reply before moving on?\nAgent: Yes. You can say how you understood it and I can clear up any confusion.\nCustomer: Is a formal salutation needed every time I answer?\nAgent: No. Reply directly in the chat in whatever style is comfortable for you.\nCustomer: If I have two unrelated questions, is a blank line between them helpful?\nAgent: Yes. A blank line is a good way to show where one question ends and the next begins.\nCustomer: Do I need to repeat my wording every time I refer to an earlier message?\nAgent: You can refer to an earlier message briefly as long as I can tell which one you mean.\nAgent: Use the link within 30 minutes and register a new authenticator after signing in.",
+      "prompt_tokens": 743,
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Phone replacement caused an authenticator-related lockout.",
+          "turn": "Customer: I lost access to my account after replacing my phone because it had my authenticator.",
+          "start_token": 218,
+          "end_token_exclusive": 237
+        },
+        {
+          "id": "F2",
+          "fact": "Support verified the customer's identity through recovery.",
+          "turn": "Agent: I verified your identity through the recovery process.",
+          "start_token": 384,
+          "end_token_exclusive": 395
+        },
+        {
+          "id": "F3",
+          "fact": "Support revoked the old authenticator and sent a single-use recovery link to the registered email.",
+          "turn": "Agent: I revoked the old authenticator and sent a single-use recovery link to your registered email.",
+          "start_token": 550,
+          "end_token_exclusive": 570
+        },
+        {
+          "id": "F4",
+          "fact": "Use the link within 30 minutes and register a new authenticator after signing in.",
+          "turn": "Agent: Use the link within 30 minutes and register a new authenticator after signing in.",
+          "start_token": 714,
+          "end_token_exclusive": 734
+        }
+      ]
+    },
+    {
+      "case": "subscription_cancel",
+      "variant": "short",
+      "prompt": "<|im_start|>user\nSummarize this customer support conversation in at most three sentences. Include the issue, what support verified or did, and any remaining customer actions or deadlines. Use only facts stated in the conversation. Return only the summary.\n\nCustomer: I asked to cancel my annual subscription before it renews on June 26.\nAgent: I turned off automatic renewal. Access continues through June 25.\nAgent: The pending renewal charge was voided. Because it never settled, there is no refund to wait for.\nAgent: Download any invoices you need before access ends. No further cancellation steps are required.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "transcript": "Customer: I asked to cancel my annual subscription before it renews on June 26.\nAgent: I turned off automatic renewal. Access continues through June 25.\nAgent: The pending renewal charge was voided. Because it never settled, there is no refund to wait for.\nAgent: Download any invoices you need before access ends. No further cancellation steps are required.",
+      "prompt_tokens": 132,
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "The customer asked to cancel before the June 26 renewal.",
+          "turn": "Customer: I asked to cancel my annual subscription before it renews on June 26.",
+          "start_token": 47,
+          "end_token_exclusive": 66
+        },
+        {
+          "id": "F2",
+          "fact": "Automatic renewal was disabled and access continues through June 25.",
+          "turn": "Agent: I turned off automatic renewal. Access continues through June 25.",
+          "start_token": 66,
+          "end_token_exclusive": 82
+        },
+        {
+          "id": "F3",
+          "fact": "The pending renewal charge was voided and no refund is due.",
+          "turn": "Agent: The pending renewal charge was voided. Because it never settled, there is no refund to wait for.",
+          "start_token": 82,
+          "end_token_exclusive": 105
+        },
+        {
+          "id": "F4",
+          "fact": "Download needed invoices before access ends. No further cancellation steps are required.",
+          "turn": "Agent: Download any invoices you need before access ends. No further cancellation steps are required.",
+          "start_token": 105,
+          "end_token_exclusive": 123
+        }
+      ]
+    },
+    {
+      "case": "subscription_cancel",
+      "variant": "prefix",
+      "prompt": "<|im_start|>user\nSummarize this customer support conversation in at most three sentences. Include the issue, what support verified or did, and any remaining customer actions or deadlines. Use only facts stated in the conversation. Return only the summary.\n\nCustomer: Is it okay if I explain this in a few shorter messages? I find long chat messages harder to read.\nAgent: Yes, use whatever format is comfortable. I can follow shorter messages as they come in.\nCustomer: Can I write in plain language? Some of the labels in the help center are hard to understand.\nAgent: Plain language is fine. If I need you to clarify a term, I'll ask about that term here.\nCustomer: If I notice a typo in a message, should I write a correction separately?\nAgent: Yes. A separate correction is fine, especially if you point to the wording you meant to change.\nCustomer: How do I make it clear which line I'm responding to when there are several messages on the screen?\nAgent: You can quote a few words from the line you mean before writing your reply.\nCustomer: I might take a moment to read before replying. Is that all right?\nAgent: Take the time you need to read the message. There's no need to reply before you've read it.\nCustomer: Should I paste an entire previous message if I refer back to it?\nAgent: A short quotation is enough if it makes the reference clear. You can leave out the rest.\nCustomer: Can I ask you to explain an abbreviation if one comes up?\nAgent: Of course. Send me the abbreviation and I'll explain what it means in this conversation.\nCustomer: Should I put everything in bullet points, or is a short paragraph okay?\nAgent: Either works. Pick the format that makes the message easiest to read.\nCustomer: Can I ask a follow-up if I don't understand the wording in a reply?\nAgent: Yes. Tell me which part is unclear and I can explain it in more detail.\nCustomer: If I send a message before I finish typing, can I add the rest in the next message?\nAgent: Yes. You can continue in a second message and say that it goes with the previous one.\nCustomer: Should I separate a question and a clarification into different messages?\nAgent: You can keep them together if they're related. Separate messages are fine as well.\nCustomer: Can I put a short quote in quotation marks so it doesn't look like my own wording?\nAgent: Yes. Quotation marks make it clear which words you're quoting and which are yours.\nCustomer: Is it okay to check that I've understood a reply before moving on?\nAgent: Yes. You can say how you understood it and I can clear up any confusion.\nCustomer: Is a formal salutation needed every time I answer?\nAgent: No. Reply directly in the chat in whatever style is comfortable for you.\nCustomer: If I have two unrelated questions, is a blank line between them helpful?\nAgent: Yes. A blank line is a good way to show where one question ends and the next begins.\nCustomer: Do I need to repeat my wording every time I refer to an earlier message?\nAgent: You can refer to an earlier message briefly as long as I can tell which one you mean.\nCustomer: I asked to cancel my annual subscription before it renews on June 26.\nAgent: I turned off automatic renewal. Access continues through June 25.\nAgent: The pending renewal charge was voided. Because it never settled, there is no refund to wait for.\nAgent: Download any invoices you need before access ends. No further cancellation steps are required.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "transcript": "Customer: Is it okay if I explain this in a few shorter messages? I find long chat messages harder to read.\nAgent: Yes, use whatever format is comfortable. I can follow shorter messages as they come in.\nCustomer: Can I write in plain language? Some of the labels in the help center are hard to understand.\nAgent: Plain language is fine. If I need you to clarify a term, I'll ask about that term here.\nCustomer: If I notice a typo in a message, should I write a correction separately?\nAgent: Yes. A separate correction is fine, especially if you point to the wording you meant to change.\nCustomer: How do I make it clear which line I'm responding to when there are several messages on the screen?\nAgent: You can quote a few words from the line you mean before writing your reply.\nCustomer: I might take a moment to read before replying. Is that all right?\nAgent: Take the time you need to read the message. There's no need to reply before you've read it.\nCustomer: Should I paste an entire previous message if I refer back to it?\nAgent: A short quotation is enough if it makes the reference clear. You can leave out the rest.\nCustomer: Can I ask you to explain an abbreviation if one comes up?\nAgent: Of course. Send me the abbreviation and I'll explain what it means in this conversation.\nCustomer: Should I put everything in bullet points, or is a short paragraph okay?\nAgent: Either works. Pick the format that makes the message easiest to read.\nCustomer: Can I ask a follow-up if I don't understand the wording in a reply?\nAgent: Yes. Tell me which part is unclear and I can explain it in more detail.\nCustomer: If I send a message before I finish typing, can I add the rest in the next message?\nAgent: Yes. You can continue in a second message and say that it goes with the previous one.\nCustomer: Should I separate a question and a clarification into different messages?\nAgent: You can keep them together if they're related. Separate messages are fine as well.\nCustomer: Can I put a short quote in quotation marks so it doesn't look like my own wording?\nAgent: Yes. Quotation marks make it clear which words you're quoting and which are yours.\nCustomer: Is it okay to check that I've understood a reply before moving on?\nAgent: Yes. You can say how you understood it and I can clear up any confusion.\nCustomer: Is a formal salutation needed every time I answer?\nAgent: No. Reply directly in the chat in whatever style is comfortable for you.\nCustomer: If I have two unrelated questions, is a blank line between them helpful?\nAgent: Yes. A blank line is a good way to show where one question ends and the next begins.\nCustomer: Do I need to repeat my wording every time I refer to an earlier message?\nAgent: You can refer to an earlier message briefly as long as I can tell which one you mean.\nCustomer: I asked to cancel my annual subscription before it renews on June 26.\nAgent: I turned off automatic renewal. Access continues through June 25.\nAgent: The pending renewal charge was voided. Because it never settled, there is no refund to wait for.\nAgent: Download any invoices you need before access ends. No further cancellation steps are required.",
+      "prompt_tokens": 749,
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "The customer asked to cancel before the June 26 renewal.",
+          "turn": "Customer: I asked to cancel my annual subscription before it renews on June 26.",
+          "start_token": 664,
+          "end_token_exclusive": 683
+        },
+        {
+          "id": "F2",
+          "fact": "Automatic renewal was disabled and access continues through June 25.",
+          "turn": "Agent: I turned off automatic renewal. Access continues through June 25.",
+          "start_token": 683,
+          "end_token_exclusive": 699
+        },
+        {
+          "id": "F3",
+          "fact": "The pending renewal charge was voided and no refund is due.",
+          "turn": "Agent: The pending renewal charge was voided. Because it never settled, there is no refund to wait for.",
+          "start_token": 699,
+          "end_token_exclusive": 722
+        },
+        {
+          "id": "F4",
+          "fact": "Download needed invoices before access ends. No further cancellation steps are required.",
+          "turn": "Agent: Download any invoices you need before access ends. No further cancellation steps are required.",
+          "start_token": 722,
+          "end_token_exclusive": 740
+        }
+      ]
+    },
+    {
+      "case": "subscription_cancel",
+      "variant": "distributed",
+      "prompt": "<|im_start|>user\nSummarize this customer support conversation in at most three sentences. Include the issue, what support verified or did, and any remaining customer actions or deadlines. Use only facts stated in the conversation. Return only the summary.\n\nCustomer: Is it okay if I explain this in a few shorter messages? I find long chat messages harder to read.\nAgent: Yes, use whatever format is comfortable. I can follow shorter messages as they come in.\nCustomer: Can I write in plain language? Some of the labels in the help center are hard to understand.\nAgent: Plain language is fine. If I need you to clarify a term, I'll ask about that term here.\nCustomer: If I notice a typo in a message, should I write a correction separately?\nAgent: Yes. A separate correction is fine, especially if you point to the wording you meant to change.\nCustomer: How do I make it clear which line I'm responding to when there are several messages on the screen?\nAgent: You can quote a few words from the line you mean before writing your reply.\nCustomer: I asked to cancel my annual subscription before it renews on June 26.\nCustomer: I might take a moment to read before replying. Is that all right?\nAgent: Take the time you need to read the message. There's no need to reply before you've read it.\nCustomer: Should I paste an entire previous message if I refer back to it?\nAgent: A short quotation is enough if it makes the reference clear. You can leave out the rest.\nCustomer: Can I ask you to explain an abbreviation if one comes up?\nAgent: Of course. Send me the abbreviation and I'll explain what it means in this conversation.\nCustomer: Should I put everything in bullet points, or is a short paragraph okay?\nAgent: Either works. Pick the format that makes the message easiest to read.\nAgent: I turned off automatic renewal. Access continues through June 25.\nCustomer: Can I ask a follow-up if I don't understand the wording in a reply?\nAgent: Yes. Tell me which part is unclear and I can explain it in more detail.\nCustomer: If I send a message before I finish typing, can I add the rest in the next message?\nAgent: Yes. You can continue in a second message and say that it goes with the previous one.\nCustomer: Should I separate a question and a clarification into different messages?\nAgent: You can keep them together if they're related. Separate messages are fine as well.\nCustomer: Can I put a short quote in quotation marks so it doesn't look like my own wording?\nAgent: Yes. Quotation marks make it clear which words you're quoting and which are yours.\nAgent: The pending renewal charge was voided. Because it never settled, there is no refund to wait for.\nCustomer: Is it okay to check that I've understood a reply before moving on?\nAgent: Yes. You can say how you understood it and I can clear up any confusion.\nCustomer: Is a formal salutation needed every time I answer?\nAgent: No. Reply directly in the chat in whatever style is comfortable for you.\nCustomer: If I have two unrelated questions, is a blank line between them helpful?\nAgent: Yes. A blank line is a good way to show where one question ends and the next begins.\nCustomer: Do I need to repeat my wording every time I refer to an earlier message?\nAgent: You can refer to an earlier message briefly as long as I can tell which one you mean.\nAgent: Download any invoices you need before access ends. No further cancellation steps are required.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+      "transcript": "Customer: Is it okay if I explain this in a few shorter messages? I find long chat messages harder to read.\nAgent: Yes, use whatever format is comfortable. I can follow shorter messages as they come in.\nCustomer: Can I write in plain language? Some of the labels in the help center are hard to understand.\nAgent: Plain language is fine. If I need you to clarify a term, I'll ask about that term here.\nCustomer: If I notice a typo in a message, should I write a correction separately?\nAgent: Yes. A separate correction is fine, especially if you point to the wording you meant to change.\nCustomer: How do I make it clear which line I'm responding to when there are several messages on the screen?\nAgent: You can quote a few words from the line you mean before writing your reply.\nCustomer: I asked to cancel my annual subscription before it renews on June 26.\nCustomer: I might take a moment to read before replying. Is that all right?\nAgent: Take the time you need to read the message. There's no need to reply before you've read it.\nCustomer: Should I paste an entire previous message if I refer back to it?\nAgent: A short quotation is enough if it makes the reference clear. You can leave out the rest.\nCustomer: Can I ask you to explain an abbreviation if one comes up?\nAgent: Of course. Send me the abbreviation and I'll explain what it means in this conversation.\nCustomer: Should I put everything in bullet points, or is a short paragraph okay?\nAgent: Either works. Pick the format that makes the message easiest to read.\nAgent: I turned off automatic renewal. Access continues through June 25.\nCustomer: Can I ask a follow-up if I don't understand the wording in a reply?\nAgent: Yes. Tell me which part is unclear and I can explain it in more detail.\nCustomer: If I send a message before I finish typing, can I add the rest in the next message?\nAgent: Yes. You can continue in a second message and say that it goes with the previous one.\nCustomer: Should I separate a question and a clarification into different messages?\nAgent: You can keep them together if they're related. Separate messages are fine as well.\nCustomer: Can I put a short quote in quotation marks so it doesn't look like my own wording?\nAgent: Yes. Quotation marks make it clear which words you're quoting and which are yours.\nAgent: The pending renewal charge was voided. Because it never settled, there is no refund to wait for.\nCustomer: Is it okay to check that I've understood a reply before moving on?\nAgent: Yes. You can say how you understood it and I can clear up any confusion.\nCustomer: Is a formal salutation needed every time I answer?\nAgent: No. Reply directly in the chat in whatever style is comfortable for you.\nCustomer: If I have two unrelated questions, is a blank line between them helpful?\nAgent: Yes. A blank line is a good way to show where one question ends and the next begins.\nCustomer: Do I need to repeat my wording every time I refer to an earlier message?\nAgent: You can refer to an earlier message briefly as long as I can tell which one you mean.\nAgent: Download any invoices you need before access ends. No further cancellation steps are required.",
+      "prompt_tokens": 749,
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "The customer asked to cancel before the June 26 renewal.",
+          "turn": "Customer: I asked to cancel my annual subscription before it renews on June 26.",
+          "start_token": 218,
+          "end_token_exclusive": 237
+        },
+        {
+          "id": "F2",
+          "fact": "Automatic renewal was disabled and access continues through June 25.",
+          "turn": "Agent: I turned off automatic renewal. Access continues through June 25.",
+          "start_token": 384,
+          "end_token_exclusive": 400
+        },
+        {
+          "id": "F3",
+          "fact": "The pending renewal charge was voided and no refund is due.",
+          "turn": "Agent: The pending renewal charge was voided. Because it never settled, there is no refund to wait for.",
+          "start_token": 555,
+          "end_token_exclusive": 578
+        },
+        {
+          "id": "F4",
+          "fact": "Download needed invoices before access ends. No further cancellation steps are required.",
+          "turn": "Agent: Download any invoices you need before access ends. No further cancellation steps are required.",
+          "start_token": 722,
+          "end_token_exclusive": 740
+        }
+      ]
+    }
+  ]
+}
