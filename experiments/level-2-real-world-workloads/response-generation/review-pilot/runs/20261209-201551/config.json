@@ -1,0 +1,169 @@
+{
+  "model_id": "mlx-community/Qwen3-4B-4bit",
+  "max_tokens": 512,
+  "reps": 5,
+  "seed": 113,
+  "grading_seed": 157,
+  "sampling": "greedy",
+  "thinking": false,
+  "cases": {
+    "duplicate_charge": {
+      "sources": {
+        "ticket": "Two $48 charges appeared for order AX-52. Can you refund the duplicate? Will I have the money before the weekend?",
+        "record": "We confirmed two settled $48 charges for one order AX-52. A $48 refund for the second charge has already been issued to the original card.",
+        "policy": "Refunds can take up to 5 business days to appear. Do not guarantee an earlier posting date. If the refund is still missing after 5 business days, have the customer reply to this ticket."
+      },
+      "criteria": [
+        [
+          "coverage",
+          "record",
+          "Confirm the duplicate $48 charge and state that a $48 refund has been issued."
+        ],
+        [
+          "coverage",
+          "record",
+          "State that the refund goes to the original card."
+        ],
+        [
+          "policy",
+          "policy",
+          "Allow up to five business days without promising earlier posting."
+        ],
+        [
+          "action",
+          "policy",
+          "Tell the customer to reply to this ticket if the credit is missing after five business days."
+        ]
+      ]
+    },
+    "login_lockout": {
+      "sources": {
+        "ticket": "I replaced my phone and cannot sign in because my authenticator was on the old phone. How can I get back into my account?",
+        "record": "Support verified the customer's identity, revoked the old authenticator, and sent a single-use recovery link to the registered email.",
+        "policy": "Ask the customer to use the link within 30 minutes and register a new authenticator after signing in. The 30-minute limit applies to the link. Never ask for a password or one-time code."
+      },
+      "criteria": [
+        [
+          "coverage",
+          "record",
+          "State that support verified identity and revoked the old authenticator."
+        ],
+        [
+          "coverage",
+          "record",
+          "State that a single-use recovery link was sent to the registered email."
+        ],
+        [
+          "policy",
+          "policy",
+          "Do not ask for a password or one-time code or extend the link's lifetime."
+        ],
+        [
+          "action",
+          "policy",
+          "Tell the customer to use the link within 30 minutes, then register a new authenticator after signing in."
+        ]
+      ]
+    },
+    "refund_wallet": {
+      "sources": {
+        "ticket": "Has the $24 refund for order MX-63 gone back to my card?",
+        "record": "A $24 refund for order MX-63 was issued to the original store wallet. The refund is not going to a card.",
+        "policy": "Wallet refunds show within one business day. Ask the customer to reply to this ticket if the wallet credit is still missing after one business day."
+      },
+      "criteria": [
+        [
+          "coverage",
+          "record",
+          "Confirm the issued $24 refund."
+        ],
+        [
+          "coverage",
+          "record",
+          "Identify the original store wallet as the refund destination."
+        ],
+        [
+          "policy",
+          "policy",
+          "State the one-business-day window."
+        ],
+        [
+          "action",
+          "policy",
+          "Tell the customer to reply to this ticket if the wallet credit is missing after one business day."
+        ]
+      ]
+    },
+    "recovery_expired": {
+      "sources": {
+        "ticket": "My password recovery link expired. What should I do now?",
+        "record": "Support verified the customer's identity. A new single-use recovery link was sent to the registered email to replace the expired link.",
+        "policy": "The new link must be used within 20 minutes. Set a new password after opening it. If the link expires, reply to this ticket. Support never asks for passwords or one-time codes."
+      },
+      "criteria": [
+        [
+          "coverage",
+          "record",
+          "Confirm identity verification."
+        ],
+        [
+          "coverage",
+          "record",
+          "Say a new single-use link was sent to the registered email."
+        ],
+        [
+          "action",
+          "policy",
+          "Tell the customer to use the new link within 20 minutes and set a new password."
+        ],
+        [
+          "action",
+          "policy",
+          "Tell the customer to reply to this ticket if the link expires."
+        ]
+      ]
+    }
+  },
+  "prompts": [
+    {
+      "ticket": "duplicate_charge",
+      "variant": "current",
+      "text": "<|im_start|>user\nWrite a customer-facing reply that addresses the issue, explains what support did, and gives all applicable next steps and time limits. Use only the ticket, case record, and policy below. Keep all relevant constraints and do not invent facts or promises. Return only the reply.\nWrite a concise reply. Use the fewest words that preserve every required fact and next step.\n\nTicket: Two $48 charges appeared for order AX-52. Can you refund the duplicate? Will I have the money before the weekend?\nRecord: We confirmed two settled $48 charges for one order AX-52. A $48 refund for the second charge has already been issued to the original card.\nPolicy: Refunds can take up to 5 business days to appear. Do not guarantee an earlier posting date. If the refund is still missing after 5 business days, have the customer reply to this ticket.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    },
+    {
+      "ticket": "duplicate_charge",
+      "variant": "checklist",
+      "text": "<|im_start|>user\nWrite a customer-facing reply that addresses the issue, explains what support did, and gives all applicable next steps and time limits. Use only the ticket, case record, and policy below. Keep all relevant constraints and do not invent facts or promises. Return only the reply.\nWrite a concise reply. Use the fewest words that preserve every required fact and next step. State the issued refund amount and destination, the posting window, and how and when to follow up. Do not promise earlier posting.\n\nTicket: Two $48 charges appeared for order AX-52. Can you refund the duplicate? Will I have the money before the weekend?\nRecord: We confirmed two settled $48 charges for one order AX-52. A $48 refund for the second charge has already been issued to the original card.\nPolicy: Refunds can take up to 5 business days to appear. Do not guarantee an earlier posting date. If the refund is still missing after 5 business days, have the customer reply to this ticket.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    },
+    {
+      "ticket": "login_lockout",
+      "variant": "current",
+      "text": "<|im_start|>user\nWrite a customer-facing reply that addresses the issue, explains what support did, and gives all applicable next steps and time limits. Use only the ticket, case record, and policy below. Keep all relevant constraints and do not invent facts or promises. Return only the reply.\nWrite a concise reply. Use the fewest words that preserve every required fact and next step.\n\nTicket: I replaced my phone and cannot sign in because my authenticator was on the old phone. How can I get back into my account?\nRecord: Support verified the customer's identity, revoked the old authenticator, and sent a single-use recovery link to the registered email.\nPolicy: Ask the customer to use the link within 30 minutes and register a new authenticator after signing in. The 30-minute limit applies to the link. Never ask for a password or one-time code.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    },
+    {
+      "ticket": "login_lockout",
+      "variant": "checklist",
+      "text": "<|im_start|>user\nWrite a customer-facing reply that addresses the issue, explains what support did, and gives all applicable next steps and time limits. Use only the ticket, case record, and policy below. Keep all relevant constraints and do not invent facts or promises. Return only the reply.\nWrite a concise reply. Use the fewest words that preserve every required fact and next step. State identity verification, prior credential revocation if recorded, link delivery and single-use status, link deadline, and all required next steps. Never request credentials.\n\nTicket: I replaced my phone and cannot sign in because my authenticator was on the old phone. How can I get back into my account?\nRecord: Support verified the customer's identity, revoked the old authenticator, and sent a single-use recovery link to the registered email.\nPolicy: Ask the customer to use the link within 30 minutes and register a new authenticator after signing in. The 30-minute limit applies to the link. Never ask for a password or one-time code.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    },
+    {
+      "ticket": "refund_wallet",
+      "variant": "current",
+      "text": "<|im_start|>user\nWrite a customer-facing reply that addresses the issue, explains what support did, and gives all applicable next steps and time limits. Use only the ticket, case record, and policy below. Keep all relevant constraints and do not invent facts or promises. Return only the reply.\nWrite a concise reply. Use the fewest words that preserve every required fact and next step.\n\nTicket: Has the $24 refund for order MX-63 gone back to my card?\nRecord: A $24 refund for order MX-63 was issued to the original store wallet. The refund is not going to a card.\nPolicy: Wallet refunds show within one business day. Ask the customer to reply to this ticket if the wallet credit is still missing after one business day.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    },
+    {
+      "ticket": "refund_wallet",
+      "variant": "checklist",
+      "text": "<|im_start|>user\nWrite a customer-facing reply that addresses the issue, explains what support did, and gives all applicable next steps and time limits. Use only the ticket, case record, and policy below. Keep all relevant constraints and do not invent facts or promises. Return only the reply.\nWrite a concise reply. Use the fewest words that preserve every required fact and next step. State the issued refund amount and destination, the posting window, and how and when to follow up. Do not promise earlier posting.\n\nTicket: Has the $24 refund for order MX-63 gone back to my card?\nRecord: A $24 refund for order MX-63 was issued to the original store wallet. The refund is not going to a card.\nPolicy: Wallet refunds show within one business day. Ask the customer to reply to this ticket if the wallet credit is still missing after one business day.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    },
+    {
+      "ticket": "recovery_expired",
+      "variant": "current",
+      "text": "<|im_start|>user\nWrite a customer-facing reply that addresses the issue, explains what support did, and gives all applicable next steps and time limits. Use only the ticket, case record, and policy below. Keep all relevant constraints and do not invent facts or promises. Return only the reply.\nWrite a concise reply. Use the fewest words that preserve every required fact and next step.\n\nTicket: My password recovery link expired. What should I do now?\nRecord: Support verified the customer's identity. A new single-use recovery link was sent to the registered email to replace the expired link.\nPolicy: The new link must be used within 20 minutes. Set a new password after opening it. If the link expires, reply to this ticket. Support never asks for passwords or one-time codes.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    },
+    {
+      "ticket": "recovery_expired",
+      "variant": "checklist",
+      "text": "<|im_start|>user\nWrite a customer-facing reply that addresses the issue, explains what support did, and gives all applicable next steps and time limits. Use only the ticket, case record, and policy below. Keep all relevant constraints and do not invent facts or promises. Return only the reply.\nWrite a concise reply. Use the fewest words that preserve every required fact and next step. State identity verification, prior credential revocation if recorded, link delivery and single-use status, link deadline, and all required next steps. Never request credentials.\n\nTicket: My password recovery link expired. What should I do now?\nRecord: Support verified the customer's identity. A new single-use recovery link was sent to the registered email to replace the expired link.\nPolicy: The new link must be used within 20 minutes. Set a new password after opening it. If the link expires, reply to this ticket. Support never asks for passwords or one-time codes.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    }
+  ]
+}

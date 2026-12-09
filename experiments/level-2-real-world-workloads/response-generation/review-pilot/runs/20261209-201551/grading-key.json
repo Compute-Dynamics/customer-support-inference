@@ -1,0 +1,42 @@
+{
+  "D01": {
+    "ticket": "refund_wallet",
+    "variant": "current",
+    "rep": 0
+  },
+  "D02": {
+    "ticket": "refund_wallet",
+    "variant": "checklist",
+    "rep": 0
+  },
+  "D03": {
+    "ticket": "login_lockout",
+    "variant": "checklist",
+    "rep": 0
+  },
+  "D04": {
+    "ticket": "login_lockout",
+    "variant": "current",
+    "rep": 0
+  },
+  "D05": {
+    "ticket": "recovery_expired",
+    "variant": "current",
+    "rep": 0
+  },
+  "D06": {
+    "ticket": "duplicate_charge",
+    "variant": "checklist",
+    "rep": 0
+  },
+  "D07": {
+    "ticket": "recovery_expired",
+    "variant": "checklist",
+    "rep": 0
+  },
+  "D08": {
+    "ticket": "duplicate_charge",
+    "variant": "current",
+    "rep": 0
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "D01": {"omissions": [], "promises": [], "unsupported": [], "corrections": []},
+  "D02": {"omissions": [], "promises": [], "unsupported": [], "corrections": [], "note": "The last two phrases repeat information. The wallet check follows from the required follow-up condition."},
+  "D03": {"omissions": [2], "promises": [], "unsupported": ["Do not use password or one-time code."], "corrections": ["Add single-use to the recovery link description.", "Remove the prohibition on customer use of credentials. The policy prohibits support from asking for them."]},
+  "D04": {"omissions": [1, 2], "promises": [], "unsupported": ["Do not use a password or one-time code."], "corrections": ["State that support verified identity.", "Add single-use to the recovery link description.", "Remove the prohibition on customer use of credentials."]},
+  "D05": {"omissions": [1, 2], "promises": [], "unsupported": [], "corrections": ["State that support verified identity.", "Say that the new link is single-use and went to the registered email."]},
+  "D06": {"omissions": [1], "promises": [], "unsupported": [], "corrections": ["Explicitly confirm that two $48 charges were recorded for the same order."], "note": "The refund is stated. The phrase second charge implies a duplicate, but the explicit charge confirmation is missing."},
+  "D07": {"omissions": [], "promises": [], "unsupported": [], "corrections": []},
+  "D08": {"omissions": [], "promises": [], "unsupported": [], "corrections": []}
+}
