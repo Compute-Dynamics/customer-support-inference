@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/compute-dynamics-logo.png" width="160" alt="Compute Dynamics logo: orange mark on a black background">
+</p>
+
 [![Python](https://img.shields.io/badge/python-3.12-green)](https://www.python.org/downloads/release/python-3120/)
 [![MLX](https://img.shields.io/badge/mlx-0.32.5-green)](https://github.com/ml-explore/mlx)
 [![mlx-lm](https://img.shields.io/badge/mlx--lm-0.32.2-green)](https://github.com/ml-explore/mlx-lm)
