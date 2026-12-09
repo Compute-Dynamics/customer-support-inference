@@ -1,6 +1,6 @@
-<p align="center">
-  <img src="docs/assets/compute-dynamics-logo.png" width="160" alt="Compute Dynamics logo: orange mark on a black background">
-</p>
+# <img src="docs/assets/compute-dynamics-logo.png" width="48" align="middle" alt="Compute Dynamics logo: orange mark on a black background"> Customer Support Inference
+
+**Benchmarks for understanding LLM inference performance on Apple Silicon.** Customer support tickets provide workloads for measuring prompt processing, response generation, and end-to-end latency.
 
 [![Python](https://img.shields.io/badge/python-3.12-green)](https://www.python.org/downloads/release/python-3120/)
 [![MLX](https://img.shields.io/badge/mlx-0.32.5-green)](https://github.com/ml-explore/mlx)
@@ -8,12 +8,7 @@
 [![Model: Qwen3-4B INT4](https://img.shields.io/badge/model-Qwen3--4B%20INT4-blue)](https://huggingface.co/mlx-community/Qwen3-4B-4bit)
 ![Hardware: Apple M3 Pro](https://img.shields.io/badge/hardware-Apple%20M3%20Pro-lightgrey)
 
-| **[Request walkthrough](#follow-one-request)** | **[Benchmark results](#read-the-result)** | **[Getting started](#run-your-first-benchmark)** | **[Research plan](#research-plan)** | **[Roadmap](ROADMAP.md)** |
-| --- | --- | --- | --- | --- |
-
-# Customer Support Inference
-
-**Benchmarks for understanding LLM inference performance on Apple Silicon.** Customer support tickets provide workloads for measuring prompt processing, response generation, and end-to-end latency.
+**[Request walkthrough](#follow-one-request)** · **[Benchmark results](#read-the-result)** · **[Getting started](#run-your-first-benchmark)** · **[Research plan](#research-plan)** · **[Roadmap](ROADMAP.md)**
 
 ## Follow one request
 
